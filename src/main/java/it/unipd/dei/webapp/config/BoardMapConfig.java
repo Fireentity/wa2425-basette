@@ -1,0 +1,85 @@
+package it.unipd.dei.webapp.config;
+
+import com.fasterxml.jackson.core.JsonParser;
+import it.unipd.dei.webapp.parser.ParsedJson;
+import it.unipd.dei.webapp.parser.ResourceJsonParser;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * Represents a mapping of board configuration names to their corresponding {@link BoardConfig} objects.
+ * <p>
+ * This class is typically used to load a collection of named Klotski board layouts from a JSON file,
+ * and serves as a lookup utility when creating new matches based on user-selected configurations.
+ * </p>
+ */
+public class BoardMapConfig extends AbstractConfig{
+
+    /**
+     * A JSON parser for deserializing a {@code BoardMapConfig} object.
+     */
+    public static final ResourceJsonParser<BoardMapConfig> PARSER = new ResourceJsonParser<>(BoardMapConfig::create)
+            .addObjectMap("boards", BoardConfig.PARSER, BoardMapConfig::getBoards);
+
+    /**
+     * A map from configuration names to {@link BoardConfig} instances.
+     */
+    private final Map<String, BoardConfig> boards;
+
+    /**
+     * Constructs a new {@code BoardMapConfig} with the given board map.
+     *
+     * @param boards a mapping of board names to configurations
+     */
+    public BoardMapConfig(Map<String, BoardConfig> boards) {
+        this.boards = boards;
+    }
+
+    /**
+     * Loads a {@code BoardMapConfig} instance from a JSON {@link InputStream}.
+     *
+     * @param in the input stream containing JSON configuration
+     * @return the parsed {@code BoardMapConfig}
+     * @throws IOException if an I/O or parsing error occurs
+     */
+    public static BoardMapConfig fromJSON(InputStream in) throws IOException {
+        try (JsonParser parser = JSON_FACTORY.createParser(in)) {
+            return PARSER.fromJson(parser);
+        }
+    }
+
+    /**
+     * Factory method to create a {@code BoardMapConfig} from parsed JSON.
+     *
+     * @param json the parsed JSON input
+     * @return a new {@code BoardMapConfig}
+     */
+    private static BoardMapConfig create(ParsedJson json) {
+        return new BoardMapConfig(
+                json.get("boards")
+        );
+    }
+
+    /**
+     * Gets the map of all loaded board configurations.
+     *
+     * @return a map of board names to {@link BoardConfig} objects
+     */
+    private Map<String, BoardConfig> getBoards() {
+        return boards;
+    }
+
+
+    /**
+     * Retrieves the configuration for a given board name, if it exists.
+     *
+     * @param boardName the name of the board
+     * @return an {@link Optional} containing the configuration, or empty if not found
+     */
+    public Optional<BoardConfig> getBoard(String boardName) {
+        return Optional.ofNullable(boards.get(boardName));
+    }
+}
