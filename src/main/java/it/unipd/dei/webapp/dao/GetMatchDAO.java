@@ -1,6 +1,6 @@
 package it.unipd.dei.webapp.dao;
 
-import it.unipd.dei.webapp.resource.Match;
+import it.unipd.dei.webapp.resource.entities.Match;
 
 import java.sql.*;
 

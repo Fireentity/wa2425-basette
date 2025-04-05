@@ -1,6 +1,6 @@
 package it.unipd.dei.webapp.dao;
 
-import it.unipd.dei.webapp.resource.Move;
+import it.unipd.dei.webapp.resource.entities.Move;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

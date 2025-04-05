@@ -1,8 +1,9 @@
-package it.unipd.dei.webapp.resource;
+package it.unipd.dei.webapp.resource.entities;
 
 import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;
 import it.unipd.dei.webapp.game.Direction;
+import it.unipd.dei.webapp.resource.AbstractResource;
 
 import java.io.IOException;
 import java.io.OutputStream;

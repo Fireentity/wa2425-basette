@@ -1,4 +1,4 @@
-package it.unipd.dei.webapp.resource;
+package it.unipd.dei.webapp.resource.entities;
 
 import java.sql.Timestamp;
 

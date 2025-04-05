@@ -1,4 +1,4 @@
-package it.unipd.dei.webapp.resource;
+package it.unipd.dei.webapp.resource.entities;
 
 public record User(
         Integer id,

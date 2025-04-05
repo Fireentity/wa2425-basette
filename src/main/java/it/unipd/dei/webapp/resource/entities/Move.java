@@ -1,8 +1,9 @@
-package it.unipd.dei.webapp.resource;
+package it.unipd.dei.webapp.resource.entities;
 
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonToken;
+import it.unipd.dei.webapp.resource.AbstractResource;
 
 import java.io.EOFException;
 import java.io.IOException;

@@ -1,6 +1,6 @@
 package it.unipd.dei.webapp.dao;
 
-import it.unipd.dei.webapp.resource.User;
+import it.unipd.dei.webapp.resource.entities.User;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

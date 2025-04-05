@@ -1,6 +1,6 @@
 package it.unipd.dei.webapp.dao;
 
-import it.unipd.dei.webapp.resource.Tile;
+import it.unipd.dei.webapp.resource.entities.Tile;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
