@@ -108,7 +108,7 @@
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.4.0</version>
                 <configuration>
-                    <webXml>${basedir}/src/main/webapp/WEB-INF/web.xml</webXml>
+                    <webXml>${basedir}/src/webapp/WEB-INF/web.xml</webXml>
                 </configuration>
             </plugin>
 
