@@ -5,7 +5,7 @@ import it.unipd.dei.webapp.dao.InsertMoveDAO;
 import it.unipd.dei.webapp.dao.UpdateBoardDAO;
 import it.unipd.dei.webapp.game.Direction;
 import it.unipd.dei.webapp.resource.Actions;
-import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.resource.entities.Message;
 import it.unipd.dei.webapp.resource.Move;
 import it.unipd.dei.webapp.resource.Tile;
 import it.unipd.dei.webapp.util.ErrorCode;

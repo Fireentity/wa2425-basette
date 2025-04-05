@@ -1,7 +1,7 @@
 package it.unipd.dei.webapp.servlet;
 
 import it.unipd.dei.webapp.dao.UserLoginDAO;
-import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.resource.entities.Message;
 import it.unipd.dei.webapp.resource.User;
 import it.unipd.dei.webapp.util.ErrorCode;
 import jakarta.servlet.ServletException;

@@ -92,7 +92,7 @@ public class Tile extends AbstractResource {
     }
 
     @Override
-    protected void writeJSON(OutputStream out) throws Exception {
+    protected void writeJSON(OutputStream out) {
 
     }
 

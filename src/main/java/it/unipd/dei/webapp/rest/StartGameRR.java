@@ -2,7 +2,7 @@ package it.unipd.dei.webapp.rest;
 
 import it.unipd.dei.webapp.dao.StartGameDAO;
 import it.unipd.dei.webapp.resource.Actions;
-import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.resource.entities.Message;
 import it.unipd.dei.webapp.resource.Tile;
 import it.unipd.dei.webapp.resource.User;
 import it.unipd.dei.webapp.util.ErrorCode;

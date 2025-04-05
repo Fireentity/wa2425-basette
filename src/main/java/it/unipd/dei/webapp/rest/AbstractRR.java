@@ -1,7 +1,7 @@
 package it.unipd.dei.webapp.rest;
 
 
-import it.unipd.dei.webapp.resource.Message;
+import it.unipd.dei.webapp.resource.entities.Message;
 import it.unipd.dei.webapp.servlet.LogContext;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
