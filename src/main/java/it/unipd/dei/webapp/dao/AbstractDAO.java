@@ -22,6 +22,7 @@ import org.apache.logging.log4j.message.StringFormatterMessageFactory;
 import java.sql.Connection;
 import java.sql.SQLException;
 
+
 /**
  * Provides support for the actual implementation of a DAO object.
  *
@@ -126,6 +127,13 @@ public abstract class AbstractDAO<T> implements DataAccessObject<T> {
 
     }
 
+    /**
+     * Triggers the execution of this DAO’s database logic, enforcing single-use access and
+     * handling all exceptions and connection lifecycle events.
+     *
+     * @return the current instance of the DAO, after execution.
+     * @throws SQLException if a database error occurs during access.
+     */
     public final DataAccessObject<T> access() throws SQLException {
 
         synchronized (lock) {
@@ -181,7 +189,12 @@ public abstract class AbstractDAO<T> implements DataAccessObject<T> {
         return this;
     }
 
-
+    /**
+     * Returns the output result of the database operation after successful access.
+     *
+     * @return the output parameter produced by this DAO.
+     * @throws IllegalStateException if the DAO has not yet been accessed.
+     */
     @Override
     public final T getOutputParam() {
 
