@@ -2,6 +2,7 @@ package it.unipd.dei.webapp.servlet;
 
 import org.apache.logging.log4j.ThreadContext;
 
+
 /**
  * Provides the log context for the application on a per-thread basis.
  *
