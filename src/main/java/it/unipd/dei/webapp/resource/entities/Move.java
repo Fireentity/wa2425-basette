@@ -2,131 +2,126 @@ package it.unipd.dei.webapp.resource.entities;
 
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.JsonToken;
+import it.unipd.dei.webapp.parser.ParsedJson;
+import it.unipd.dei.webapp.parser.ResourceJsonParser;
 import it.unipd.dei.webapp.resource.AbstractResource;
 
-import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
 /**
- * Represents a move made during a match.
+ * Represents a move made during a Klotski match.
+ * <p>
+ * A move is associated with a specific tile (by ID), a direction (as a short code),
+ * and the match ID it belongs to.
+ * </p>
+ * This class is immutable and serializable to/from JSON.
  */
 public class Move extends AbstractResource {
 
+    /**
+     * JSON parser used for serializing and deserializing {@code Move} instances.
+     */
+    public static final ResourceJsonParser<Move> PARSER = new ResourceJsonParser<>(Move::create)
+            .addInt("tileId", Move::getTileId)
+            .addInt("matchId", Move::getMatchId)
+            .addShort("direction", Move::getDirection);
+
+    /**
+     * The direction of the move, represented as a short integer, to facilitate writing it in database
+     * Typically mapped using {@code Direction.fromCode()}.
+     */
     private final Short direction;
+
+    /**
+     * The ID of the tile that was moved.
+     */
     private final int tileId;
+
+    /**
+     * The ID of the match in which the move was made.
+     */
     private final int matchId;
 
+    /**
+     * Constructs a {@code Move} with the given direction, tile ID, and match ID.
+     *
+     * @param direction the direction of the move, as a short (e.g., 1 = RIGHT)
+     * @param tileId    the ID of the tile being moved
+     * @param matchId   the ID of the match the move is part of
+     */
     public Move(Short direction, int tileId, int matchId) {
         this.direction = direction;
         this.tileId = tileId;
         this.matchId = matchId;
     }
 
+    /**
+     * Creates a {@code Move} instance from parsed JSON.
+     *
+     * @param json the parsed JSON input
+     * @return a new {@code Move} instance
+     */
+    private static Move create(ParsedJson json) {
+        return new Move(
+                json.get("direction"),
+                json.get("tileId"),
+                json.get("matchId")
+        );
+    }
+
+    /**
+     * Returns the direction of the move.
+     *
+     * @return the direction code (short integer)
+     */
     public Short getDirection() {
         return direction;
     }
 
+    /**
+     * Returns the ID of the tile that was moved.
+     *
+     * @return the tile ID
+     */
     public int getTileId() {
         return tileId;
     }
 
+    /**
+     * Returns the ID of the match the move is part of.
+     *
+     * @return the match ID
+     */
     public int getMatchId() {
         return matchId;
     }
 
     /**
-     * Costruisce una mossa a partire da una rappresentazione JSON.
-     * Si attende un JSON del tipo:
-     * <pre>
-     * {
-     *   "move": {
-     *     "id": 123,                // Può essere null
-     *     "direction": 1,
-     *     "tileId": 5,
-     *     "matchId": 2
-     *   }
-     * }
-     * </pre>
+     * Deserializes a {@code Move} object from a JSON input stream.
      *
-     * @param in il flusso di input contenente il JSON.
-     * @return un oggetto Move costruito a partire dai dati.
-     * @throws IOException se si verifica un errore durante il parsing.
+     * @param in the input stream containing JSON data
+     * @return a {@code Move} object parsed from the input
+     * @throws IOException if the JSON cannot be read
      */
     public static Move fromJSON(final InputStream in) throws IOException {
-        Integer id = null;
-        Short direction = null;
-        int tileId = 0;
-        int matchId = 0;
-
-        try {
-            final JsonParser jp = JSON_FACTORY.createParser(in);
-            // Avanza finché non viene trovato il campo "move"
-            while (jp.getCurrentToken() != JsonToken.FIELD_NAME || !"move".equals(jp.getCurrentName())) {
-                if (jp.nextToken() == null) {
-                    LOGGER.error("No move object found in the stream.");
-                    throw new EOFException("Unable to parse JSON: no move object found.");
-                }
-            }
-            // Entra nell'oggetto "move"
-            while (jp.nextToken() != JsonToken.END_OBJECT) {
-                if (jp.getCurrentToken() == JsonToken.FIELD_NAME) {
-                    switch (jp.getCurrentName()) {
-                        case "direction":
-                            jp.nextToken();
-                            direction = Short.parseShort(jp.getText());
-                            break;
-                        case "tileId":
-                            jp.nextToken();
-                            tileId = Integer.parseInt(jp.getText());
-                            break;
-                        case "matchId":
-                            jp.nextToken();
-                            matchId = Integer.parseInt(jp.getText());
-                            break;
-                    }
-                }
-            }
-        } catch (IOException e) {
-            LOGGER.error("Unable to parse a Move object from JSON.", e);
-            throw e;
+        try (JsonParser parser = JSON_FACTORY.createParser(in)) {
+            return PARSER.fromJson(parser);
         }
-        return new Move(direction, tileId, matchId);
     }
 
+    /**
+     * Serializes this {@code Move} instance to JSON and writes it to an output stream.
+     *
+     * @param out the output stream to write to
+     * @throws IOException if writing fails
+     */
     @Override
     protected void writeJSON(OutputStream out) throws IOException {
-        JsonGenerator jg = JSON_FACTORY.createGenerator(out);
-        jg.writeStartObject();
-        jg.writeNumberField("direction", direction);
-        jg.writeNumberField("tileId", tileId);
-        jg.writeNumberField("matchId", matchId);
-        jg.writeEndObject();
-        jg.flush();
-    }
-
-    @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((direction == null) ? 0 : direction.hashCode());
-        result = prime * result + tileId;
-        result = prime * result + matchId;
-        return result;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-
-        Move move = (Move) o;
-        return getTileId() == move.getTileId() && getMatchId() == move.getMatchId() && getDirection().equals(move.getDirection());
-    }
-
-    @Override
-    public String toString() {
-        return "Move [direction=" + direction + ", tileId=" + tileId + ", matchId=" + matchId + "]";
+        try(JsonGenerator generator = JSON_FACTORY.createGenerator(out)) {
+            PARSER.toJson(this, generator);
+            generator.flush();
+        }
     }
 }

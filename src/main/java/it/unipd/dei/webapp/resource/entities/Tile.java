@@ -1,133 +1,197 @@
 package it.unipd.dei.webapp.resource.entities;
 
-import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;
 import it.unipd.dei.webapp.game.Direction;
+import it.unipd.dei.webapp.parser.ParsedJson;
+import it.unipd.dei.webapp.parser.ResourceJsonParser;
 import it.unipd.dei.webapp.resource.AbstractResource;
 
 import java.io.IOException;
 import java.io.OutputStream;
-import java.util.Objects;
 
 /**
  * Concrete implementation of a rectangular tile.
- * Now implemented as a class and includes a boolean flag to indicate if it is a winning tile.
+ *  <p>
+ *  Each tile is defined by a unique identifier, size (width and height), position (x and y),
+ *  a boolean flag indicating whether it is the winning tile, and a reference to the board it belongs to.
+ *  </p>
+ *  This class is immutable—any transformation (like movement) produces a new Tile instance.
  */
 public class Tile extends AbstractResource {
 
-    private final Integer id;
-    private final int width;
-    private final int height;
-    private final int x;
-    private final int y;
-    private final boolean winning;
-    private final Integer boardMatchId;
+    /**
+     * JSON parser for converting between {@code Tile} objects and their JSON representation.
+     */
+    public static final ResourceJsonParser<Tile> PARSER = new ResourceJsonParser<>(Tile::create)
+            .addInt("id",Tile::getId)
+            .addInt("width",Tile::getWidth)
+            .addInt("height",Tile::getHeight)
+            .addInt("x", Tile::getX)
+            .addInt("y", Tile::getY)
+            .addBoolean("winning", Tile::isWinning)
+            .addInt("boardId", Tile::getBoardId);
 
-    public Tile(Integer id, int width, int height, int x, int y, boolean winning, Integer boardMatchId) {
+    /**
+     * The unique identifier for the tile.
+     */
+    private final Integer id;
+
+    /**
+     * The width of the tile in board grid units.
+     */
+    private final int width;
+
+    /**
+     * The width of the tile in board grid units.
+     */
+    private final int height;
+
+    /**
+     * The x-coordinate of the tile's top-left corner on the board.
+     */
+    private final int x;
+
+    /**
+     * The y-coordinate of the tile's top-left corner on the board.
+     */
+    private final int y;
+
+    /**
+     * Whether this tile is the winning tile.
+     */
+    private final boolean winning;
+
+    /**
+     * The ID of the board match this tile belongs to.
+     */
+    private final Integer boardId;
+
+    /**
+     * Constructs a new {@code Tile} instance.
+     *
+     * @param id            the unique identifier of the tile
+     * @param width         the width of the tile
+     * @param height        the height of the tile
+     * @param x             the x-coordinate of the tile's top-left corner
+     * @param y             the y-coordinate of the tile's top-left corner
+     * @param winning       {@code true} if this is the winning tile, {@code false} otherwise
+     * @param boardMatchId  the ID of the board match this tile belongs to
+     */
+    public Tile(Integer id, int width, int height, int x, int y, boolean winning, Integer boardId) {
         this.id = id;
         this.width = width;
         this.height = height;
         this.x = x;
         this.y = y;
         this.winning = winning;
-        this.boardMatchId = boardMatchId;
+        this.boardId = boardId;
     }
 
-    public int getBoardMatchId() {
-        return boardMatchId;
+    /**
+     * Factory method used during JSON deserialization to create a Tile object.
+     *
+     * @param json the parsed JSON input
+     * @return a new {@code Tile} instance
+     */
+    private static Tile create(ParsedJson json) {
+        return new Tile(
+                json.get("id"),
+                json.get("width"),
+                json.get("height"),
+                json.get("x"),
+                json.get("y"),
+                json.get("winning"),
+                json.get("boardMatchId")
+        );
     }
 
+    /**
+     * Gets the board match ID this tile belongs to.
+     *
+     * @return the board match ID
+     */
+    public int getBoardId() {
+        return boardId;
+    }
+
+    /**
+     * Gets the unique ID of the tile.
+     *
+     * @return the tile ID
+     */
     public int getId() {
         return id;
     }
 
+    /**
+     * Gets the width of the tile.
+     *
+     * @return the width
+     */
     public int getWidth() {
         return width;
     }
 
+    /**
+     * Gets the height of the tile.
+     *
+     * @return the height
+     */
     public int getHeight() {
         return height;
     }
 
+    /**
+     * Gets the x-coordinate of the tile.
+     *
+     * @return the x-coordinate
+     */
     public int getX() {
         return x;
     }
 
+    /**
+     * Gets the y-coordinate of the tile.
+     *
+     * @return the y-coordinate
+     */
     public int getY() {
         return y;
     }
 
+    /**
+     * Indicates whether this tile is the winning tile.
+     *
+     * @return {@code true} if it is the winning tile, {@code false} otherwise
+     */
     public boolean isWinning() {
         return winning;
     }
 
     /**
-     * Moves this tile one unit in the specified direction while preserving the winning flag.
+     * Moves this tile one step in the specified direction, returning a new {@code Tile} instance
+     * with updated coordinates.
+     *
+     * @param direction the direction in which to move
+     * @return a new {@code Tile} with updated position
      */
     public Tile move(Direction direction) {
-        return new Tile(id, width, height, x + direction.getX(), y + direction.getY(), winning, boardMatchId);
+        return new Tile(id, width, height, x + direction.getX(), y + direction.getY(), winning, boardId);
     }
 
     /**
-     * Serializes the tile into a JSON object.
+     * Serializes the tile object to JSON format.
+     *
+     * @param out the OutputStream to write the JSON to
+     * @throws IOException if an error occurs during the JSON writing process
      */
     @Override
-    public void toJSON(OutputStream out) throws IOException {
-        if (out == null) {
-            throw new IOException("Output stream cannot be null");
-        }
-        JsonFactory factory = new JsonFactory();
-        try (JsonGenerator jg = factory.createGenerator(out)) {
-            jg.writeStartObject();
-            jg.writeNumberField("id", id);
-            jg.writeNumberField("width", width);
-            jg.writeNumberField("height", height);
-            jg.writeNumberField("x", x);
-            jg.writeNumberField("y", y);
-            jg.writeBooleanField("winning", winning);
-            jg.writeEndObject();
+    public void writeJSON(OutputStream out) throws IOException {
+        try (JsonGenerator jg = JSON_FACTORY.createGenerator(out)) {
+            PARSER.toJson(this,jg);
             jg.flush();
-        } catch (Exception e) {
-            throw new IOException("Error while writing JSON", e);
+        } catch (IOException e) {
+            throw new IOException("Error while writing Tile to JSON", e);
         }
-    }
-
-    @Override
-    protected void writeJSON(OutputStream out) {
-
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof Tile)) return false;
-        Tile that = (Tile) o;
-        return id == that.id &&
-                width == that.width &&
-                height == that.height &&
-                x == that.x &&
-                y == that.y &&
-                winning == that.winning;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, width, height, x, y, winning);
-    }
-
-    @Override
-    public String toString() {
-        return "RectangularTile{" +
-                "id=" + id +
-                ", width=" + width +
-                ", height=" + height +
-                ", x=" + x +
-                ", y=" + y +
-                ", winning=" + winning +
-                '}';
-    }
-
-    public int boardMatchIdResult() {
-        return boardMatchId;
     }
 }
