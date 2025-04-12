@@ -1,8 +1,12 @@
-package it.unipd.dei.webapp.config;
+package it.unipd.dei.webapp.resource.config;
 
+import com.fasterxml.jackson.core.JsonGenerator;
 import it.unipd.dei.webapp.parser.ParsedJson;
 import it.unipd.dei.webapp.parser.ResourceJsonParser;
+import it.unipd.dei.webapp.resource.AbstractResource;
 
+import java.io.IOException;
+import java.io.OutputStream;
 import java.util.List;
 
 /**
@@ -16,17 +20,17 @@ import java.util.List;
  * that a {@code BoardConfig} has no id and is only contains the properties of
  * a {@code Board} object.
  */
-public class BoardConfig extends AbstractConfig {
+public class BoardConfig extends AbstractResource {
 
     /**
      * A static parser used for serializing and deserializing {@code BoardConfig} objects.
      */
     public static final ResourceJsonParser<BoardConfig> PARSER = new ResourceJsonParser<>(BoardConfig::create)
-            .addInt("width", BoardConfig::getWidth)
-            .addInt("height", BoardConfig::getHeight)
-            .addInt("exitX", BoardConfig::getExitX)
-            .addInt("exitY", BoardConfig::getExitY)
-            .addList("tiles", TileConfig.PARSER, BoardConfig::getTiles);
+            .addIntNotNull("width", BoardConfig::getWidth)
+            .addIntNotNull("height", BoardConfig::getHeight)
+            .addIntNotNull("exitX", BoardConfig::getExitX)
+            .addIntNotNull("exitY", BoardConfig::getExitY)
+            .addObjectListNotNull("tiles", TileConfig.PARSER, BoardConfig::getTiles);
 
     /**
      * The width of the board.
@@ -128,5 +132,12 @@ public class BoardConfig extends AbstractConfig {
      */
     public List<TileConfig> getTiles() {
         return tiles;
+    }
+
+    @Override
+    protected void writeJSON(OutputStream out) throws IOException {
+        try (JsonGenerator generator = JSON_FACTORY.createGenerator(out)) {
+            PARSER.toJson(this,generator);
+        }
     }
 }

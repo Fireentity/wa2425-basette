@@ -1,11 +1,16 @@
-package it.unipd.dei.webapp.config;
+package it.unipd.dei.webapp.resource.config;
 
+import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
 import it.unipd.dei.webapp.parser.ParsedJson;
 import it.unipd.dei.webapp.parser.ResourceJsonParser;
+import it.unipd.dei.webapp.resource.AbstractResource;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -16,13 +21,13 @@ import java.util.Optional;
  * and serves as a lookup utility when creating new matches based on user-selected configurations.
  * </p>
  */
-public class BoardMapConfig extends AbstractConfig{
+public class BoardMapConfig extends AbstractResource {
 
     /**
      * A JSON parser for deserializing a {@code BoardMapConfig} object.
      */
     public static final ResourceJsonParser<BoardMapConfig> PARSER = new ResourceJsonParser<>(BoardMapConfig::create)
-            .addObjectMap("boards", BoardConfig.PARSER, BoardMapConfig::getBoards);
+            .addObjectMapNotNull("boards", BoardConfig.PARSER, BoardMapConfig::getBoards);
 
     /**
      * A map from configuration names to {@link BoardConfig} instances.
@@ -72,6 +77,10 @@ public class BoardMapConfig extends AbstractConfig{
         return boards;
     }
 
+    public List<String> getConfigurationNames() {
+        return new ArrayList<>(boards.keySet());
+    }
+
 
     /**
      * Retrieves the configuration for a given board name, if it exists.
@@ -81,5 +90,21 @@ public class BoardMapConfig extends AbstractConfig{
      */
     public Optional<BoardConfig> getBoard(String boardName) {
         return Optional.ofNullable(boards.get(boardName));
+    }
+
+    /**
+     * Retrieves the first configuration, if it exists.
+     *
+     * @return an {@link Optional} containing the configuration, or empty if not found
+     */
+    public Optional<BoardConfig> getFirstBoard() {
+        return boards.values().stream().findFirst();
+    }
+
+    @Override
+    protected void writeJSON(OutputStream out) throws IOException {
+        try (JsonGenerator generator = JSON_FACTORY.createGenerator(out)) {
+            PARSER.toJson(this,generator);
+        }
     }
 }

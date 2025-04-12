@@ -1,7 +1,12 @@
-package it.unipd.dei.webapp.config;
+package it.unipd.dei.webapp.resource.config;
 
+import com.fasterxml.jackson.core.JsonGenerator;
 import it.unipd.dei.webapp.parser.ParsedJson;
 import it.unipd.dei.webapp.parser.ResourceJsonParser;
+import it.unipd.dei.webapp.resource.AbstractResource;
+
+import java.io.IOException;
+import java.io.OutputStream;
 
 /**
  * Represents the configuration of a single tile on the Klotski board.
@@ -13,17 +18,17 @@ import it.unipd.dei.webapp.parser.ResourceJsonParser;
  * a {@code Tile} object.
  * </p>
  */
-public class TileConfig extends AbstractConfig {
+public class TileConfig extends AbstractResource {
 
     /**
      * A JSON parser to serialize/deserialize {@code TileConfig} objects.
      */
     public static final ResourceJsonParser<TileConfig> PARSER = new ResourceJsonParser<>(TileConfig::create)
-            .addInt("width", TileConfig::getWidth)
-            .addInt("height", TileConfig::getHeight)
-            .addInt("x", TileConfig::getX)
-            .addInt("y", TileConfig::getY)
-            .addBoolean("winning", TileConfig::isWinning);
+            .addIntNotNull("width", TileConfig::getWidth)
+            .addIntNotNull("height", TileConfig::getHeight)
+            .addIntNotNull("x", TileConfig::getX)
+            .addIntNotNull("y", TileConfig::getY)
+            .addBooleanNotNull("winning", TileConfig::isWinning);
     /**
      * The width of the tile.
      */
@@ -41,6 +46,7 @@ public class TileConfig extends AbstractConfig {
      * The y-coordinate of the tile's top-left corner.
      */
     private final int y;
+
     private final boolean winning;
 
     /**
@@ -113,5 +119,12 @@ public class TileConfig extends AbstractConfig {
 
     public boolean isWinning() {
         return winning;
+    }
+
+    @Override
+    protected void writeJSON(OutputStream out) throws IOException {
+        try (JsonGenerator generator = JSON_FACTORY.createGenerator(out)) {
+            PARSER.toJson(this,generator);
+        }
     }
 }
