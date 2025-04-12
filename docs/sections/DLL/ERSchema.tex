@@ -1,0 +1,67 @@
+\subsection{Entity-Relationship Schema}\label{subsec:entity-relationship-schema}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth, heigth=200]{sections/DLL/ER_Schema}
+    \caption{Entity-Relationship diagram of the Klotski game database.}
+    \label{fig:figure}
+\end{figure}
+\FloatBarrier
+
+The ER diagram outlines the structure of the Klotski game\'s database and the relationships between its core components.
+Each main entity and its attributes are described below:
+
+\begin{itemize}
+    \item \textbf{User:}
+    Stores information about registered users.
+    The relevant attributes are:
+    \begin{itemize}
+        \item a unique identifier (\texttt{id}),
+        \item an email address (\texttt{email}),
+        \item a password (\texttt{password}).
+    \end{itemize}
+    This table ensures login uniqueness and supports user authentication.
+    \item \textbf{Board:}
+    Stores the configuration of each game board.
+    The relevant attributes are:
+    \begin{itemize}
+        \item a unique identifier (\texttt{id}),
+        \item the board dimensions (\texttt{width} and \texttt{height}),
+        \item the position of the exit tile (\texttt{exit\_x} and \texttt{exit\_y}).
+    \end{itemize}
+    Boards define the playing area and are essential for maintaining the game state.
+
+    \item \textbf{Match:}
+    Represents a single game session.
+    The relevant attributes are:
+    \begin{itemize}
+        \item a unique identifier (\texttt{id}),
+        \item a boolean indicating whether the match is finished (\texttt{finished}),
+        \item references to the user who started the match (\texttt{user\_id}), the current board state (\texttt{board\_id}), and the initial board configuration (\texttt{initial\_board\_id}),
+        \item a timestamp indicating when the match was created (\texttt{created\_at}).
+    \end{itemize}
+    Matches support features such as saving progress and enabling replays.
+
+    \item \textbf{Tile:}
+    Stores the layout of tiles for each board.
+    The relevant attributes are:
+    \begin{itemize}
+        \item a unique identifier (\texttt{id}),
+        \item a reference to the associated board (\texttt{board\_id}),
+        \item the tile position (\texttt{x}, \texttt{y}),
+        \item the tile dimensions (\texttt{width}, \texttt{height}),
+        \item a flag indicating whether the tile is the winning tile (\texttt{winning}).
+    \end{itemize}
+    A unique constraint on \texttt{board\_id} for records with \texttt{winning = true} ensures that each board has at most one winning tile.
+
+    \item \textbf{Move:}
+    Stores a single tile movement performed during a match.
+    The relevant attributes are:
+    \begin{itemize}
+        \item a unique identifier (\texttt{id}),
+        \item the direction of the movement (\texttt{direction}),
+        \item a reference to the tile involved in the move (\texttt{tile\_id}),
+        \item a reference to the match in which the move occurred (\texttt{match\_id}).
+    \end{itemize}
+    This table allows tracking of move sequences, supporting features such as undo and replay.
+\end{itemize}

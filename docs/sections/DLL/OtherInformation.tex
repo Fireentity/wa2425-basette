@@ -1,0 +1,18 @@
+\subsection{Other Information}\label{subsec:other-information}
+
+The following notes describe specific properties and constraints related to the entities and attributes in the database schema:
+
+\begin{itemize}
+    \item \textbf{The \texttt{winning} attribute} in the \texttt{tiles} table is used to identify the tile that must reach the exit position to complete the match.
+    It carries no information outside game logic and has no external references.
+
+    \item \textbf{The \texttt{created\_at} field} in the \texttt{matches} table is generated automatically at match creation time.
+
+    \item \textbf{The \texttt{direction} attribute} in \texttt{moves} is a numeric value representing movement direction (e.g., up, down, left, right).
+    Its meaning is interpreted at application level and is not stored as text.
+
+    \item \textbf{There is no deletion cascade} configured on foreign keys.
+    Deletion of a user or board does not automatically remove related matches or tiles, to preserve game history.
+
+    \item \textbf{The \texttt{password} field} in \texttt{users} is stored as a hash.
+ \end{itemize}
