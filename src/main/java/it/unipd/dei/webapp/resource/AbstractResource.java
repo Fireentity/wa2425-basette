@@ -4,7 +4,6 @@ package it.unipd.dei.webapp.resource;
 import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
-import it.unipd.dei.webapp.config.AbstractConfig;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.message.StringFormatterMessageFactory;
@@ -28,7 +27,7 @@ public abstract class AbstractResource implements Resource {
     /**
      * A LOGGER available for all the subclasses.
      */
-    protected static final Logger LOGGER = LogManager.getLogger(AbstractConfig.class,
+    protected static final Logger LOGGER = LogManager.getLogger(AbstractResource.class,
             StringFormatterMessageFactory.INSTANCE);
 
     /**

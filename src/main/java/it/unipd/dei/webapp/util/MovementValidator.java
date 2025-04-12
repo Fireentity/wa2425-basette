@@ -4,6 +4,20 @@ import it.unipd.dei.webapp.game.Direction;
 import it.unipd.dei.webapp.resource.entities.Board;
 import it.unipd.dei.webapp.resource.entities.Tile;
 
+import java.util.List;
+
+/**
+ * Utility class responsible for validating and computing tile movements
+ * in the Klotski puzzle game. to ensure that tile movements respect the
+ * boundaries of the board and do not result in overlapping or out-of-bound tiles.
+ * <p>
+ * Provides methods to:
+ * <ul>
+ *     <li>Calculate the new position of a tile based on a movement direction</li>
+ *     <li>Apply the opposite of a given movement</li>
+ *     <li>Check whether a proposed movement is valid within a given board state</li>
+ * </ul>
+ */
 public class MovementValidator {
 
     /**
@@ -33,7 +47,18 @@ public class MovementValidator {
         return calculateNewPosition(tile, opposite);
     }
 
-    public static boolean isMovementValid(Tile currentTile, Tile newTile, Board board)
+    /**
+     * Validates whether a proposed movement is allowed within the board constraints
+     * and does not result in tile collisions.
+     *
+     * @param currentTile The tile being moved.
+     * @param newTile     The proposed new position of the tile after movement.
+     * @param board       The game board containing dimensions for boundary checks.
+     * @param tiles       A list of all tiles currently on the board.
+     * @return {@code true} if the movement is valid; {@code false} otherwise.
+     * @throws IllegalArgumentException if input values are structurally invalid.
+     */
+    public static boolean isMovementValid(Tile currentTile, Tile newTile, Board board, List<Tile> tiles)
             throws IllegalArgumentException {
 
         if (newTile.getX() < 0 || newTile.getY() < 0) {
@@ -45,7 +70,7 @@ public class MovementValidator {
             return false;
         }
 
-        for (Tile t : board.getTiles().values()) {
+        for (Tile t : tiles) {
             if (t.getId() != currentTile.getId()) {
                 if (t.getX() == newTile.getX() && t.getY() == newTile.getY()) {
                     return false;

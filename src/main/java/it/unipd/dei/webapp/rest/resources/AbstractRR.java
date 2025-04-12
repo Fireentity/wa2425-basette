@@ -150,7 +150,7 @@ public abstract class AbstractRR implements RestResource {
         final String accept = req.getHeader("Accept");
         final OutputStream out = res.getOutputStream();
 
-        Message m = null;
+        Message m;
 
         if (accept == null) {
             LOGGER.error("Output media type not specified. Accept request header missing.");
@@ -210,5 +210,4 @@ public abstract class AbstractRR implements RestResource {
 
         return true;
     }
-
 }

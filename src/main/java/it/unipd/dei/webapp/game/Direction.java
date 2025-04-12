@@ -81,10 +81,10 @@ public enum Direction {
      * <p>
      * Mapping is as follows:
      * <ul>
-     *   <li>1: RIGHT</li>
-     *   <li>2: LEFT</li>
-     *   <li>3: TOP</li>
-     *   <li>4: DOWN</li>
+     *   <li>0: RIGHT</li>
+     *   <li>1: LEFT</li>
+     *   <li>2: TOP</li>
+     *   <li>3: DOWN</li>
      * </ul>
      * </p>
      *
@@ -93,12 +93,6 @@ public enum Direction {
      * @throws IllegalArgumentException if the code is not valid.
      */
     public static Direction fromCode(short code) {
-        return switch (code) {
-            case 1 -> RIGHT;
-            case 2 -> LEFT;
-            case 3 -> DOWN;
-            case 4 -> UP;
-            default -> throw new IllegalArgumentException("Invalid direction code: " + code);
-        };
+        return Direction.values()[code];
     }
 }

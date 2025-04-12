@@ -18,10 +18,6 @@ package it.unipd.dei.webapp.servlet;
 import com.fasterxml.jackson.core.JsonFactory;
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
-import it.unipd.dei.webapp.config.AbstractConfig;
-import it.unipd.dei.webapp.providers.PostgreTableProvider;
-import it.unipd.dei.webapp.providers.TableProvider;
-import it.unipd.dei.webapp.util.CheckedFunction;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
@@ -32,10 +28,6 @@ import org.apache.logging.log4j.message.StringFormatterMessageFactory;
 import javax.naming.InitialContext;
 import javax.naming.NamingException;
 import javax.sql.DataSource;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -47,12 +39,11 @@ import java.sql.SQLException;
  * @since 1.00
  */
 public abstract class AbstractDatabaseServlet extends HttpServlet {
-    private static final PostgreTableProvider TABLE_PROVIDER = new PostgreTableProvider();
 
     /**
      * A LOGGER available for all the subclasses.
      */
-    protected static final Logger LOGGER = LogManager.getLogger(AbstractConfig.class,
+    protected static final Logger LOGGER = LogManager.getLogger(AbstractDatabaseServlet.class,
             StringFormatterMessageFactory.INSTANCE);
 
     /**
@@ -72,8 +63,6 @@ public abstract class AbstractDatabaseServlet extends HttpServlet {
      * The connection pool to the database.
      */
     private DataSource ds;
-
-    private Path configFolder;
 
     /**
      * Gets the {@code DataSource} for managing the connection pool to the database.
@@ -97,14 +86,6 @@ public abstract class AbstractDatabaseServlet extends HttpServlet {
 
             throw new ServletException("Unable to acquire the connection pool to the database", e);
         }
-
-        String configFilePath = config.getInitParameter("configFile");
-        if (configFilePath == null) {
-            LOGGER.error("Cannot load initial configuration file configuration file.");
-            throw new ServletException("Config file not specified in init parameters.");
-        }
-
-        configFolder = Paths.get(configFilePath);
     }
 
     /**
@@ -113,19 +94,6 @@ public abstract class AbstractDatabaseServlet extends HttpServlet {
     public void destroy() {
         ds = null;
         LOGGER.info("Connection pool to the database pool successfully released.");
-    }
-
-    public TableProvider getTableProvider() {
-        return TABLE_PROVIDER;
-    }
-
-    public <T> T loadConfig(CheckedFunction<InputStream, T, IOException> fromJSON, String configFileName) throws IOException {
-        Path configPath = configFolder.resolve(configFileName);
-
-        // Use the ServletContext to read the JSON configuration file
-        try (InputStream is = getServletContext().getResourceAsStream(configPath.toString())) {
-            return fromJSON.apply(is);
-        }
     }
 
     /**
