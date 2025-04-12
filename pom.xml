@@ -1,23 +1,17 @@
 <?xml version="1.0"?>
-
-
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>it.unipd.dei.webapp</groupId> <!-- group the project belongs to -->
-
-    <artifactId>simple-servlet</artifactId><!-- specific project or artifact within the group -->
-
+    <groupId>it.unipd.dei.webapp</groupId>
+    <artifactId>simple-servlet</artifactId>
     <version>1.00</version>
-
     <packaging>war</packaging>
 
-    <!-- Project description elements -->
     <name>Simple Servlet</name>
-
     <description>Basic servlet</description>
-
     <inceptionYear>2025</inceptionYear>
 
     <licenses>
@@ -33,52 +27,38 @@
         <url>http://www.dei.unipd.it/en/</url>
     </organization>
 
-    <!-- Build settings -->
-
-    <!-- Specifies the encoding to be used for project source files -->
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>17</java.version>
         <log4j.version>2.23.0</log4j.version>
     </properties>
 
-    <!-- Configuration of the default build lifecycle -->
     <build>
-        <defaultGoal>compile</defaultGoal>
-
-        <!-- source code folder -->
-        <!-- basedir is the absolute path where the pom file is located! -->
-        <sourceDirectory>${basedir}/src/main/java</sourceDirectory>
-
-        <!-- compiled code folder -->
-        <directory>${basedir}/target</directory>
-
-        <!-- name of the generated package -->
-        <!-- this is the name which appears also in the URIs! Example: http://localhost:8080/finalName -> you can change it as you prefer -->
+        <!-- Using the default Maven project layout:
+             * Source code from src/main/java (no need to explicitly set it)
+             * Output directory as target/
+             * The final WAR will be named simple-servlet-1.00.war -->
         <finalName>${project.artifactId}-${project.version}</finalName>
-
-        <!-- configuration of the plugins for the different goals -->
         <plugins>
-
-            <!-- compiler plugin: source and target code -->
-
+            <!-- Compiler plugin -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.12.1</version>
                 <configuration>
-                    <source>${java.version}</source> <!-- automatically detected -->
+                    <source>${java.version}</source>
                     <target>${java.version}</target>
                 </configuration>
             </plugin>
+
+            <!-- Site plugin -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-site-plugin</artifactId>
                 <version>3.8.2</version>
             </plugin>
 
-            <!-- javadoc plugin: output in the javadoc folder. The Javadoc plugin in Maven is used to automatically
-            generate Java API documentation (Javadoc) for your project's source code. -->
+            <!-- Javadoc plugin -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
@@ -91,7 +71,8 @@
                     <source>${java.version}</source>
                     <doctitle>${project.name} ${project.version} - Web Applications Code Examples</doctitle>
                     <windowtitle>${project.artifactId} ${project.version}</windowtitle>
-                    <bottom>Copyright &#169; ${project.inceptionYear}&#x2013;{currentYear}
+                    <bottom>
+                        Copyright &#169; ${project.inceptionYear}&#x2013;{currentYear}
                         <![CDATA[<a href="https://www.unipd.it/en/" target="_blank">University of Padua</a>, Italy. All rights reserved.]]>
                         <![CDATA[<i>Web Applications</i> is a course of the <a href="https://degrees.dei.unipd.it/master-degrees/computer-engineering/" target="_blank">Master Degree in Computer Engineering</a> of the <a href="https://www.dei.unipd.it/en/" target="_blank">Department of Information Engineering</a>.]]>
                         <![CDATA[<i>Web Applications</i> is part of the teaching activities of the <a href="http://iiia.dei.unipd.it/" target="_blank">Intelligent Interactive Information Access (IIIA) Hub</a>.]]>
@@ -102,7 +83,7 @@
                 </configuration>
             </plugin>
 
-            <!-- packager plugin: create a WAR file to be deployed -->
+            <!-- WAR packaging plugin -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
@@ -112,6 +93,7 @@
                 </configuration>
             </plugin>
 
+            <!-- Surefire plugin for running tests -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -121,40 +103,38 @@
         </plugins>
     </build>
 
-    <!-- Dependencies -->
     <dependencies>
         <dependency>
             <groupId>jakarta.servlet.jsp.jstl</groupId>
             <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
             <version>2.0.0</version>
         </dependency>
-
-
         <dependency>
             <groupId>org.glassfish.web</groupId>
             <artifactId>jakarta.servlet.jsp.jstl</artifactId>
             <version>2.0.0</version>
         </dependency>
-
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <version>42.2.2</version>
         </dependency>
-
         <dependency>
             <groupId>org.apache.tomcat</groupId>
             <artifactId>tomcat-jdbc</artifactId>
             <version>10.0.27</version>
             <scope>provided</scope>
         </dependency>
-
         <dependency>
             <groupId>org.json</groupId>
             <artifactId>json</artifactId>
             <version>20220924</version>
         </dependency>
-
+        <dependency>
+            <groupId>org.jetbrains</groupId>
+            <artifactId>annotations</artifactId>
+            <version>26.0.2</version>
+        </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-web</artifactId>
@@ -177,5 +157,4 @@
             <version>2.14.2</version>
         </dependency>
     </dependencies>
-
 </project>
