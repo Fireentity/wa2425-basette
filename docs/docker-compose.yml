@@ -1,0 +1,9 @@
+version: '3'
+services:
+  latex:
+    image: blang/latex:ubuntu
+    volumes:
+      - ./:/data
+    working_dir: /data
+    command: latexmk -pdf -interaction=nonstopmode -outdir=output -pvc main.tex
+    restart: unless-stopped
