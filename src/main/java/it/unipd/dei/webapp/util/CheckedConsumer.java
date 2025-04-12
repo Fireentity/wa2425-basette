@@ -1,9 +1,18 @@
 package it.unipd.dei.webapp.util;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-
+/**
+ * A task that does not return a result but may throw an exception.
+ * Implementors define a single method with one argument
+ * {@code call}.
+ */
 @FunctionalInterface
-public interface CheckedConsumer {
-    void run(HttpServletRequest req, HttpServletResponse res, String resourceSpecificURI) throws Exception;
+public interface CheckedConsumer<T, E extends Throwable> {
+
+    /**
+     * Executes or throws an exception if unable to do so.
+     *
+     * @throws Exception if unable to compute
+     */
+    void accept(T object) throws E;
+
 }
