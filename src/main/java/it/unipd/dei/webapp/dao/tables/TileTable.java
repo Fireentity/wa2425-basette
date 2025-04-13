@@ -1,32 +1,96 @@
 package it.unipd.dei.webapp.dao.tables;
 
-import it.unipd.dei.webapp.config.TileConfig;
 import it.unipd.dei.webapp.dao.Table;
 import it.unipd.dei.webapp.game.Direction;
+import it.unipd.dei.webapp.resource.config.TileConfig;
 import it.unipd.dei.webapp.resource.entities.Tile;
 import org.intellij.lang.annotations.Language;
 
 import java.sql.*;
 import java.util.List;
+import java.util.Optional;
 
+/**
+ * Manages database operations for the {@code klotski.board_tiles} table.
+ * <p>
+ * This class provides methods to insert tiles into a board and to move
+ * tiles by updating their positions according to the given direction.
+ * </p>
+ */
 public class TileTable implements Table {
-
-    // SQL statement for inserting a tile
     @Language("SQL")
-    private static final String INSERT_TILE =
-            "INSERT INTO klotski.board_tiles (board_id, x, y, width, height, winning) VALUES (?, ?, ?, ?, ?, ?);";
+    private static final String SELECT_TILE =
+            "SELECT id, width, height, x, y, winning, board_id " +
+                    "FROM klotski.tiles WHERE id = ? AND board_id = ?;";
 
-    // SQL statement for moving a tile by updating its coordinates
+
     @Language("SQL")
-    private static final String MOVE_TILE =
-            "UPDATE klotski.board_tiles SET x = x + ?, y = y + ? WHERE id = ?;";
+    private static final String SELECT_TILES_BY_BOARD_ID = """
+            SELECT
+                tiles.id,
+                tiles.board_id,
+                tiles.x,
+                tiles.y,
+                tiles.width,
+                tiles.height,
+                tiles.winning
+            FROM
+                klotski.tiles
+            JOIN
+                klotski.boards ON boards.id = tiles.board_id
+            WHERE
+                boards.id = ?;
+            
+            """;
+
+    @Language("SQL")
+    private static final String SELECT_INITIAL_BOARD_TILES_BY_MATCH_ID = """
+            SELECT
+                tiles.id,
+                tiles.board_id,
+                tiles.x,
+                tiles.y,
+                tiles.width,
+                tiles.height,
+                tiles.winning
+            FROM
+                klotski.tiles
+            JOIN
+                klotski.matches ON matches.initial_board_id = tiles.board_id
+            WHERE
+                matches.id = ?;
+            
+            """;
 
     /**
-     * Inserts a list of tiles for the board identified by matchId.
+     * SQL statement used to insert a new tile into the database.
+     */
+    @Language("SQL")
+    private static final String INSERT_TILE =
+            "INSERT INTO klotski.tiles (board_id, x, y, width, height, winning) VALUES (?, ?, ?, ?, ?, ?);";
+
+    /**
+     * SQL statement used to move an existing tile by updating its coordinates.
+     */
+    @Language("SQL")
+    private static final String MOVE_TILE =
+            "UPDATE klotski.tiles SET x = x + ?, y = y + ? WHERE id = ?;";
+
+    @Language("SQL")
+    private static final String DELETE_TILES_BY_BOARD_ID =
+            "DELETE FROM klotski.tiles WHERE board_id = ?;";
+
+    /**
+     * Inserts a list of tiles into the board specified by its ID.
+     * <p>
+     * Each tile's position, dimensions, and winning status are inserted as part of the batch operation.
+     * If any insertion fails, an exception is thrown.
+     * </p>
      *
-     * @param boardId the board identifier
-     * @param tiles   the list of tiles to be inserted
-     * @throws SQLException if an error occurs during the insertion
+     * @param con     the database connection.
+     * @param boardId the ID of the board to which tiles will be added.
+     * @param tiles   a list of {@link TileConfig} representing the tiles to insert.
+     * @throws SQLException if a database access error occurs or any insertion fails.
      */
     public void insertTiles(Connection con, int boardId, List<TileConfig> tiles) throws SQLException {
         try (PreparedStatement preparedStatement = con.prepareStatement(INSERT_TILE)) {
@@ -49,12 +113,35 @@ public class TileTable implements Table {
         }
     }
 
+    public Optional<Tile> getTileById(Connection con, int tileId, int boardId) throws SQLException {
+        try (ResultSet resultSet = query(con, SELECT_TILE, tileId, boardId)) {
+            return Optional.ofNullable(mapToSingle(resultSet, this::mapToObject));
+        }
+    }
+
+    public List<Tile> getTilesByBoardId(Connection con, int boardId) throws SQLException {
+        try (ResultSet resultSet = query(con, SELECT_TILES_BY_BOARD_ID, boardId)) {
+            return mapToList(resultSet, this::mapToObject);
+        }
+    }
+
+
+    public List<Tile> getInitialBoardTilesByMatchId(Connection con, int matchId) throws SQLException {
+        try (ResultSet resultSet = query(con, SELECT_INITIAL_BOARD_TILES_BY_MATCH_ID, matchId)) {
+            return mapToList(resultSet, this::mapToObject);
+        }
+    }
+
     /**
-     * Updates the position of a tile by shifting it by offsetX and offsetY.
+     * Moves a tile by updating its position based on the specified direction.
+     * <p>
+     * The update shifts the tile by {@code direction.getX()} and {@code direction.getY()} values.
+     * </p>
      *
-     * @param tileId       the identifier of the tile to update
-     * @param direction    the direction where to move the tile
-     * @throws SQLException if an error occurs during the update
+     * @param con       the database connection.
+     * @param tileId    the ID of the tile to move.
+     * @param direction the direction to move the tile.
+     * @throws SQLException if no tile is updated or a database error occurs.
      */
     public void moveTile(Connection con, int tileId, Direction direction) throws SQLException {
         try (Statement statement = update(con, MOVE_TILE, direction.getX(), direction.getY(), tileId)) {
@@ -65,19 +152,35 @@ public class TileTable implements Table {
         }
     }
 
-    public Tile mapToObject(ResultSet result) throws SQLException {
-        if(!result.next()) {
-            return null;
+    public void deleteTilesByBoardId(Connection con, int boardId) throws SQLException {
+        try (Statement statement = update(con, DELETE_TILES_BY_BOARD_ID, boardId)) {
+            int rowsUpdated = statement.getUpdateCount();
+            if (rowsUpdated == 0) {
+                throw new SQLException("No tile updated for id " + boardId);
+            }
         }
+    }
 
+    /**
+     * Maps the current row of a {@link ResultSet} to a {@link Tile} object.
+     * <p>
+     * This method expects the result set to be positioned at the start.
+     * If no rows are present, {@code null} is returned.
+     * </p>
+     *
+     * @param result the result set containing tile data.
+     * @return a {@link Tile} object, or {@code null} if the result set is empty.
+     * @throws SQLException if a database access error occurs.
+     */
+    public Tile mapToObject(ResultSet result) throws SQLException {
         return new Tile(
-                result.getInt( "tile_id"),
-                result.getInt("tile_width"),
-                result.getInt("tile_height"),
-                result.getInt("tile_x"),
-                result.getInt("tile_y"),
-                result.getBoolean("tile_winning"),
-                result.getInt("tile_board_id")
+                result.getInt("id"),
+                result.getInt("width"),
+                result.getInt("height"),
+                result.getInt("x"),
+                result.getInt("y"),
+                result.getBoolean("winning"),
+                result.getInt("board_id")
         );
     }
 }

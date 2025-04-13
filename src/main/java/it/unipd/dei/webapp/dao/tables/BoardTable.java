@@ -8,40 +8,22 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.Optional;
 
 /**
  * The {@code BoardTable} class provides methods to perform CRUD operations
  * on the {@code klotski.boards} table in the database, as well as mapping
- * SQL results into {@link Board} objects including their associated tiles.
+ * SQL results into {@link Board}.
  */
 public class BoardTable implements Table {
 
     /**
-     * SQL query to select a board and its tiles based on a match ID.
+     * SQL query to select a board based on the ID.
      */
     @Language("SQL")
-    private static final String SELECT_CURRENT_BOARD =
-            "SELECT boards.id as board_id, boards.width as board_width, boards.height as board_height, boards.exit_x as board_exit_x, boards.exit_y as board_exit_y, " +
-                    "board_tiles.id as tile_id, board_tiles.x as tile_x, board_tiles.y as tile_y, board_tiles.width as tile_width, " +
-                    "board_tiles.height as tile_height, board_tiles.winning as tile_winning, board_tiles.board_id as board_id " +
+    private static final String SELECT_BOARD_BY_ID =
+            "SELECT boards.id, boards.width, boards.height, boards.exit_x, boards.exit_y " +
                     "FROM klotski.boards " +
-                    "JOIN klotski.board_tiles ON boards.id = board_tiles.board_id " +
-                    "JOIN klotski.matches ON boards.id = matches.board_id " +
-                    "WHERE matches.id = ?;";
-
-    /**
-     * SQL query to select a board and its tiles based on a match ID.
-     */
-    @Language("SQL")
-    private static final String SELECT_INITIAL_BOARD =
-            "SELECT boards.id as board_id, boards.width as board_width, boards.height as board_height, boards.exit_x as board_exit_x, boards.exit_y as board_exit_y, " +
-                    "tile.id as tile_id, tile.x as tile_x, tile.y as tile_y, tile.width as tile_width, " +
-                    "tile.height as tile_height, tile.winning as tile_winning, tile.board_id as board_id " +
-                    "FROM klotski.boards " +
-                    "JOIN klotski.board_tiles as tile ON boards.id = tile.board_id " +
-                    "JOIN klotski.matches ON boards.id = matches.initial_board_id " +
-                    "WHERE matches.id = ?;";
+                    "WHERE boards.id = ?;";
 
     /**
      * SQL query to insert a new board into the database.
@@ -60,52 +42,26 @@ public class BoardTable implements Table {
                     "FROM klotski.matches " +
                     "WHERE boards.id = matches.board_id AND matches.id = ?;";
 
-
     /**
      * SQL query to delete a board based on its match ID.
      */
     @Language("SQL")
-    private static final String DELETE_BOARD =
-            "DELETE FROM klotski.boards WHERE match_id = ?;";
-
-
-    /**
-     * The {@link TileTable} instance used to retrieve and map tile data.
-     */
-    private final TileTable tileTable;
+    private static final String DELETE_BOARD_BY_MATCH_ID =
+            "DELETE FROM klotski.boards " +
+                    "USING klotski.matches " +
+                    "WHERE matches.board_id = boards.id " +
+                    "AND matches.id = ?;";
 
     /**
-     * Constructs a {@code BoardTable} with the given {@link TileTable} dependency.
+     * Retrieves the board for the specified ID.
      *
-     * @param tileTable the tile table used for tile-related operations.
-     */
-    public BoardTable(TileTable tileTable) {
-        this.tileTable = tileTable;
-    }
-
-    /**
-     * Retrieves the board (along with its associated tiles) for the specified match ID.
-     *
-     * @param matchId the board (match) identifier.
+     * @param boardId the match identifier.
      * @return a populated Board object or null if not found.
      * @throws SQLException if a database access error occurs.
      */
-    public Optional<Board> getBoardByMatchId(Connection con, int matchId) throws SQLException {
-        try (ResultSet resultSet = query(con, SELECT_CURRENT_BOARD, matchId)) {
-            return Optional.ofNullable(mapToSingle(resultSet, this::mapToObject));
-        }
-    }
-
-    /**
-     * Retrieves the board (along with its associated tiles) for the specified match ID.
-     *
-     * @param matchId the board (match) identifier.
-     * @return a populated Board object or null if not found.
-     * @throws SQLException if a database access error occurs.
-     */
-    public Optional<Board> getInitialBoardByMatchId(Connection con, int matchId) throws SQLException {
-        try (ResultSet resultSet = query(con, SELECT_INITIAL_BOARD, matchId)) {
-            return Optional.ofNullable(mapToSingle(resultSet, this::mapToObject));
+    public Board getBoardById(Connection con, int boardId) throws SQLException {
+        try (ResultSet resultSet = query(con, SELECT_BOARD_BY_ID, boardId)) {
+            return mapToSingle(resultSet, this::mapToObject);
         }
     }
 
@@ -162,7 +118,7 @@ public class BoardTable implements Table {
      * @throws SQLException if the deletion fails or affects no rows.
      */
     public void deleteBoard(Connection con, int matchId) throws SQLException {
-        try (Statement statement = update(con, DELETE_BOARD, matchId)) {
+        try (Statement statement = update(con, DELETE_BOARD_BY_MATCH_ID, matchId)) {
             int rows = statement.getUpdateCount();
             if (rows == 0) {
                 throw new SQLException("Board deletion failed for match id " + matchId);
@@ -179,11 +135,11 @@ public class BoardTable implements Table {
      */
     public Board mapToObject(ResultSet result) throws SQLException {
         return new Board(
-                result.getInt("board_id"),
-                result.getInt("board_width"),
-                result.getInt("board_height"),
-                result.getInt("board_exit_x"),
-                result.getInt("board_exit_y"),
-                mapToList(result, tileTable::mapToObject));
+                result.getInt("id"),
+                result.getInt("width"),
+                result.getInt("height"),
+                result.getInt("exit_x"),
+                result.getInt("exit_y")
+        );
     }
 }

@@ -53,11 +53,7 @@ public interface Table {
      * @throws SQLException if there's an unexpected database error
      */
     default ResultSet query(Connection connection, @Language("SQL") String sql, Object... parameters) throws SQLException {
-        PreparedStatement statement = connection.prepareStatement(
-                sql,
-                ResultSet.TYPE_SCROLL_INSENSITIVE,
-                ResultSet.CONCUR_READ_ONLY
-        );
+        PreparedStatement statement = connection.prepareStatement(sql);
         prepare(statement, parameters);
         return statement.executeQuery();
     }
@@ -75,8 +71,6 @@ public interface Table {
     ) throws SQLException {
         Map<K, T> map = new HashMap<>();
 
-        result.beforeFirst();
-
         while (result.next()) {
             K key = mapToKeyFunction.apply(result);
             T value = mapToObjectFunction.apply(result);
@@ -92,8 +86,6 @@ public interface Table {
     ) throws SQLException {
         List<T> list = new ArrayList<>();
 
-        result.beforeFirst();
-
         while (result.next()) {
             list.add(mapToObjectFunction.apply(result));
         }
@@ -105,8 +97,6 @@ public interface Table {
             ResultSet result,
             CheckedFunction<ResultSet, T, SQLException> mapToObjectFunction
     ) throws SQLException {
-
-        result.beforeFirst();
 
         if (!result.next()) {
             return null;
