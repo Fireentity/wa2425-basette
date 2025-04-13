@@ -1,58 +1,157 @@
 package it.unipd.dei.webapp.rest.resources;
 
-import java.util.ArrayList;
+import it.unipd.dei.webapp.rest.resources.parameters.QueryParameterValidator;
+import it.unipd.dei.webapp.rest.resources.parameters.UriParameterValidator;
+import it.unipd.dei.webapp.util.CheckedConsumer;
+import jakarta.servlet.http.HttpServletRequest;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Utility class for handling URL patterns with placeholders.
- * For example, a pattern "/replay/{matchId}" is converted to a regex that captures the matchId.
+ * Represents a route pattern for RESTful endpoints with support for URI path parameters
+ * and query parameter validation.
+ * <p>
+ * Patterns are compiled into regular expressions and matched against incoming request URIs.
+ * Supports extracting named parameters from the URI and validating query parameters using
+ * provided validators.
+ * </p>
+ *
+ * <p>Example pattern: <code>/match/{matchId}/replay</code></p>
  */
 public class RoutePattern {
 
-    private static final Pattern PARAMETER_PATTERN = Pattern.compile("\\{([^}]+)}");
-    private final List<String> paramNames = new ArrayList<>();
+    /**
+     * A list of validators applied to URI path parameters (e.g., /user/{id}).
+     */
+    private final List<UriParameterValidator> uriParameterValidators;
+
+    /**
+     * A list of validators applied to query parameters (e.g., ?page=1).
+     */
+    private final List<QueryParameterValidator> queryParameterValidators;
+
+    /**
+     * The list of parameter names.
+     */
+    private final List<String> paramNames;
+
+    /**
+     * The compiled regular expression pattern used to match the request URI.
+     */
     private final Pattern pattern;
 
-    public RoutePattern(String routePattern) {
-        String computedPattern = routePattern;
-        Matcher matcher = PARAMETER_PATTERN.matcher(routePattern);
-        while (matcher.find()) {
-            String paramName = matcher.group(1);
-            paramNames.add(paramName);
-            computedPattern = computedPattern.replace("{" + paramName + "}", "(\\w+)");
-        }
-
-
-        this.pattern = Pattern.compile(computedPattern);
+    /**
+     * Creates a new {@code RoutePattern} instance with associated validators and pattern.
+     *
+     * @param uriParameterValidators   list of validators for URI path parameters.
+     * @param queryParameterValidators list of validators for query parameters.
+     * @param paramNames               list of parameter names in URI.
+     * @param uriRegex                 the regular expression for matching the route.
+     */
+    public RoutePattern(
+            List<UriParameterValidator> uriParameterValidators,
+            List<QueryParameterValidator> queryParameterValidators,
+            List<String> paramNames,
+            String uriRegex) {
+        pattern = Pattern.compile(uriRegex);
+        this.uriParameterValidators = uriParameterValidators;
+        this.queryParameterValidators = queryParameterValidators;
+        this.paramNames = paramNames;
     }
 
-    private Map<String, String> getPropertiesMap(String url) {
-        Map<String, String> properties = new HashMap<>();
+    /**
+     * Checks if the given URI matches this route pattern.
+     *
+     * @param uri the URI to match.
+     * @return {@code true} if the URI matches; {@code false} otherwise.
+     */
+    public boolean matches(String uri) {
+        Matcher matcher = pattern.matcher(uri);
+        return matcher.find();
+    }
+
+    /**
+     * Extracts parameter values from the URI if the pattern matches.
+     * Also validates URI parameters using the registered validators.
+     *
+     * @param url           the incoming request URI.
+     * @param errorConsumer a consumer to collect error messages during validation.
+     * @return a map of parameter names to their extracted values; {@code null} if validation fails.
+     */
+    private Map<String, String> getParametersMap(String url, Consumer<String> errorConsumer) {
+        Map<String, String> paramValues = new HashMap<>();
 
         Matcher matcher = pattern.matcher(url);
         if (!matcher.find()) {
             return Map.of();
         }
 
-        // Iterate through groups avoiding group 0 (entire match)
-        for (int i = 0; i < matcher.groupCount(); i++) {
-            properties.put(paramNames.get(i), matcher.group(i+1));
+        // Iterate ignoring the group of the query string
+        for (int i = 0; i < matcher.groupCount() - 1; i++) {
+            String parameterValue = matcher.group(i + 1);
+            if (!uriParameterValidators.get(i).validate(errorConsumer, parameterValue)) {
+                return null;
+            }
+            paramValues.put(paramNames.get(i), matcher.group(i + 1));
         }
 
-        return properties;
+        return paramValues;
     }
 
     /**
-     * Instantiates a ParsedUrl object for the given URL.
+     * Parses the request URI and query parameters, validates them, and invokes the callback
+     * with a parsed route pattern if successful.
      *
-     * @param url the concrete URL (e.g. "/replay/12345")
-     * @return a new ParsedUrl instance which caches the extracted properties.
+     * @param url           the concrete request URI.
+     * @param req           the HTTP servlet request containing query parameters.
+     * @param onSuccess     the callback to invoke with the parsed parameters on success.
+     * @param errorConsumer a consumer to handle error messages on validation failure.
      */
-    public ParsedRoutePattern parse(String url) {
-        return new ParsedRoutePattern(getPropertiesMap(url));
+    public <E extends Throwable> void checkedParse(String url,
+                                            HttpServletRequest req,
+                                            CheckedConsumer<ParsedRoutePattern, E> onSuccess,
+                                            Consumer<String> errorConsumer) throws E {
+        for (QueryParameterValidator validator : queryParameterValidators) {
+            if (!validator.validate(errorConsumer, req.getParameter(validator.getName()))) {
+                return;
+            }
+        }
+
+        Map<String, String> paramValues = getParametersMap(url, errorConsumer);
+        if (paramValues == null) {
+            return;
+        }
+        onSuccess.accept(new ParsedRoutePattern(paramValues, req));
+    }
+
+    /**
+     * Parses the request URI and query parameters, validates them, and invokes the callback
+     * with a parsed route pattern if successful.
+     *
+     * @param url           the concrete request URI.
+     * @param req           the HTTP servlet request containing query parameters.
+     * @param onSuccess     the callback to invoke with the parsed parameters on success.
+     * @param errorConsumer a consumer to handle error messages on validation failure.
+     */
+    public void parse(String url,
+                      HttpServletRequest req,
+                      Consumer<ParsedRoutePattern> onSuccess,
+                      Consumer<String> errorConsumer) {
+        for (QueryParameterValidator validator : queryParameterValidators) {
+            if (!validator.validate(errorConsumer, req.getParameter(validator.getName()))) {
+                return;
+            }
+        }
+
+        Map<String, String> paramValues = getParametersMap(url, errorConsumer);
+        if (paramValues == null) {
+            return;
+        }
+        onSuccess.accept(new ParsedRoutePattern(paramValues, req));
     }
 }
