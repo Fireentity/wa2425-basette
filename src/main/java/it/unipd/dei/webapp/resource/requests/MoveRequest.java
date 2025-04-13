@@ -32,37 +32,21 @@ public class MoveRequest extends AbstractResource {
      * JSON parser for creating and serializing {@code MoveRequest} objects.
      */
     public static final ResourceJsonParser<MoveRequest> PARSER = new ResourceJsonParser<>(MoveRequest::create)
-            .addEnum("direction", Direction.class, MoveRequest::getDirection)
-            .addInt("tileId", MoveRequest::getTileId)
-            .addInt("matchId", MoveRequest::getMatchId);
+            .addEnumNotNull("direction", Direction.class, MoveRequest::getDirection);
 
     /**
      * The direction in which the tile should be moved.
      */
     private final Direction direction;
 
-    /**
-     * The ID of the tile to be moved.
-     */
-    private final int tileId;
-
-    /**
-     * The ID of the match in which the move is being performed.
-     */
-    private final int matchId;
-
 
     /**
      * Constructs a new {@code MoveRequest} instance.
      *
      * @param direction the direction of movement
-     * @param tileId    the ID of the tile to move
-     * @param matchId   the match ID the move belongs to
      */
-    public MoveRequest(Direction direction, int tileId, int matchId) {
+    public MoveRequest(Direction direction) {
         this.direction = direction;
-        this.tileId = tileId;
-        this.matchId = matchId;
     }
 
     /**
@@ -73,9 +57,7 @@ public class MoveRequest extends AbstractResource {
      */
     private static MoveRequest create(ParsedJson json) {
         return new MoveRequest(
-                json.get("direction"),
-                json.get("tileId"),
-                json.get("matchId")
+                json.get("direction")
         );
     }
 
@@ -86,24 +68,6 @@ public class MoveRequest extends AbstractResource {
      */
     public Direction getDirection() {
         return direction;
-    }
-
-    /**
-     * Gets the ID of the tile to be moved.
-     *
-     * @return the tile ID
-     */
-    public int getTileId() {
-        return tileId;
-    }
-
-    /**
-     * Gets the ID of the match in which the move is being made.
-     *
-     * @return the match ID
-     */
-    public int getMatchId() {
-        return matchId;
     }
 
     /**

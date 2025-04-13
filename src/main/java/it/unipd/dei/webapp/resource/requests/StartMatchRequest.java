@@ -9,6 +9,7 @@ import it.unipd.dei.webapp.resource.AbstractResource;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.function.Consumer;
 
 /**
  * Represents a client request to start a new Klotski match.
@@ -23,7 +24,7 @@ public class StartMatchRequest extends AbstractResource {
      * JSON parser used for converting between {@code StartMatchRequest} and JSON.
      */
     public static final ResourceJsonParser<StartMatchRequest> PARSER = new ResourceJsonParser<>(StartMatchRequest::create)
-            .addString("configuration", StartMatchRequest::getConfiguration);
+            .addStringNotNull("configuration", StartMatchRequest::getConfiguration);
 
     /**
      * The name of the board configuration to be used for this match.
@@ -68,7 +69,7 @@ public class StartMatchRequest extends AbstractResource {
      * @return the parsed {@code StartMatchRequest}
      * @throws IOException if reading or parsing fails
      */
-    public static StartMatchRequest fromJSON(InputStream in) throws IOException {
+    public static StartMatchRequest fromJSON(Consumer<String> errorConsumer, InputStream in) throws IOException {
         try (JsonParser parser = JSON_FACTORY.createParser(in)) {
             return PARSER.fromJson(parser);
         }

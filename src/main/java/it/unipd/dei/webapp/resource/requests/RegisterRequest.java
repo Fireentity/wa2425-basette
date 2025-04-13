@@ -20,11 +20,22 @@ import java.io.OutputStream;
 public class RegisterRequest extends AbstractResource {
 
     /**
+     * Regex to validate the password. Requires at least one uppercase letter, one digit,
+     * and a minimum length of 8 characters.
+     */
+    private static final String REGEX_PSW = "^(?=.*[A-Z])(?=.*[0-9]).{8,}$";
+
+    /**
+     * Regex to validate the email address (used as username). Ensures standard email format.
+     */
+    private static final String REGEX_USERNAME = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
+
+    /**
      * JSON parser for converting between {@code RegisterRequest} objects and JSON.
      */
     public static final ResourceJsonParser<RegisterRequest> PARSER = new ResourceJsonParser<>(RegisterRequest::create)
-            .addString("email", RegisterRequest::getEmail)
-            .addString("password", RegisterRequest::getPassword);
+            .addRegexStringNotNull("email", REGEX_USERNAME, RegisterRequest::getEmail)
+            .addRegexStringNotNull("password", REGEX_PSW, RegisterRequest::getPassword);
 
     /**
      * The email address submitted for registration.

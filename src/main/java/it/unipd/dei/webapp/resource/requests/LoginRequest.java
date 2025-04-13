@@ -24,8 +24,8 @@ public class LoginRequest extends AbstractResource {
      * A JSON parser for creating and serializing {@code LoginRequest} objects.
      */
     public static final ResourceJsonParser<LoginRequest> PARSER = new ResourceJsonParser<>(LoginRequest::create)
-            .addString("email", LoginRequest::getEmail)
-            .addString("password", LoginRequest::getPassword);
+            .addStringNotNull("email", LoginRequest::getEmail)
+            .addStringNotNull("password", LoginRequest::getPassword);
 
     /**
      * The email address of the user attempting to log in.
