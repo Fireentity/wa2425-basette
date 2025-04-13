@@ -5,17 +5,18 @@ import it.unipd.dei.webapp.game.Direction;
 import it.unipd.dei.webapp.parser.ParsedJson;
 import it.unipd.dei.webapp.parser.ResourceJsonParser;
 import it.unipd.dei.webapp.resource.AbstractResource;
+import it.unipd.dei.webapp.resource.config.TileConfig;
 
 import java.io.IOException;
 import java.io.OutputStream;
 
 /**
  * Concrete implementation of a rectangular tile.
- *  <p>
- *  Each tile is defined by a unique identifier, size (width and height), position (x and y),
- *  a boolean flag indicating whether it is the winning tile, and a reference to the board it belongs to.
- *  </p>
- *  This class is immutable—any transformation (like movement) produces a new Tile instance.
+ * <p>
+ * Each tile is defined by a unique identifier, size (width and height), position (x and y),
+ * a boolean flag indicating whether it is the winning tile, and a reference to the board it belongs to.
+ * </p>
+ * This class is immutable—any transformation (like movement) produces a new Tile instance.
  */
 public class Tile extends AbstractResource {
 
@@ -23,13 +24,13 @@ public class Tile extends AbstractResource {
      * JSON parser for converting between {@code Tile} objects and their JSON representation.
      */
     public static final ResourceJsonParser<Tile> PARSER = new ResourceJsonParser<>(Tile::create)
-            .addInt("id",Tile::getId)
-            .addInt("width",Tile::getWidth)
-            .addInt("height",Tile::getHeight)
-            .addInt("x", Tile::getX)
-            .addInt("y", Tile::getY)
-            .addBoolean("winning", Tile::isWinning)
-            .addInt("boardId", Tile::getBoardId);
+            .addIntNotNull("id", Tile::getId)
+            .addIntNotNull("width", Tile::getWidth)
+            .addIntNotNull("height", Tile::getHeight)
+            .addIntNotNull("x", Tile::getX)
+            .addIntNotNull("y", Tile::getY)
+            .addBooleanNotNull("winning", Tile::isWinning)
+            .addIntNotNull("boardId", Tile::getBoardId);
 
     /**
      * The unique identifier for the tile.
@@ -69,13 +70,13 @@ public class Tile extends AbstractResource {
     /**
      * Constructs a new {@code Tile} instance.
      *
-     * @param id            the unique identifier of the tile
-     * @param width         the width of the tile
-     * @param height        the height of the tile
-     * @param x             the x-coordinate of the tile's top-left corner
-     * @param y             the y-coordinate of the tile's top-left corner
-     * @param winning       {@code true} if this is the winning tile, {@code false} otherwise
-     * @param boardMatchId  the ID of the board match this tile belongs to
+     * @param id      the unique identifier of the tile
+     * @param width   the width of the tile
+     * @param height  the height of the tile
+     * @param x       the x-coordinate of the tile's top-left corner
+     * @param y       the y-coordinate of the tile's top-left corner
+     * @param winning {@code true} if this is the winning tile, {@code false} otherwise
+     * @param boardId the ID of the board match this tile belongs to
      */
     public Tile(Integer id, int width, int height, int x, int y, boolean winning, Integer boardId) {
         this.id = id;
@@ -188,10 +189,20 @@ public class Tile extends AbstractResource {
     @Override
     public void writeJSON(OutputStream out) throws IOException {
         try (JsonGenerator jg = JSON_FACTORY.createGenerator(out)) {
-            PARSER.toJson(this,jg);
+            PARSER.toJson(this, jg);
             jg.flush();
         } catch (IOException e) {
             throw new IOException("Error while writing Tile to JSON", e);
         }
+    }
+
+    public TileConfig toConfig() {
+        return new TileConfig(
+                width,
+                height,
+                x,
+                y,
+                winning
+        );
     }
 }

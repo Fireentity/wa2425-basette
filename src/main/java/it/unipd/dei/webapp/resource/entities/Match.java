@@ -28,10 +28,12 @@ public class Match extends AbstractResource {
      * JSON parser for {@code Match} objects.
      */
     public static final ResourceJsonParser<Match> PARSER = new ResourceJsonParser<>(Match::create)
-            .addInt("id",Match::getId)
-            .addLong("createdAt", Match::getCreatedAt)
-            .addBoolean("finished", Match::isFinished)
-            .addInt("userId", Match::getUserId);
+            .addIntNotNull("id",Match::getId)
+            .addLongNotNull("createdAt", Match::getCreatedAt)
+            .addBooleanNotNull("finished", Match::isFinished)
+            .addIntNotNull("userId", Match::getUserId)
+            .addIntNotNull("initialBoardId", Match::getInitialBoardId)
+            .addIntNotNull("boardId", Match::getBoardId);
 
     /**
      * Unique identifier of the match.
@@ -53,11 +55,17 @@ public class Match extends AbstractResource {
      */
     private final int userId;
 
-    public Match(int id, long createdAt, boolean finished, int userId) {
+    private final int initialBoardId;
+
+    private final int boardId;
+
+    public Match(int id, long createdAt, boolean finished, int userId, int initialBoardId, int boardId) {
         this.id = id;
         this.createdAt = createdAt;
         this.finished = finished;
         this.userId = userId;
+        this.initialBoardId = initialBoardId;
+        this.boardId = boardId;
     }
 
     private static Match create(ParsedJson json) {
@@ -65,7 +73,9 @@ public class Match extends AbstractResource {
                 json.get("id"),
                 json.get("createdAt"),
                 json.get("finished"),
-                json.get("userId")
+                json.get("userId"),
+                json.get("initialBoardId"),
+                json.get("boardId")
         );
     }
 
@@ -98,6 +108,14 @@ public class Match extends AbstractResource {
 
     public int getUserId() {
         return userId;
+    }
+
+    public int getInitialBoardId() {
+        return initialBoardId;
+    }
+
+    public int getBoardId() {
+        return boardId;
     }
 
     /**

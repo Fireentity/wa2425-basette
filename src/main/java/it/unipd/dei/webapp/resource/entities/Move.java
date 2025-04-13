@@ -2,6 +2,7 @@ package it.unipd.dei.webapp.resource.entities;
 
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.core.JsonParser;
+import it.unipd.dei.webapp.game.Direction;
 import it.unipd.dei.webapp.parser.ParsedJson;
 import it.unipd.dei.webapp.parser.ResourceJsonParser;
 import it.unipd.dei.webapp.resource.AbstractResource;
@@ -24,15 +25,16 @@ public class Move extends AbstractResource {
      * JSON parser used for serializing and deserializing {@code Move} instances.
      */
     public static final ResourceJsonParser<Move> PARSER = new ResourceJsonParser<>(Move::create)
-            .addInt("tileId", Move::getTileId)
-            .addInt("matchId", Move::getMatchId)
-            .addShort("direction", Move::getDirection);
+            .addIntNotNull("id", Move::getId)
+            .addIntNotNull("tileId", Move::getTileId)
+            .addIntNotNull("matchId", Move::getMatchId)
+            .addEnumNotNull("direction", Direction.class, Move::getDirection);
 
     /**
      * The direction of the move, represented as a short integer, to facilitate writing it in database
      * Typically mapped using {@code Direction.fromCode()}.
      */
-    private final Short direction;
+    private final Direction direction;
 
     /**
      * The ID of the tile that was moved.
@@ -44,6 +46,8 @@ public class Move extends AbstractResource {
      */
     private final int matchId;
 
+    private final int id;
+
     /**
      * Constructs a {@code Move} with the given direction, tile ID, and match ID.
      *
@@ -51,10 +55,11 @@ public class Move extends AbstractResource {
      * @param tileId    the ID of the tile being moved
      * @param matchId   the ID of the match the move is part of
      */
-    public Move(Short direction, int tileId, int matchId) {
+    public Move(Direction direction, int tileId, int matchId, int id) {
         this.direction = direction;
         this.tileId = tileId;
         this.matchId = matchId;
+        this.id = id;
     }
 
     /**
@@ -67,7 +72,8 @@ public class Move extends AbstractResource {
         return new Move(
                 json.get("direction"),
                 json.get("tileId"),
-                json.get("matchId")
+                json.get("matchId"),
+                json.get("id")
         );
     }
 
@@ -76,7 +82,7 @@ public class Move extends AbstractResource {
      *
      * @return the direction code (short integer)
      */
-    public Short getDirection() {
+    public Direction getDirection() {
         return direction;
     }
 
@@ -96,6 +102,10 @@ public class Move extends AbstractResource {
      */
     public int getMatchId() {
         return matchId;
+    }
+
+    public int getId() {
+        return id;
     }
 
     /**
