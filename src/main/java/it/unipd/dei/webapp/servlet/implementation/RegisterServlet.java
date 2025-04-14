@@ -1,7 +1,6 @@
 package it.unipd.dei.webapp.servlet.implementation;
 
 import it.unipd.dei.webapp.dao.implementation.InsertUserDAO;
-import it.unipd.dei.webapp.dao.tables.UserTable;
 import it.unipd.dei.webapp.resource.entities.Message;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import it.unipd.dei.webapp.servlet.LogContext;
@@ -109,7 +108,7 @@ public final class RegisterServlet extends AbstractDatabaseServlet {
         try {
             // Create a new User record.
             // Insert the new user using InsertUserDAO.
-            new InsertUserDAO(getConnection(),  email, password, new UserTable()).access();
+            new InsertUserDAO(getConnection(),  email, password).access();
         } catch (SQLException sqle) {
             LOGGER.error("Database error while registering the user.", sqle);
             m = new Message("Database error while registering the user.", "E5A1", sqle.getMessage());
