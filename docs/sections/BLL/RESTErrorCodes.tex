@@ -1,0 +1,88 @@
+\subsection{REST Error Codes}\label{subsec:rest-error-codes}
+
+The following table summarizes the error codes used in the REST API. Each row indicates the endpoint along with its error code, the corresponding HTTP status code, and a brief description of the error (e.g., wrong URI format, resource not found, internal server error, or conflict).
+
+\begin{longtable}{|p{.15\columnwidth}|p{.2\columnwidth}|p{.6\columnwidth}|}
+    \hline
+    \textbf{Error Code} & \textbf{HTTP Status} & \textbf{Description}                                                                                                         \\
+    \hline
+% Endpoints: GET /protected/user/{userId}/match
+    EUM05               & 400                  & GET \texttt{/protected/user/\{userId\}/match}: Malformed URI or invalid query parameters.                                    \\
+    \hline
+    EUM10               & 404                  & GET \texttt{/protected/user/\{userId\}/match}: No matches found for the specified user.                                      \\
+    \hline
+    EUM15               & 500                  & GET \texttt{/protected/user/\{userId\}/match}: Internal server error during match retrieval.                                 \\
+    \hline
+% Endpoints: POST /protected/match/{matchId}/reset
+    EMR05               & 400                  & POST \texttt{/protected/match/\{matchId\}/reset}: Malformed URI.                                                             \\
+    \hline
+    EMR15               & 409                  & POST \texttt{/protected/match/\{matchId\}/reset}: Conflict - reset not allowed (match already finished).                     \\
+    \hline
+    EMR20               & 500                  & POST \texttt{/protected/match/\{matchId\}/reset}: Internal server error during match reset.                                  \\
+    \hline
+% Endpoints: GET /protected/board/{boardId}
+    EBI05               & 400                  & GET \texttt{/protected/board/\{boardId\}}: Malformed URI.                                                                    \\
+    \hline
+    EBI10               & 404                  & GET \texttt{/protected/board/\{boardId\}}: Board not found.                                                                  \\
+    \hline
+    EBI15               & 500                  & GET \texttt{/protected/board/\{boardId\}}: Internal server error during board retrieval.                                     \\
+    \hline
+% Endpoints: POST /protected/match (Create a Match)
+    EMM05               & 400                  & POST \texttt{/protected/match}: Malformed URI.                                                                               \\
+    \hline
+    EMM10               & 400                  & POST \texttt{/protected/match}: Malformed request.                                                                           \\
+    \hline
+    EMM15               & 500                  & POST \texttt{/protected/match}: Internal server error during match creation.                                                 \\
+    \hline
+% Endpoints: POST /protected/match/{matchId}/tile/{tileId}/move
+    ETM05               & 400                  & POST \texttt{/protected/match/\{matchId\}/tile/\{tileId\}/move}: Malformed URI or request payload.                           \\
+    \hline
+    ETM10               & 409                  & POST \texttt{/protected/match/\{matchId\}/tile/\{tileId\}/move}: Conflict - invalid move (collision or game state conflict). \\
+    \hline
+    ETM15               & 500                  & POST \texttt{/protected/match/\{matchId\}/tile/\{tileId\}/move}: Internal server error during tile movement.                 \\
+    \hline
+% Endpoints: POST /auth/register
+    EUR05               & 400                  & POST \texttt{/auth/register}: Malformed request or missing registration fields.                                              \\
+    \hline
+    EUR10               & 409                  & POST \texttt{/auth/register}: Conflict - email already registered.                                                           \\
+    \hline
+    EUR15               & 500                  & POST \texttt{/auth/register}: Internal server error during user registration.                                                \\
+    \hline
+    EUR20               & 400                  & POST \texttt{/auth/register}: Malformed URI.                                                                                 \\
+    \hline
+% Endpoints: POST /auth/login
+    EUL05               & 400                  & POST \texttt{/auth/login}: Malformed request or missing login credentials.                                                   \\
+    \hline
+    EUL10               & 500                  & POST \texttt{/auth/login}: Internal server error during login.                                                               \\
+    \hline
+% Endpoints: GET /protected/match/{matchId}/replay
+    ERM05               & 400                  & GET \texttt{/protected/match/\{matchId\}/replay}: Malformed URI or query error.                                              \\
+    \hline
+    ERM10               & 404                  & GET \texttt{/protected/match/\{matchId\}/replay}: Match or replay data not found.                                            \\
+    \hline
+    ERM15               & 500                  & GET \texttt{/protected/match/\{matchId\}/replay}: Internal server error during replay retrieval.                             \\
+    \hline
+% Endpoints: POST /protected/match/{matchId}/undo
+    EDU05               & 400                  & POST \texttt{/protected/match/\{matchId\}/undo}: Malformed URI.                                                              \\
+    \hline
+    EDU10               & 409                  & POST \texttt{/protected/match/\{matchId\}/undo}: Conflict - unable to undo move due to game state constraints.               \\
+    \hline
+    EDU15               & 500                  & POST \texttt{/protected/match/\{matchId\}/undo}: Internal server error during undo operation.                                \\
+    \hline
+% Endpoints: GET /protected/board/{boardId}/tile
+    EBT05               & 400                  & GET \texttt{/protected/board/\{boardId\}/tile}: Malformed URI.                                                               \\
+    \hline
+    EBT10               & 404                  & GET \texttt{/protected/board/\{boardId\}/tile}: No tiles found for the board.                                                \\
+    \hline
+    EBT15               & 500                  & GET \texttt{/protected/board/\{boardId\}/tile}: Internal server error during tile retrieval.                                 \\
+    \hline
+% Endpoints: GET /protected/board/configs
+    ECC05               & 400                  & GET \texttt{/protected/board/configs}: Malformed URI.                                                                        \\
+    \hline
+% Reused
+    EGE00               & 404                  & Something is not found.                                                                        \\
+    \hline
+    \caption{REST API Error Codes}
+    \label{tab:restErrorCodes}
+\end{longtable}
+
