@@ -1,0 +1,19 @@
+
+\subsection{REST API Summary}\label{subsec:rest-api-summary}
+
+\begin{longtable}{|p{.375\columnwidth}|p{.1\columnwidth}|p{.35\columnwidth}|p{.1\columnwidth}|}
+\hline
+\textbf{URI} & \textbf{Method} & \textbf{Description} & \textbf{Filter} \\ \hline
+/auth/login & POST & User authentication. & --- \\ \hline
+/auth/register & POST & User registration. & --- \\ \hline
+/protected/match & POST & Start a new match. & AuthFilter \\ \hline
+/protected/board/\{boardId\} & GET & Retrieve current board state. & AuthFilter \\ \hline
+/protected/board/configs & GET & Retrieve board configurations. & AuthFilter \\ \hline
+/protected/board/\{boardId\}/tile & GET & Retrieve all tiles of a board. & AuthFilter \\ \hline
+\makecell[l]{/protected/user/\{userId\}/match?\\ \hspace{8} pageNumber=\{pageNumber\}\&\\ \hspace{8} pageSize=\{pageSize\}} & GET & Retrieve paginated matches of a user. & AuthFilter \\ \hline
+/protected/match/\{matchId\}/reset & POST & Reset match board to initial configuration. & AuthFilter \\ \hline
+/protected/match/\{matchId\}/replay & GET & Retrieve move history for match replay. & AuthFilter \\ \hline
+\makecell[l]{/protected/match/\{matchId\}/tile/\\ \hspace{8} \{tileId\}/move} & POST & Execute a tile move. & AuthFilter \\ \hline
+/protected/match/\{matchId\}/undo & POST & Undo the last move in a match. & AuthFilter \\ \hline
+\caption{Main REST API entrypoints}
+\end{longtable}

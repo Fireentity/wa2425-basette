@@ -1,0 +1,35 @@
+\subsection{Class Diagram}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{sections/BLL/ClassDiagram1.pdf}
+    %\caption{Class diagram 1}
+    \label{fig:complete-diagram-1}
+\end{figure}
+
+\newpage
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{sections/BLL/ClassDiagram2.pdf}
+    %\caption{Class diagram 2}
+    \label{fig:complete-diagram-2}
+\end{figure}
+
+%Describe here the class diagram of your project
+
+
+The class diagram contains the classes used to handle the core components of the Klotski sliding block puzzle game: users, matches, boards, tiles, and moves. It is possible to observe that the application follows a three-tier architecture with clear separation between presentation, business logic, and data access layers.
+
+There are two Servlets used to handle user resources. In particular, RegisterServlet handles the registration of new users and LoginServlet manages the authentication in the web application. The LoginServlet's doPost method handles the login of users in the application, while its doGet method handles logout requests. Once these servlets have processed the requests, they forward them to the proper DAO classes (UserLoginDAO and InsertUserDAO).
+
+Concerning the game mechanics, several REST resource handlers (RR classes) manage different aspects of gameplay. StartMatchRR initializes new game sessions, setting up the initial board configuration. MoveTestRR processes player move attempts, validating them against game rules before execution. UndoRR allows players to reverse previous moves, while ResetRR restores games to their initial states. GetBoardByMatchRR retrieves the current state of a game board for display. These resource handlers are subclasses of AbstractRR and are invoked from ProtectedRestDispatcherServlet or RestDispatcherServlet depending on whether authentication is required.
+
+The ReplayRR handler provides functionality to review completed games move by move, offering players a way to study solutions. This component works with ReplayDAO to retrieve the sequence of moves for a specific match.
+
+To handle the interaction with the database, we have multiple Data Access Objects (DAO), all extending the AbstractDAO class. These include UserLoginDAO, InsertUserDAO, MoveTestDAO, StartMatchDAO, GetBoardDAO, GetMatchDAO, UndoDAO, ResetDAO, ReplayDAO, TrashMatchDAO, and CanAccessMatchDAO. Each DAO implements specific methods to retrieve, insert, update, or delete different resources related to the game.
+
+The data model is represented by several Table classes extending the abstract Table class: UserTable manages user accounts, MatchTable tracks game sessions, BoardTable represents game board configurations, TileTable handles the individual blocks that players move, and MoveTable records the history of player moves. Each resource is mapped into a specific data class, with instances being instantiated by and passed between resource handlers and DAOs.
+
+The TileTable class is particularly important as it implements the move() method that enforces the core game rules, ensuring tiles can only slide horizontally or vertically into empty spaces. The BoardTable works in conjunction with TileTable to maintain the integrity of the game state, while MoveTable enables the undo and replay functionality by tracking the sequence of moves.
+
+This architecture effectively separates concerns, with presentation logic in Servlets and RR classes, business logic distributed across RR classes and Table implementations, and data access encapsulated in the DAO layer. This design facilitates maintenance and extension of the Klotski Web App while delivering a robust implementation of the classic sliding block puzzle.

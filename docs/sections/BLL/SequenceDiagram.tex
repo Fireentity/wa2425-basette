@@ -1,0 +1,29 @@
+\subsection{Sequence Diagram}\label{subsec:sequence-diagram}
+
+\subsubsection*{Login System Sequence Diagram}
+\includegraphics[angle=0, width=0.95\textwidth, height=0.95\textheight]{sections/BLL/login-s_q}
+\newline
+The diagram illustrates the login process by outlining the key interactions between the client, the server components, and the database.
+The main events are as follows:
+
+\begin{enumerate}
+    \item \textbf{Initialization and Request Dispatch:} \\
+    The process begins when the Client sends a POST request containing the user's email and password to the Web Server.
+    The Web Server instantiates the request dispatcher (RestDispatcherServlet), which in turn initializes its database support component (AbstractDatabaseServlet).
+
+    \item \textbf{Login Request Processing:} \\
+    The RestDispatcherServlet handles the login process by:
+    \begin{itemize}
+        \item Validating and processing the login request.
+        \item Extracting login credentials and establishing a database connection.
+        \item Creating a login request instance and instantiating a Data Access Object (DAO) to interact with the database.
+        \item The DAO performs a SELECT query to retrieve the matching user record.
+    \end{itemize}
+
+    \item \textbf{Outcome Handling:} \\
+    The final outcome depends on whether a valid user is found:
+    \begin{itemize}
+        \item \textbf{Login Unsuccessful:} If no user is retrieved, an unauthorized response (HTTP 401) with the message ``Wrong username or password'' is returned.
+        \item \textbf{Login Successful:} If a user is found, the session is updated with the user information, and a success response (HTTP 200), including a session token, is sent back to the Client.
+    \end{itemize}
+\end{enumerate}

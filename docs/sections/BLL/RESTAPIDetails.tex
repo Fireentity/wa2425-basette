@@ -1,0 +1,264 @@
+\subsection{REST API Details}\label{subsec:rest-api-details}
+
+In this project, the REST API manages resource types including users, matches, and game boards along with their associated tiles.
+User-related operations handle registration and authentication, match-related endpoints enable creating new matches, retrieving match lists and replay data, as well as managing tile movements (including undo and reset actions).
+Board-related resources allow clients to retrieve the board state, the tile layout, and the available board configurations.
+
+\subsubsection*{User Registration}
+
+This endpoint registers a new user by accepting an email and a password.
+
+\begin{itemize}
+    \item \textbf{URL:} \texttt{/auth/register}
+    \item \textbf{Method:} \texttt{POST}
+    \item \textbf{URL Parameters:} None
+    \item \textbf{Data Parameters:}
+    \begin{itemize}
+        \item \texttt{email} = \{string\}
+        \item \texttt{password} = \{string\}
+    \end{itemize}
+    \item \textbf{Success Response:}
+    \begin{itemize}
+        \item HTTP 200 with a JSON object confirming successful registration.
+    \end{itemize}
+    \item \textbf{Error Responses:}
+    \begin{itemize}
+        \item HTTP 400 with error code \textbf{EUR05} if the request is malformed.
+        \item HTTP 409 with error code \textbf{EUR10} if the provided email is already registered.
+        \item HTTP 500 with error code \textbf{EUR15} if a server error occurs during registration.
+        \item HTTP 400 with error code \textbf{EUR20} if the URI is malformed.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{User Login}
+
+This endpoint authenticates an existing user by verifying the provided email and password.
+
+\begin{itemize}
+    \item \textbf{URL:} \texttt{/auth/login}
+    \item \textbf{Method:} \texttt{POST}
+    \item \textbf{URL Parameters:} None
+    \item \textbf{Data Parameters:}
+    \begin{itemize}
+        \item \texttt{email} = \{string\}
+        \item \texttt{password} = \{string\}
+    \end{itemize}
+    \item \textbf{Success Response:}
+    \begin{itemize}
+        \item HTTP 200 with a JSON object containing user details and a session token.
+    \end{itemize}
+    \item \textbf{Error Responses:}
+    \begin{itemize}
+        \item HTTP 400 with error code \textbf{EUL05} if the request is malformed.
+        \item HTTP 401 if the credentials are invalid.
+        \item HTTP 500 with error code \textbf{EUL10} if a server error occurs during login.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Create a Match}
+
+This endpoint creates a new match using a specified board configuration.
+
+\begin{itemize}
+    \item \textbf{URL:} \texttt{/protected/match}
+    \item \textbf{Method:} \texttt{POST}
+    \item \textbf{URL Parameters:} None
+    \item \textbf{Data Parameters:}
+    \begin{itemize}
+        \item \texttt{configuration} = \{string\} (the identifier of a board configuration)
+    \end{itemize}
+    \item \textbf{Success Response:}
+    \begin{itemize}
+        \item HTTP 200 with a JSON object representing the newly created match (including its ID).
+    \end{itemize}
+    \item \textbf{Error Responses:}
+    \begin{itemize}
+        \item HTTP 400 with error code \textbf{EMM05} if the URI is malformed.
+        \item HTTP 400 with error code \textbf{EMM10} if the request is malformed.
+        \item HTTP 500 with error code \textbf{EMM15} if a server error occurs during match creation.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Retrieve Match Board}
+
+This endpoint retrieves the current board state for the match.
+Note that the board is accessed directly via its board ID.
+
+\begin{itemize}
+    \item \textbf{URL:} \texttt{/protected/board/\{boardId\}}
+    \item \textbf{Method:} \texttt{GET}
+    \item \textbf{URL Parameters:} None
+    \item \textbf{Data Parameters:} None
+    \item \textbf{Success Response:}
+    \begin{itemize}
+        \item HTTP 200 with a JSON object representing the board state (including dimensions and exit coordinates).
+    \end{itemize}
+    \item \textbf{Error Responses:}
+    \begin{itemize}
+        \item HTTP 400 with error code \textbf{EBI05} if the request URI is malformed.
+        \item HTTP 404 with error code \textbf{EBI10} if the board is not found.
+        \item HTTP 500 with error code \textbf{EBI15} if a server error occurs.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Retrieve Board Configurations}
+
+This endpoint retrieves the list of predefined board configurations.
+
+\begin{itemize}
+    \item \textbf{URL:} \texttt{/protected/board/configs}
+    \item \textbf{Method:} \texttt{GET}
+    \item \textbf{URL Parameters:} None
+    \item \textbf{Data Parameters:} None
+    \item \textbf{Success Response:}
+    \begin{itemize}
+        \item HTTP 200 with a JSON object listing the available board configurations.
+    \end{itemize}
+    \item \textbf{Error Responses:}
+    \begin{itemize}
+        \item HTTP 400 with error code \textbf{ECC05} if the request URI is malformed.
+        \item HTTP 404 if no configurations are found.
+        \item HTTP 500 on an internal server error.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Retrieve Board Tiles}
+
+This endpoint retrieves all the tiles associated with a board.
+
+\begin{itemize}
+    \item \textbf{URL:} \texttt{/protected/board/\{boardId\}/tile}
+    \item \textbf{Method:} \texttt{GET}
+    \item \textbf{URL Parameters:} None
+    \item \textbf{Data Parameters:} None
+    \item \textbf{Success Response:}
+    \begin{itemize}
+        \item HTTP 200 with a JSON array listing all tile details (e.g., position, dimensions, winning flag).
+    \end{itemize}
+    \item \textbf{Error Responses:}
+    \begin{itemize}
+        \item HTTP 400 with error code \textbf{EBT05} if the URI is malformed.
+        \item HTTP 404 with error code \textbf{EBT10} if no tiles are found for the board.
+        \item HTTP 500 with error code \textbf{EBT15} if a server error occurs.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Retrieve Paginated Matches}
+
+This endpoint retrieves a paginated list of matches associated with a specific user.
+
+\begin{itemize}
+    \item \textbf{URL:} \texttt{/protected/user/\{userId\}/match}
+    \item \textbf{Method:} \texttt{GET}
+    \item \textbf{URL Parameters:}
+    \begin{itemize}
+        \item \texttt{userId} in path (integer)
+    \end{itemize}
+    \item \textbf{Query String Parameters:}
+    \begin{itemize}
+        \item \texttt{pageNumber} = \{integer\} (e.g., 1)
+        \item \texttt{pageSize} = \{integer\} (e.g., 10)
+    \end{itemize}
+    \item \textbf{Data Parameters:} None
+    \item \textbf{Success Response:}
+    \begin{itemize}
+        \item HTTP 200 with a JSON array of match summaries.
+    \end{itemize}
+    \item \textbf{Error Responses:}
+    \begin{itemize}
+        \item HTTP 400 with error code \textbf{EUM05} if the URI or query parameters are malformed.
+        \item HTTP 404 with error code \textbf{EUM10} if no matches are found for the user.
+        \item HTTP 500 with error code \textbf{EUM15} if a server error occurs.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Retrieve Replay Moves}
+
+This endpoint retrieves the replay (move history) for a given match.
+
+\begin{itemize}
+    \item \textbf{URL:} \texttt{/protected/match/\{matchId\}/replay}
+    \item \textbf{Method:} \texttt{GET}
+    \item \textbf{URL Parameters:} None
+    \item \textbf{Data Parameters:} None
+    \item \textbf{Success Response:}
+    \begin{itemize}
+        \item HTTP 200 with a JSON array detailing all moves performed during the match.
+    \end{itemize}
+    \item \textbf{Error Responses:}
+    \begin{itemize}
+        \item HTTP 400 with error code \textbf{ERM05} if the request URI is malformed.
+        \item HTTP 404 with error code \textbf{ERM10} if the match or its move history is not found.
+        \item HTTP 500 with error code \textbf{ERM15} if a server error occurs.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Move a Tile}
+
+This endpoint moves a tile within an ongoing match.
+The match and tile IDs are in the URI, while the movement direction is provided in the JSON payload.
+
+\begin{itemize}
+    \item \textbf{URL:} \texttt{/protected/match/\{matchId\}/tile/\{tileId\}/move}
+    \item \textbf{Method:} \texttt{POST}
+    \item \textbf{URL Parameters:} None
+    \item \textbf{Data Parameters:}
+    \begin{itemize}
+        \item \texttt{direction} = \{string\} (allowed values: \texttt{UP}, \texttt{DOWN}, \texttt{LEFT}, \texttt{RIGHT})
+    \end{itemize}
+    \item \textbf{Success Response:}
+    \begin{itemize}
+        \item HTTP 200 with a JSON message confirming that the tile was moved.
+    \end{itemize}
+    \item \textbf{Error Responses:}
+    \begin{itemize}
+        \item HTTP 400 with error code \textbf{ETM05} if the URI is malformed or the payload is invalid.
+        \item HTTP 409 with error code \textbf{ETM10} if the move is invalid due to collision or conflict with the game state.
+        \item HTTP 500 with error code \textbf{ETM15} if a server error occurs.
+        \item HTTP 404 with error code \textbf{EGE00} if the specified tile or match is not found.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Undo Last Action}
+
+This endpoint undoes the last move made in the specified match.
+
+\begin{itemize}
+    \item \textbf{URL:} \texttt{/protected/match/\{matchId\}/undo}
+    \item \textbf{Method:} \texttt{POST}
+    \item \textbf{URL Parameters:} None
+    \item \textbf{Data Parameters:} None
+    \item \textbf{Success Response:}
+    \begin{itemize}
+        \item HTTP 200 with a JSON message confirming that the last move has been undone.
+    \end{itemize}
+    \item \textbf{Error Responses:}
+    \begin{itemize}
+        \item HTTP 400 with error code \textbf{EDU05} if the URI is malformed.
+        \item HTTP 409 with error code \textbf{EDU10} if the undo operation conflicts with the current state.
+        \item HTTP 500 with error code \textbf{EDU15} if a server error occurs during undo.
+        \item HTTP 404 with error code \textbf{EGE00} if the match or move record is not found.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection*{Reset Match}
+
+This endpoint resets the specified match to its initial configuration.
+
+\begin{itemize}
+    \item \textbf{URL:} \texttt{/protected/match/\{matchId\}/reset}
+    \item \textbf{Method:} \texttt{POST}
+    \item \textbf{URL Parameters:} None
+    \item \textbf{Data Parameters:} None
+    \item \textbf{Success Response:}
+    \begin{itemize}
+        \item HTTP 200 with a JSON message confirming that the match has been reset.
+    \end{itemize}
+    \item \textbf{Error Responses:}
+    \begin{itemize}
+        \item HTTP 400 with error code \textbf{EMR05} if the URI is malformed.
+        \item HTTP 404 with error code \textbf{EGE00} if the match is not found.
+        \item HTTP 409 with error code \textbf{EMR15} if the reset is not allowed (e.g., match already finished).
+        \item HTTP 500 with error code \textbf{EMR20} if a server error occurs.
+    \end{itemize}
+\end{itemize}

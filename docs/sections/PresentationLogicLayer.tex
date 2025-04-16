@@ -1,0 +1,49 @@
+\section{Presentation Logic Layer}
+
+%What pages will be present in your project? briefly indicate how your web site will be organized
+The website will be divided into the following pages: (via jsp)
+\begin{itemize}
+    \item \textbf{Home page:} Displays a brief introduction to the Klotski puzzle, a "Play Now" button for authenticated users, and options to log in or sign up.
+    \item \textbf{Login page:} A form with fields for email and password, and buttons for login, password recovery, and sign-up.
+    \item \textbf{Registration page:} A form to enter email, password, and confirm password.
+    \item \textbf{Game Page:} The main puzzle board with draggable tiles, a timer, undo button and reset button for starting over, and a victory popup when the puzzle is solved.
+\end{itemize}
+
+\subsection{Home page}
+
+%For the main pages put a mockup and describe it in detail.
+The Homepage introduces the game by explaining that the objective is to move a special block to a designated target position using as few moves as possible. Players must strategically move surrounding blocks to clear a path for the special block, aiming to complete the puzzle in the minimum number of steps.
+\noindent The How to Play section provides a simple explanation for new users: tiles can be moved using the mouse or arrow keys, and the puzzle is solved when the special block reaches its target. This section ensures users understand the game mechanics and the importance of minimizing moves before they begin.
+\noindent For authenticated users, a prominent ``Play Now'' button redirects them to the game page, where they can start or resume playing. New users can register or log in via the provided links.
+
+
+\includegraphics[width=0.8\textwidth]{mockups/home.pdf}
+
+
+\subsection{Login Page}
+
+%For the main pages put a mockup and describe it in detail.
+
+The login page is where returning users can authenticate themselves to access the game. It contains a simple form with fields for entering an email and password. Below these fields, there is a Login button that submits the credentials for verification. If the credentials match the registered user’s data, they are granted access to the game page. If the credentials are incorrect, the user is prompted with an error message.
+\noindent
+A Forgot Password link is provided for users who cannot remember their login information. This link redirects them to a password recovery page, where they can reset their password via email.
+\noindent Additionally, a Sign Up link is available for new users, redirecting them to the registration page, where they can create a new account if they do not yet have one.
+
+\includegraphics[width=0.8\textwidth]{mockups/login.pdf}
+
+
+
+\subsection{Registration Page}
+
+The registration page allows new users to create an account in the Klotski puzzle web application. It consists of a form with three fields: Email, Password, and Confirm Password. Users are required to provide their email address and choose a secure password. The Confirm Password field ensures that the user has typed their password correctly.
+\noindent Once the form is filled out, users can click the Sign Up button. After successful registration, the user is redirected to the login page, where they can authenticate with their newly created account. In the future, they can use these credentials to log in and access the game page.
+
+\includegraphics[width=0.8\textwidth]{mockups/register.pdf}
+
+
+\subsection{Game Page}
+
+The Game Page is the central interactive area of the Klotski puzzle application. At the top, a header displays an icone to the Homepage and a Log Out button. The main area features the game board—a grid populated with movable tiles and a special block that must reach a designated target position. Players interact with the puzzle by clicking, and using the arrow keys to move tiles into adjacent empty spaces, with immediate visual updates provided as the board changes.
+\noindent Beside the board, a control panel offers a Reset button to restore the puzzle to its starting configuration, an Undo button to reverse the most recent move, and a Timer to track the duration of the game. Once the puzzle is solved, a Victory Popup appears, congratulating the player and displaying key statistics such as the number of moves and time taken. The popup provides options to Play Again or Exit the Game.
+
+\includegraphics[width=0.8\textwidth]{mockups/game.pdf}
