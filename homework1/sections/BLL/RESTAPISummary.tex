@@ -4,8 +4,8 @@
 \begin{longtable}{|p{.375\columnwidth}|p{.1\columnwidth}|p{.35\columnwidth}|p{.1\columnwidth}|}
 \hline
 \textbf{URI} & \textbf{Method} & \textbf{Description} & \textbf{Filter} \\ \hline
-/auth/login & POST & User authentication. & --- \\ \hline
-/auth/register & POST & User registration. & --- \\ \hline
+/auth/login & POST & User authentication. &  \\ \hline
+/auth/register & POST & User registration. &  \\ \hline
 /protected/match & POST & Start a new match. & AuthFilter \\ \hline
 /protected/board/\{boardId\} & GET & Retrieve current board state. & AuthFilter \\ \hline
 /protected/board/configs & GET & Retrieve board configurations. & AuthFilter \\ \hline
@@ -17,3 +17,4 @@
 /protected/match/\{matchId\}/undo & POST & Undo the last move in a match. & AuthFilter \\ \hline
 \caption{Main REST API entrypoints}
 \end{longtable}
+\noindent\textit{Note: Empty cells in the \textbf{Filter} column indicate that the endpoint is not protected by any filter (public access).}

@@ -1,12 +1,22 @@
 \section{Group Members Contribution}\label{sec:group-members-contribution}
 
-% For each group member, describe in detail the contribution to the project.
+For educational purposes, the team distributed the workload equally so that each member gained hands-on
+experience with Data Access Objects (DAOs), database table mappings, and RESTful resource representations.
+In addition to these shared responsibilities, each member specialized in a specific component of the project:
 
 \begin{description}
-	\item[Bottari Alberto] Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-	\item[Croce Lorenzo] Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-	\item[Khashechian Bita] Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-	\item[Mahvari Fatemeh] Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-	\item[Smirnov Danil] Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
+  \item[Bottari Alberto] Focused on designing and implementing query and URI validation mechanisms,
+    ensuring that all incoming requests conformed to the specified syntax and business rules.
+    \newline\textbf{Esempi:} DAO \texttt{CanAccessMatchDAO}, \texttt{StartMatchDAO}, \texttt{ResetDAO}; RR \texttt{StartGameRR}.
+  \item[Croce Lorenzo] Led the development of the JSON parser module, handling the serialization and
+    deserialization of data between the client and the server.
+    \newline\textbf{Esempi:} DAO \texttt{MoveTileDAO}, \texttt{GetBoardDAO}; RR \texttt{GetBoardByMatchIdRR}, \texttt{MoveTileRR}, \texttt{GetTilesRR}.
+  \item[Khashechian Bita] Implemented the servlet layer, managing HTTP request routing, session handling,
+    and response dispatching.
+    \newline\textbf{Esempi:} DAO \texttt{ReplayDAO}.
+  \item[Mahvari Fatemeh] Concentrated on the core game logic and its RESTful interactions.
+    \newline\textbf{Esempi:} DAO \texttt{InsertUserDAO}, \texttt{UserLoginDAO}; RR \texttt{ReplayRR}, \texttt{ResetRR}, \texttt{UndoRR}.
+  \item[Smirnov Danil] Developed the Data Access Objects (DAOs) supporting the RESTful resources,
+    enabling persistent storage and retrieval of game data.
+    \newline\textbf{Esempi:} DAO \texttt{GetLastUnfinishedMatch}, \texttt{FinishMatchDAO}, \texttt{GetTilesDAO}; RR \texttt{MoveTileRR}.
 \end{description}

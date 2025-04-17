@@ -82,7 +82,7 @@ This endpoint creates a new match using a specified board configuration.
 \subsubsection*{Retrieve Match Board}
 
 This endpoint retrieves the current board state for the match.
-Note that the board is accessed directly via its board ID.
+Note that the board is accessed directly via its board ID but is allowed only for authenticated users via AuthFilter.
 
 \begin{itemize}
     \item \textbf{URL:} \texttt{/protected/board/\{boardId\}}

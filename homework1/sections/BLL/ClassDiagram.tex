@@ -226,7 +226,7 @@ Another strategy considered during development was to introduce, between our \te
 For example, we could have had an \texttt{AbstractGetBoardDAO} providing only the method for retrieving a board from the database, and an \texttt{AbstractUpdateBoardDAO} with a shared method for updating the board state.
 
 In this scenario, \texttt{GetBoardDAO} would extend only \texttt{AbstractGetBoardDAO} (and everything would work correctly), while \texttt{UndoDAO} and \texttt{ResetDAO} would inherit from \texttt{AbstractUpdateBoardDAO}.
-The real problem would arise with DAOs that need to perform both responsibilities---such as \texttt{MoveTileDAO}, which must both read the board to compute the move and update the board with the move just executed: in Java, it iss not possible to extend both \texttt{AbstractGetBoardDAO} and \texttt{AbstractUpdateBoardDAO} at the same time, because the language only supports single inheritance.
+The real problem would arise with DAOs that need to perform both responsibilities---such as \texttt{MoveTileDAO}, which must both read the board to compute the move and update the board with the move just executed: in Java, it is not possible to extend both \texttt{AbstractGetBoardDAO} and \texttt{AbstractUpdateBoardDAO} at the same time, because the language only supports single inheritance.
 
 For this reason, we chose to use composition instead of inheritance: each DAO internally maintains helper instances of the relevant Tables.
 In this way, each piece of logic remains isolated in its own class, and we can freely combine multiple helpers within a single DAO without inheritance constraints.
@@ -261,7 +261,7 @@ business operations and database access.
 To simplify URI parsing, extraction and validation of parameters across all
 REST endpoints, we created a single utility.
 The \texttt{RoutePattern} class compiles
-a regular expression from a declarative pattern (e.g.\ ``\texttt{/protected/board/\{boardId\}/tile}'')
+a regular expression from a declarative pattern (e.g.\ ''\texttt{/protected\allowbreak/board/\allowbreak\{boardId\}/\allowbreaktile}'')
 along with lists of validators for both path and query parameters.
 The private method
 \texttt{getParametersMap} is responsible for applying the regex to the path, extracting
