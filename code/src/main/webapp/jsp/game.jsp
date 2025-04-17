@@ -27,7 +27,7 @@
         .exit-cell {
             opacity: 50%;
             background-color: red;
-            z-index: -1;
+            z-index: 0;
         }
 
         .tile {
@@ -37,6 +37,7 @@
             font-weight: bold;
             border: 1px solid #333;
             position: relative; /* per posizionare in modo assoluto le frecce se necessario */
+            z-index: 1;
         }
 
         .tile.winning {

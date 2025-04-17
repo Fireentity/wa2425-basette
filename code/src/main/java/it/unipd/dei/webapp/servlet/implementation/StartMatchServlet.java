@@ -16,6 +16,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public final class StartMatchServlet extends AbstractConfigDatabaseServlet {
 
@@ -78,11 +79,19 @@ public final class StartMatchServlet extends AbstractConfigDatabaseServlet {
     private void process(ParsedRoutePattern parsedRoutePattern, HttpServletResponse res) throws ServletException, IOException {
         HttpServletRequest req = parsedRoutePattern.getReq();
         String config = parsedRoutePattern.getStringQueryParam("configId");
-
-        BoardConfig chosenBoard = boardsConfig.getBoard(config).orElse(boardsConfig.getFirstBoard().orElseThrow());
+        String fallbackConfig = boardsConfig.getDefaultBoard();
+        Optional<BoardConfig> defaultBoard = boardsConfig.getBoard(fallbackConfig);
+        Optional<BoardConfig> chosenBoard = boardsConfig.getBoard(config);
 
         req.setAttribute("boardsConfig", boardsConfig);
-        req.setAttribute("defaultBoard", chosenBoard);
+
+        if(chosenBoard.isPresent()) {
+            req.setAttribute("defaultBoard", chosenBoard.orElseThrow());
+            req.setAttribute("selectedConfig", config);
+        } else {
+            req.setAttribute("defaultBoard", defaultBoard.orElseThrow());
+            req.setAttribute("selectedConfig", fallbackConfig);
+        }
 
         req.getRequestDispatcher(VIEW_INIT_GAME_JSP).forward(req, res);
     }

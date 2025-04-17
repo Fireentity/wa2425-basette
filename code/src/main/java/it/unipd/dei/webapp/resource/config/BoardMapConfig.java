@@ -27,7 +27,10 @@ public class BoardMapConfig extends AbstractResource {
      * A JSON parser for deserializing a {@code BoardMapConfig} object.
      */
     public static final ResourceJsonParser<BoardMapConfig> PARSER = new ResourceJsonParser<>(BoardMapConfig::create)
+            .addStringNotNull("defaultBoard", BoardMapConfig::getDefaultBoard)
             .addObjectMapNotNull("boards", BoardConfig.PARSER, BoardMapConfig::getBoards);
+
+    private final String defaultBoard;
 
     /**
      * A map from configuration names to {@link BoardConfig} instances.
@@ -39,7 +42,8 @@ public class BoardMapConfig extends AbstractResource {
      *
      * @param boards a mapping of board names to configurations
      */
-    public BoardMapConfig(Map<String, BoardConfig> boards) {
+    public BoardMapConfig(String defaultBoard, Map<String, BoardConfig> boards) {
+        this.defaultBoard = defaultBoard;
         this.boards = boards;
     }
 
@@ -64,6 +68,7 @@ public class BoardMapConfig extends AbstractResource {
      */
     private static BoardMapConfig create(ParsedJson json) {
         return new BoardMapConfig(
+                json.get("defaultBoard"),
                 json.get("boards")
         );
     }
@@ -81,6 +86,9 @@ public class BoardMapConfig extends AbstractResource {
         return new ArrayList<>(boards.keySet());
     }
 
+    public String getDefaultBoard() {
+        return defaultBoard;
+    }
 
     /**
      * Retrieves the configuration for a given board name, if it exists.

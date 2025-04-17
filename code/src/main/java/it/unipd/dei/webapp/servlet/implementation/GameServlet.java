@@ -64,12 +64,7 @@ public final class GameServlet extends AbstractConfigDatabaseServlet {
                     .access().getOutputParam();
 
             if (match == null) {
-                BoardConfig firstBoard = boardsConfig.getFirstBoard().orElseThrow();
-
-                req.setAttribute("boardsConfig", boardsConfig);
-                req.setAttribute("defaultBoard", firstBoard);
-
-                req.getRequestDispatcher(VIEW_INIT_GAME_JSP).forward(req, res);
+                res.sendRedirect(req.getContextPath() + "/game/start");
                 return;
             }
 
