@@ -61,6 +61,17 @@ public class RoutePatternBuilder {
     }
 
     /**
+     * Adds a nullable, string query parameter to the route.
+     *
+     * @param paramName the name of the query parameter.
+     * @return this builder instance.
+     */
+    public RoutePatternBuilder queryParamString(String paramName) {
+        queryParameterValidators.add(new StringQueryParameter(paramName, true, false));
+        return this;
+    }
+
+    /**
      * Adds a non-nullable integer query parameter to the route.
      *
      * @param paramName the name of the query parameter.

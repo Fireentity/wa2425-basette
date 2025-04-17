@@ -69,9 +69,8 @@ public class ObjectMapDeserializer implements FieldDeserializer {
             throw new JsonParseException(jsonParser,  "Invalid token found for field '" + fieldName + "'. " + error);
         }
 
-        jsonParser.nextToken();
         Map<String, Object> map = new HashMap<>();
-        while (jsonParser.currentToken() != JsonToken.END_OBJECT) {
+        while (jsonParser.nextToken() != JsonToken.END_OBJECT) {
             String fieldName = jsonParser.getCurrentName();
             jsonParser.nextToken();
             map.put(fieldName, deserializer.fromJson(jsonParser));

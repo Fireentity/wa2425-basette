@@ -181,6 +181,32 @@ public class Tile extends AbstractResource {
     }
 
     /**
+     * Verifica se questo tile si sovrappone con il tile specificato.
+     *
+     * <p>
+     * Due tile sono considerati sovrapposti se le loro aree si intersecano.
+     * In particolare, il metodo controlla che:
+     * <ul>
+     *   <li>Il bordo sinistro di questo tile sia minore del bordo destro del tile specificato,</li>
+     *   <li>Il bordo sinistro del tile specificato sia minore del bordo destro di questo tile,</li>
+     *   <li>Il bordo superiore di questo tile sia minore del bordo inferiore del tile specificato,</li>
+     *   <li>Il bordo superiore del tile specificato sia minore del bordo inferiore di questo tile.</li>
+     * </ul>
+     * Le coordinate sono basate sull'angolo superiore sinistro.
+     * </p>
+     *
+     * @param tile il tile da confrontare con questo tile
+     * @return {@code true} se i due tile si sovrappongono, {@code false} altrimenti
+     */
+    public boolean areOverlapping(Tile tile) {
+        return this.x < tile.getX() + tile.getWidth() &&
+                tile.getX() < this.x + this.width &&
+                this.y < tile.getY() + tile.getHeight() &&
+                tile.getY() < this.y + this.height;
+    }
+
+
+    /**
      * Serializes the tile object to JSON format.
      *
      * @param out the OutputStream to write the JSON to

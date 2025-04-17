@@ -33,4 +33,12 @@ public class ParsedRoutePattern {
         }
         return Integer.parseInt(value);
     }
+
+    public String getStringQueryParam(String paramName) {
+        return req.getParameter(paramName);
+    }
+
+    public HttpServletRequest getReq() {
+        return req;
+    }
 }

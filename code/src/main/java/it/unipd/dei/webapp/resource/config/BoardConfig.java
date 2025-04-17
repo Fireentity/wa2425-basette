@@ -138,6 +138,7 @@ public class BoardConfig extends AbstractResource {
     protected void writeJSON(OutputStream out) throws IOException {
         try (JsonGenerator generator = JSON_FACTORY.createGenerator(out)) {
             PARSER.toJson(this,generator);
+            generator.flush();
         }
     }
 }

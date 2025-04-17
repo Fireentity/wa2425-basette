@@ -130,7 +130,7 @@ public final class MoveTileDAO extends AbstractDAO<Void> {
         Tile newTile = MovementValidator.calculateNewPosition(currentTile, direction);
 
         // Validate that the move is allowed.
-        if (!MovementValidator.isMovementValid(currentTile, newTile, board, tiles)) {
+        if (!MovementValidator.isMovementValid(newTile, board, tiles)) {
             throw new MoveTileException("Invalid movement. The tile is overlapping another tile or is being moved outside of the board.");
         }
 

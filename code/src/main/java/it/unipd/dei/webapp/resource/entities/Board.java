@@ -97,6 +97,7 @@ public class Board extends AbstractResource {
     public void writeJSON(OutputStream out) throws IOException {
         try (JsonGenerator jg = JSON_FACTORY.createGenerator(out)) {
             PARSER.toJson(this, jg);
+            jg.flush();
         } catch (IOException e) {
             throw new IOException("Error while writing Board to JSON", e);
         }
