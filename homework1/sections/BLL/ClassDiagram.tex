@@ -1,195 +1,6 @@
 \subsection{Class Diagram}
 
 
-\subsubsection{Servlets}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{sections/BLL/servlets.png}
-    \caption{Servlets diagram.}
-    \label{fig:servlet-diagram}
-\end{figure}
-
-
-At the foundation of our servlet layer stands \verb|AbstractDatabaseServlet|, an abstract subclass of \verb|HttpServlet| that centralizes the setup and teardown of database connectivity while providing a shared JSON parsing facility.
-
-Building on this, \verb|AbstractConfigDatabaseServlet| introduces a simple yet flexible way to load JSON configuration files, relieving concrete servlets from boilerplate code related to locating and reading configuration resources.
-
-The \verb|RestDispatcherServlet| serves as the central entry point for all RESTful interactions, inheriting both database and configuration capabilities from \verb|AbstractConfigDatabaseServlet|.
-
-During its own \verb|init()| it calls \verb|super.init(config)| to set up the connection pool and then loads a \verb|BoardMapConfig| from \verb|"boards.json"|.
-
-It constructs a \verb|ResourceRouter| populated with \verb|ResourceRoute| instances that map URL patterns and HTTP methods to handler methods such as \verb|processBoard()|, \verb|processTiles()|, \verb|processMatches()|, \verb|processReset()|, \verb|processReplay()|, \verb|processMove()|, \verb|processUndo()|, \verb|processStartMatch()|, \verb|processLogin()|, and \verb|processRegister()|.
-
-In \verb|service()| it delegates each request to \verb|router.dispatch(req, res, out)|, and wraps the entire operation in error handling that logs unexpected exceptions and emits a standardized JSON error message before removing the IP context.
-
-On the user-facing side, \verb|LoginServlet| and \verb|RegisterServlet|, both extending \verb|AbstractDatabaseServlet|, manage session-based interactions at \verb|/login| and \verb|/register| respectively.
-
-In \verb|LoginServlet|'s \verb|doPost()| it retrieves \verb|username| and \verb|password| parameters and invokes \verb|UserLoginDAO| to authenticate; successful logins result in the user being stored in the session, while failures yield a JSON error response.
-
-Meanwhile, \verb|RegisterServlet|`s \verb|service()| sets the client IP in the log context, then calls its own \verb|processRegister()| to read \verb|email| and \verb|password|, execute \verb|new InsertUserDAO(getConnection(), email, password).access()|, and return either a success message or an error code if validation fails or a \verb|SQLException| occurs.
-
-When a user navigates to \verb|/game|, \verb|GameServlet|---which also extends \verb|AbstractConfigDatabaseServlet|---combines session validation with game state retrieval.
-
-In its \verb|doGet()| it checks for an existing session and redirects to the login page if none exists.
-For authenticated sessions, it calls \verb|new GetLastUnfinishedMatch(getConnection(), user.id()).access()|: if that returns \verb|null|, it initializes a new board by fetching the first entry from \verb|boardConfig.getFirstBoard()|; otherwise it retrieves the persisted board and tile state via \verb|new GetBoardDAO(getConnection(), match.getBoardId()).access()| and \verb|new GetTilesDAO(getConnection(), board.getId()).access()|.
-
-Finally, it places \verb|match|,\verb|board|, and \verb|tiles| into request attributes and forwards the request to \verb|/jsp/game.jsp| for rendering.
-
-
-% filters
-\subsubsection{Filters}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{sections/BLL/filters.png}
-    \caption{Filters diagram.}
-    \label{fig:filter-diagram}
-\end{figure}
-
-
-In the filter chain of our web application, the \texttt{AbstractAuthenticatedDatabaseFilter} plays a central role by seamlessly integrating session-based authentication with database connectivity.
-
-As each \texttt{HttpServletRequest} passes through this filter, it attempts to extract the \texttt{User} stored in the session, configures the client`s IP address in the \texttt{LogContext} for consistent logging, and opens a \texttt{Connection} to the \texttt{DataSource}.
-
-Subclasses of \texttt{AbstractAuthenticatedDatabaseFilter} then implement custom logic to enforce page-specific or resource-specific constraints, allowing requests to continue only when both the authentication check and any subclass-defined conditions are satisfied; otherwise an appropriate HTTP error response is issued.
-
-Specializing this mechanism, the \texttt{MatchFilter} ensures that authenticated users can only interact with match-related endpoints they are authorized for.
-
-When a request URI contains a segment matching \texttt{/match/\{id\}}, \texttt{MatchFilter} parses the match identifier and delegates the authorization decision to \texttt{CanAccessMatchDAO}.
-
-If the DAO confirms access, the request proceeds; when no match ID is present, the filter assumes the endpoint does not require match-level authorization and permits the request to pass by default.
-
-On the other hand, the \texttt{AuthFilter} focuses on protecting the frontend and servlet-based views by confirming the existence of an active session before granting access to protected pages.
-
-Unauthenticated users are redirected to \texttt{/login}, ensuring a clear boundary between public and private content.
-
-Like the other filters, it briefly records the client IP in \texttt{LogContext} at the start of processing and removes it immediately afterward, maintaining reliable trace logs without retaining transient context beyond each request.
-
-Together, these filters create a layered defense system: \texttt{AuthFilter} handles basic session enforcement for user-facing views, \texttt{AbstractAuthenticatedDatabaseFilter} provides a robust foundation for authenticated database access across the application, and \texttt{MatchFilter} delivers precise authorization for match-specific resources.
-
-By embedding session management, database connection handling, and fine-grained access control directly into the servlet pipeline, this design guarantees that both servlet-managed pages and RESTful endpoints are protected consistently and efficiently.
-
-
-
-
-% resources
-\subsubsection{Resources}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{sections/BLL/resources.png}
-    \caption{Resources diagram.}
-    \label{fig:resource-diagram}
-\end{figure}
-
-
-In order to standardize how domain objects are conveyed over HTTP, the code defines a simple \texttt{Resource} interface that mandates a single contract: any implementing class must be able to serialize its state as JSON to a provided \texttt{OutputStream}.
-To avoid repetitive boilerplate and enforce consistency, \texttt{AbstractResource} implements this interface and configures a shared Jackson \texttt{JsonFactory}---disabling automatic closing of streams---while offering centralized error handling in its \texttt{toJSON} method.
-Subclasses merely implement the protected \texttt{writeJSON} method to define their own JSON emission logic, and the base class takes care of validating the stream and logging any failures.
-
-Most of the core domain models live in the \texttt{resource\.entities} package and simply extend \texttt{AbstractResource}.
-Each of these classes---whether it is the immutable \texttt{Board} with its dimensions and exit coordinates or the \texttt{Match} that captures identifiers, timestamps, and completion flags---declares a static \texttt{ResourceJsonParser} to map its fields to JSON properties.
-By overriding \texttt{writeJSON} to drive a \texttt{JsonGenerator}, they ensure that serialization details stay close to the data model, preserving immutability and making the conversion between Java objects and JSON seamless.
-
-The \texttt{resource\.requests} package builds on this same foundation to transform incoming HTTP bodies into rich Java objects.
-Classes like \texttt{LoginRequest}, \texttt{RegisterRequest}, \texttt{MoveRequest} and \texttt{StartMatchRequest} inherit \texttt{AbstractResource} so they can leverage its JSON machinery directly.
-
-Finally, a configuration layer in \texttt{resource.config} models the static game setups. \texttt{TileConfig} describes the dimensions and position of a single tile, \texttt{BoardConfig} composes these tile configurations into full board layouts, and \texttt{BoardMapConfig} aggregates named \texttt{BoardConfig} instances into a lookup map.
-By extending \texttt{AbstractResource} and declaring their own parsers, these classes also take advantage of the JSON functionalities.
-
-
-
-
-% DAO
-\subsubsection{Data Access}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{sections/BLL/dao.png}
-    \caption{Data access diagram.}
-    \label{fig:router-diagram}
-\end{figure}
-
-At the beginning of development, some of the implemented DAOs---in particular, \texttt{UndoDAO}, \texttt{MoveTileDAO}, and \texttt{ResetDAO}---contained duplicated code because each of these DAOs, after executing one or more queries, had to update the board state in the database, for example through a statement like \texttt{UPDATE klotski\.boards SET \dots}.
-
-To address this, we moved all ``associated'' queries---that is, SQL \texttt{SELECT}, \texttt{INSERT}, \texttt{UPDATE}, or \texttt{DELETE} statements operating on the same relational entity---into a corresponding dedicated \texttt{Table} class.
-For example, \texttt{MoveTable} collects all queries related to moves, and inherits from the \texttt{Table} interface.
-
-DAOs that require these operations internally instantiate the corresponding helper Tables, following the same ``create on demand'' principle adopted for the DAOs themselves, as shown in the course slides.
-For instance, \texttt{GetBoardDAO} creates a \texttt{new BoardTable()} instance in the constructor and, in the \texttt{doAccess()} method, calls \texttt{boardTable.getBoardById(con, boardId)} without worrying about preparing the \texttt{PreparedStatement} or transforming the \texttt{ResultSet} into a \texttt{Board} object.
-
-Another strategy considered during development was to introduce, between our \texttt{AbstractDAO} and the concrete DAOs, an intermediate hierarchy of abstract classes aimed at collecting repeated code into protected methods.
-For example, we could have had an \texttt{AbstractGetBoardDAO} providing only the method for retrieving a board from the database, and an \texttt{AbstractUpdateBoardDAO} with a shared method for updating the board state.
-
-In this scenario, \texttt{GetBoardDAO} would extend only \texttt{AbstractGetBoardDAO} (and everything would work correctly), while \texttt{UndoDAO} and \texttt{ResetDAO} would inherit from \texttt{AbstractUpdateBoardDAO}.
-The real problem would arise with DAOs that need to perform both responsibilities---such as \texttt{MoveTileDAO}, which must both read the board to compute the move and update the board with the move just executed: in Java, it iss not possible to extend both \texttt{AbstractGetBoardDAO} and \texttt{AbstractUpdateBoardDAO} at the same time, because the language only supports single inheritance.
-
-For this reason, we chose to use composition instead of inheritance: each DAO internally maintains helper instances of the relevant Tables.
-In this way, each piece of logic remains isolated in its own class, and we can freely combine multiple helpers within a single DAO without inheritance constraints.
-
-Within the \texttt{Table} interface, we encapsulated utilities for preparing and executing SQL commands.
-First, there are three \texttt{default} methods, differing by the type of operation: the \texttt{update} method creates a \texttt{PreparedStatement} from the provided SQL, binds the parameters, and calls \texttt{executeUpdate()}, returning the statement so that the caller can, for example, check the number of rows modified; \texttt{updateReturnKeys} works the same way but opens the statement in \texttt{RETURN\_GENERATED\_KEYS} mode, returning a \texttt{ResultSet} with the auto-generated keys; finally, \texttt{query} simply executes a \texttt{SELECT} and returns the corresponding \texttt{ResultSet}.
-
-All three implementations rely on a single private method, \texttt{prepare}, which loops over the passed parameters and calls \texttt{statement.setObject(i + 1, parameters[i])} to populate the placeholders in the \texttt{PreparedStatement} in order.
-
-In addition to these, \texttt{Table} also offers three generic methods to transform a \texttt{ResultSet} into Java data structures, eliminating the need to rewrite the classic \texttt{while (result.next())} loop.
-These methods are \texttt{mapToMap}, \texttt{mapToList}, and \texttt{mapToSingle}.
-
-
-% router
-\subsubsection{Rest Resources and Routing}
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{sections/BLL/rest.png}
-    \caption{Rest resources and routing diagram.}
-    \label{fig:dao-diagram}
-\end{figure}
-
-We chose to adopt an architecture based on REST APIs to fully leverage the advantage
-of separating the frontend from the backend.
-This approach allows us to make the client
---- built with \texttt{HTML} and \texttt{JavaScript} --- almost completely agnostic of the
-server logic, assigning it only the responsibility of presenting data and capturing
-user interactions, while on the server side we were able to focus exclusively on
-business operations and database access.
-
-To simplify URI parsing, and the extraction and validation of parameters across all
-REST endpoints, we created a single utility.
-The \texttt{RoutePattern} class compiles
-a regular expression from a declarative pattern (e.g.\ ``\texttt{/protected/board/\{boardId\}/tile}'')
-along with lists of validators for both path and query parameters.
-The private method
-\texttt{getParametersMap} is responsible for applying the regex to the path, extracting
-the numbered segments, and passing them to the appropriate \texttt{UriParameterValidator}
-to verify their type and nullability constraints.
-
-Pattern construction is made fluent by the \texttt{RoutePatternBuilder} class, which
-allows chaining methods like \texttt{fixed()}, \texttt{uriParamInt()}, or
-\texttt{queryParamInt()}, while defining both the parameter name and its corresponding
-validator.
-Internally, the builder collects validators in two separate lists: one for
-path parameters (integers, strings, ranges, etc.) and one for query parameters.
-
-The actual validation is handled by two interfaces: on one hand, \texttt{UriParameterValidator},
-used for path parameters; on the other, \texttt{QueryParameterValidator}, for those in
-the query string.
-We provided ready-to-use implementations such as \texttt{IntUriParameter}
-and \texttt{StringUriParameter}, which validate the correctness of an integer or a
-non-null/non-empty string respectively, as well as more specialized ones like
-\texttt{IntRangeUriParameter} for numeric range constraints.
-On the query string side,
-\texttt{IntQueryParameter}, \texttt{RangeIntQueryParameter}, and \texttt{StringQueryParameter}
-work similarly, returning precise error messages in case of validation failure.
-
-Once the \texttt{RoutePattern} is defined, it is sufficient to call \texttt{checkedParse}
-(or \texttt{parse}) to validate the query parameters, extract the path ones, and obtain a
-\texttt{ParsedRoutePattern} that already provides the ready-to-use values, for example
-through \texttt{getIntUriParam} or \texttt{getIntQueryParam}, simply by providing the name
-of the value as the input of either method.
-
-
 
 
 % parser
@@ -290,6 +101,197 @@ public record Person(String name, int age, Map<String,String> map) {
     }
 }
 \end{verbatim}
+
+
+
+\subsubsection{Servlets}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{sections/BLL/servlets.png}
+    \caption{Servlets diagram.}
+    \label{fig:servlet-diagram}
+\end{figure}
+
+
+At the foundation of our servlet layer stands \verb|AbstractDatabaseServlet|, an abstract subclass of \verb|HttpServlet| that centralizes the setup and teardown of database connectivity while providing a shared JSON parsing facility.
+
+Building on this, \verb|AbstractConfigDatabaseServlet| introduces a simple yet flexible way to load JSON configuration files, relieving concrete servlets from boilerplate code related to locating and reading configuration resources.
+
+The \verb|RestDispatcherServlet| serves as the central entry point for all RESTful interactions, inheriting both database and configuration capabilities from \verb|AbstractConfigDatabaseServlet|.
+
+During its own \verb|init()| it calls \verb|super.init(config)| to set up the connection pool and then loads a \verb|BoardMapConfig| from \verb|"boards.json"|.
+
+It constructs a \verb|ResourceRouter| populated with \verb|ResourceRoute| instances that map URL patterns and HTTP methods to handler methods such as \verb|processBoard()|, \verb|processTiles()|, \verb|processMatches()|, \verb|processReset()|, \verb|processReplay()|, \verb|processMove()|, \verb|processUndo()|, \verb|processStartMatch()|, \verb|processLogin()|, and \verb|processRegister()|.
+
+In \verb|service()| it delegates each request to \verb|router.dispatch(req, res, out)|, and wraps the entire operation in error handling that logs unexpected exceptions and emits a standardized JSON error message before removing the IP context.
+
+On the user-facing side, \verb|LoginServlet| and \verb|RegisterServlet|, both extending \verb|AbstractDatabaseServlet|, manage session-based interactions at \verb|/login| and \verb|/register| respectively.
+
+In \verb|LoginServlet|'s \verb|doPost()| it retrieves \verb|username| and \verb|password| parameters and invokes \verb|UserLoginDAO| to authenticate; successful logins result in the user being stored in the session, while failures yield a JSON error response.
+
+Meanwhile, \verb|RegisterServlet|`s \verb|service()| sets the client IP in the log context, then calls its own \verb|processRegister()| to read \verb|email| and \verb|password|, execute \verb|new InsertUserDAO(getConnection(), email, password).access()|, and return either a success message or an error code if validation fails or a \verb|SQLException| occurs.
+
+When a user navigates to \verb|/game|, \verb|GameServlet|---which also extends \verb|AbstractConfigDatabaseServlet|---combines session validation with game state retrieval.
+
+In its \verb|doGet()| it checks for an existing session and redirects to the login page if none exists.
+For authenticated sessions, it calls \verb|new GetLastUnfinishedMatch(getConnection(), user.id()).access()|: if that returns \verb|null|, it initializes a new board by fetching the first entry from \verb|boardConfig.getFirstBoard()|; otherwise it retrieves the persisted board and tile state via \verb|new GetBoardDAO(getConnection(), match.getBoardId()).access()| and \verb|new GetTilesDAO(getConnection(), board.getId()).access()|.
+
+Finally, it places \verb|match|,\verb|board|, and \verb|tiles| into request attributes and forwards the request to \verb|/jsp/game.jsp| for rendering.
+
+
+% filters
+\subsubsection{Filters}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{sections/BLL/filters.png}
+    \caption{Filters diagram.}
+    \label{fig:filter-diagram}
+\end{figure}
+
+
+In the filter chain of our web application, the \texttt{AbstractAuthenticatedDatabaseFilter} plays a central role by seamlessly integrating session-based authentication with database connectivity.
+
+As each \texttt{HttpServletRequest} passes through this filter, it attempts to extract the \texttt{User} stored in the session, configures the client`s IP address in the \texttt{LogContext} for consistent logging, and opens a \texttt{Connection} to the \texttt{DataSource}.
+
+Subclasses of \texttt{AbstractAuthenticatedDatabaseFilter} then implement custom logic to enforce page-specific or resource-specific constraints, allowing requests to continue only when both the authentication check and any subclass-defined conditions are satisfied; otherwise an appropriate HTTP error response is issued.
+
+Specializing this mechanism, the \texttt{MatchFilter} ensures that authenticated users can only interact with match-related endpoints they are authorized for.
+
+When a request URI contains a segment matching \texttt{/match/\{id\}}, \texttt{MatchFilter} parses the match identifier and delegates the authorization decision to \texttt{CanAccessMatchDAO}.
+
+If the DAO confirms access, the request proceeds; when no match ID is present, the filter assumes the endpoint does not require match-level authorization and permits the request to pass by default.
+
+On the other hand, the \texttt{AuthFilter} focuses on protecting the frontend and servlet-based views by confirming the existence of an active session before granting access to protected pages.
+
+Unauthenticated users are redirected to \texttt{/login}, ensuring a clear boundary between public and private content.
+
+Like the other filters, it briefly records the client IP in \texttt{LogContext} at the start of processing and removes it immediately afterward, maintaining reliable trace logs without retaining transient context beyond each request.
+
+Together, these filters create a layered defense system: \texttt{AuthFilter} handles basic session enforcement for user-facing views, \texttt{AbstractAuthenticatedDatabaseFilter} provides a robust foundation for authenticated database access across the application, and \texttt{MatchFilter} delivers precise authorization for match-specific resources.
+
+By embedding session management, database connection handling, and fine-grained access control directly into the servlet pipeline, this design guarantees that both servlet-managed pages and RESTful endpoints are protected consistently and efficiently.
+
+
+
+
+% resources
+\subsubsection{Resources}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{sections/BLL/resources.png}
+    \caption{Resources diagram.}
+    \label{fig:resource-diagram}
+\end{figure}
+
+
+In order to standardize how domain objects are conveyed over HTTP, the code defines a simple \texttt{Resource} interface that mandates a single contract: any implementing class must be able to serialize its state as JSON to a provided \texttt{OutputStream}.
+To avoid repetitive boilerplate, \texttt{AbstractResource} implements this interface and configures a shared Jackson \texttt{JsonFactory}---disabling automatic closing of streams.
+
+Subclasses merely implement the protected \texttt{writeJSON} method to define their own JSON emission logic, and the base class takes care of validating the stream and logging any failures.
+
+Most of the core domain models live in the \texttt{resource.entities} package and simply extend \texttt{AbstractResource}.
+Each of these classes declares a static \texttt{ResourceJsonParser} to map its fields to JSON properties.
+By overriding \texttt{writeJSON} to drive a \texttt{JsonGenerator}, they ensure that serialization details stay close to the data model, preserving immutability and making the conversion between Java objects and JSON seamless.
+
+The \texttt{resource.requests} package builds on this same foundation to transform incoming HTTP bodies into rich Java objects.
+Classes like \texttt{LoginRequest}, \texttt{RegisterRequest}, \texttt{MoveRequest} and \texttt{StartMatchRequest} inherit \texttt{AbstractResource} so they can leverage its JSON machinery directly.
+
+Finally, a configuration layer in \texttt{resource.config} models the static game setups. \texttt{TileConfig} describes the dimensions and position of a single tile, \texttt{BoardConfig} composes these tile configurations into full board layouts, and \texttt{BoardMapConfig} aggregates named \texttt{BoardConfig} instances into a lookup map.
+
+
+
+
+% DAO
+\subsubsection{Data Access}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{sections/BLL/dao.png}
+    \caption{Data access diagram.}
+    \label{fig:router-diagram}
+\end{figure}
+
+At the beginning of development, some of the implemented DAOs---in particular, \texttt{UndoDAO}, \texttt{MoveTileDAO}, and \texttt{ResetDAO}---contained duplicated code because each of these DAOs, after executing one or more queries, had to update the board state in the database, for example through a statement like \texttt{UPDATE klotski\.boards SET \dots}.
+
+To address this, we moved all ``associated'' queries---that is, SQL \texttt{SELECT}, \texttt{INSERT}, \texttt{UPDATE}, or \texttt{DELETE} statements operating on the same relational entity---into a corresponding dedicated \texttt{Table} class.
+For example, \texttt{MoveTable} collects all queries related to moves, and inherits from the \texttt{Table} interface.
+
+DAOs that require these operations internally instantiate the corresponding helper Tables, following the same ``create on demand'' principle adopted for the DAOs themselves, as shown in the course slides.
+For instance, \texttt{GetBoardDAO} creates a \texttt{new BoardTable()} instance in the constructor and, in the \texttt{doAccess()} method, calls \texttt{boardTable.getBoardById(con, boardId)} without worrying about preparing the \texttt{PreparedStatement} or transforming the \texttt{ResultSet} into a \texttt{Board} object.
+
+Another strategy considered during development was to introduce, between our \texttt{AbstractDAO} and the concrete DAOs, an intermediate hierarchy of abstract classes aimed at collecting repeated code into protected methods.
+For example, we could have had an \texttt{AbstractGetBoardDAO} providing only the method for retrieving a board from the database, and an \texttt{AbstractUpdateBoardDAO} with a shared method for updating the board state.
+
+In this scenario, \texttt{GetBoardDAO} would extend only \texttt{AbstractGetBoardDAO} (and everything would work correctly), while \texttt{UndoDAO} and \texttt{ResetDAO} would inherit from \texttt{AbstractUpdateBoardDAO}.
+The real problem would arise with DAOs that need to perform both responsibilities---such as \texttt{MoveTileDAO}, which must both read the board to compute the move and update the board with the move just executed: in Java, it iss not possible to extend both \texttt{AbstractGetBoardDAO} and \texttt{AbstractUpdateBoardDAO} at the same time, because the language only supports single inheritance.
+
+For this reason, we chose to use composition instead of inheritance: each DAO internally maintains helper instances of the relevant Tables.
+In this way, each piece of logic remains isolated in its own class, and we can freely combine multiple helpers within a single DAO without inheritance constraints.
+
+Within the \texttt{Table} interface, we encapsulated utilities for preparing and executing SQL commands.
+First, there are three \texttt{default} methods, differing by the type of operation: the \texttt{update} method creates a \texttt{PreparedStatement} from the provided SQL, binds the parameters, and calls \texttt{executeUpdate()}, returning the statement so that the caller can, for example, check the number of rows modified; \texttt{updateReturnKeys} works the same way but opens the statement in \texttt{RETURN\_GENERATED\_KEYS} mode, returning a \texttt{ResultSet} with the auto-generated keys; finally, \texttt{query} simply executes a \texttt{SELECT} and returns the corresponding \texttt{ResultSet}.
+
+All three implementations rely on a single private method, \texttt{prepare}, which loops over the passed parameters and calls \texttt{statement.setObject(i + 1, parameters[i])} to populate the placeholders in the \texttt{PreparedStatement} in order.
+
+In addition to these, \texttt{Table} also offers three generic methods to transform a \texttt{ResultSet} into Java data structures, eliminating the need to rewrite the classic \texttt{while (result.next())} loop.
+These methods are \texttt{mapToMap}, \texttt{mapToList}, and \texttt{mapToSingle}.
+
+
+% router
+\subsubsection{Rest Resources and Routing}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{sections/BLL/rest.png}
+    \caption{Rest resources and routing diagram.}
+    \label{fig:dao-diagram}
+\end{figure}
+
+We chose to adopt an architecture based on REST APIs to fully leverage the advantage
+of separating the frontend from the backend.
+This approach allows us to make the client
+--- built with \texttt{HTML} and \texttt{JavaScript} --- almost completely agnostic of the
+server logic, assigning it only the responsibility of presenting data and capturing
+user interactions, while on the server side we were able to focus exclusively on
+business operations and database access.
+
+To simplify URI parsing, extraction and validation of parameters across all
+REST endpoints, we created a single utility.
+The \texttt{RoutePattern} class compiles
+a regular expression from a declarative pattern (e.g.\ ``\texttt{/protected/board/\{boardId\}/tile}'')
+along with lists of validators for both path and query parameters.
+The private method
+\texttt{getParametersMap} is responsible for applying the regex to the path, extracting
+the numbered segments, and passing them to the appropriate \texttt{UriParameterValidator}
+to verify their type and nullability constraints.
+
+Pattern construction is made fluent by the \texttt{RoutePatternBuilder} class, which
+allows chaining methods like \texttt{fixed()}, \texttt{uriParamInt()}, or
+\texttt{queryParamInt()}, while defining both the parameter name and its corresponding
+validator.
+Internally, the builder collects validators in two separate lists: one for
+path parameters (integers, strings, ranges, etc.) and one for query parameters.
+
+The actual validation is handled by two interfaces: on one hand, \texttt{UriParameterValidator},
+used for path parameters; on the other, \texttt{QueryParameterValidator}, for those in
+the query string.
+We provided ready-to-use implementations such as \texttt{IntUriParameter}
+and \texttt{StringUriParameter}, which validate the correctness of an integer or a
+non-null/non-empty string respectively, as well as more specialized ones like
+\texttt{IntRangeUriParameter} for numeric range constraints.
+On the query string side,
+\texttt{IntQueryParameter}, \texttt{RangeIntQueryParameter}, and \texttt{StringQueryParameter}
+work similarly, returning precise error messages in case of validation failure.
+
+Once the \texttt{RoutePattern} is defined, it is sufficient to call \texttt{checkedParse}
+(or \texttt{parse}) to validate the query parameters, extract the path ones, and obtain a
+\texttt{ParsedRoutePattern} that already provides the ready-to-use values, for example
+through \texttt{getIntUriParam} or \texttt{getIntQueryParam}, simply by providing the name
+of the value as the input of either method.
+
 
 
 
