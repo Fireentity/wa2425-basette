@@ -4,7 +4,7 @@ In this project, the REST API manages resource types including users, matches, a
 User-related operations handle registration and authentication, match-related endpoints enable creating new matches, retrieving match lists and replay data, as well as managing tile movements (including undo and reset actions).
 Board-related resources allow clients to retrieve the board state, the tile layout, and the available board configurations.
 
-\subsubsection*{User Registration}
+\subsubsection{User Registration}
 
 This endpoint registers a new user by accepting an email and a password.
 
@@ -30,7 +30,7 @@ This endpoint registers a new user by accepting an email and a password.
     \end{itemize}
 \end{itemize}
 
-\subsubsection*{User Login}
+\subsubsection{User Login}
 
 This endpoint authenticates an existing user by verifying the provided email and password.
 
@@ -55,7 +55,7 @@ This endpoint authenticates an existing user by verifying the provided email and
     \end{itemize}
 \end{itemize}
 
-\subsubsection*{Create a Match}
+\subsubsection{Create a Match}
 
 This endpoint creates a new match using a specified board configuration.
 
@@ -101,7 +101,7 @@ Note that the board is accessed directly via its board ID.
     \end{itemize}
 \end{itemize}
 
-\subsubsection*{Retrieve Board Configurations}
+\subsubsection{Retrieve Board Configurations}
 
 This endpoint retrieves the list of predefined board configurations.
 
@@ -122,7 +122,7 @@ This endpoint retrieves the list of predefined board configurations.
     \end{itemize}
 \end{itemize}
 
-\subsubsection*{Retrieve Board Tiles}
+\subsubsection{Retrieve Board Tiles}
 
 This endpoint retrieves all the tiles associated with a board.
 
@@ -143,7 +143,7 @@ This endpoint retrieves all the tiles associated with a board.
     \end{itemize}
 \end{itemize}
 
-\subsubsection*{Retrieve Paginated Matches}
+\subsubsection{Retrieve Paginated Matches}
 
 This endpoint retrieves a paginated list of matches associated with a specific user.
 
@@ -172,7 +172,7 @@ This endpoint retrieves a paginated list of matches associated with a specific u
     \end{itemize}
 \end{itemize}
 
-\subsubsection*{Retrieve Replay Moves}
+\subsubsection{Retrieve Replay Moves}
 
 This endpoint retrieves the replay (move history) for a given match.
 
@@ -193,7 +193,7 @@ This endpoint retrieves the replay (move history) for a given match.
     \end{itemize}
 \end{itemize}
 
-\subsubsection*{Move a Tile}
+\subsubsection{Move a Tile}
 
 This endpoint moves a tile within an ongoing match.
 The match and tile IDs are in the URI, while the movement direction is provided in the JSON payload.
@@ -241,7 +241,7 @@ This endpoint undoes the last move made in the specified match.
     \end{itemize}
 \end{itemize}
 
-\subsubsection*{Reset Match}
+\subsubsection{Reset Match}
 
 This endpoint resets the specified match to its initial configuration.
 
