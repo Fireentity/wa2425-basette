@@ -1,0 +1,43 @@
+services:
+  web:
+    image: tomcat:${TOMCAT_VERSION}
+    ports:
+      - "8080:8080"
+      - "8000:8000"               # Debug port for IntelliJ
+    volumes:
+      - ./target/simple-servlet-1.00.war:/usr/local/tomcat/webapps/simple-servlet-1.00.war
+      - ./logs:/usr/local/tomcat/webapps/my-logs
+    environment:
+      JPDA_ADDRESS: "*:8000"        # Set the debug port
+      JPDA_TRANSPORT: "dt_socket"   # Specify the transport mechanism
+    command: catalina.sh jpda run # Start Tomcat in debug (JPDA) mode
+    networks:
+      klotski-web:
+        ipv4_address: "${SERVER_IP_ADDRESS}"
+
+  database:
+    image: postgres:${POSTGRES_VERSION}
+    restart: always
+    volumes:
+      - db_volume:/var/lib/postgresql/data
+      - ./data/schema.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      POSTGRES_DB: "${DB_NAME}"
+      POSTGRES_USER: "${DB_USERNAME}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD}"
+    ports:
+      - "5432:5432"
+    networks:
+      klotski-web:
+        ipv4_address: "${DATABASE_IP_ADDRESS}"
+
+volumes:
+  db_volume:
+
+networks:
+  klotski-web:
+    name: klotski-web
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.200.0.0/24
