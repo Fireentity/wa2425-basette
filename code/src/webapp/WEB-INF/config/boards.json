@@ -1,0 +1,62 @@
+{
+  "boards": {
+    "simple": {
+      "width": 10,
+      "height": 10,
+      "exitX": 1,
+      "exitY": 1,
+      "tiles": [
+        {
+          "width": 1,
+          "height": 1,
+          "x": 5,
+          "y": 5,
+          "winning": false
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "x": 7,
+          "y": 7,
+          "winning": false
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "x": 3,
+          "y": 3,
+          "winning": true
+        }
+      ]
+    },
+    "complex": {
+      "width": 10,
+      "height": 10,
+      "exitX": 1,
+      "exitY": 1,
+      "tiles": [
+        {
+          "width": 2,
+          "height": 2,
+          "x": 1,
+          "y": 1,
+          "winning": false
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "x": 7,
+          "y": 7,
+          "winning": false
+        },
+        {
+          "width": 1,
+          "height": 1,
+          "x": 3,
+          "y": 3,
+          "winning": true
+        }
+      ]
+    }
+  }
+}
