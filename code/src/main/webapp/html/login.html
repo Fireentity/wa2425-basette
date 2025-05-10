@@ -3,60 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Login - Klotski</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f2f2f2;
-            margin: 0;
-            padding: 0;
-        }
-        .login-container {
-            width: 300px;
-            margin: 100px auto;
-            background: #fff;
-            padding: 20px;
-            border: 1px solid #ddd;
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
-        }
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            margin: 10px 0 5px;
-        }
-        input[type="email"],
-        input[type="password"] {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ccc;
-            box-sizing: border-box;
-        }
-        button {
-            width: 100%;
-            padding: 10px;
-            background-color: #428bca;
-            color: #fff;
-            border: none;
-            cursor: pointer;
-            margin-top: 20px;
-        }
-        button:hover {
-            background-color: #3071a9;
-        }
-        .error {
-            color: red;
-            text-align: center;
-            display: none;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/auth.css">
 </head>
 <body>
-<div class="login-container">
-    <h2>Login</h2>
-    <!-- Se desideri mostrare un messaggio di errore,
-         questo elemento può essere aggiornato via JavaScript -->
+<div class="container">
+    <h2>Member Login</h2>
+
     <p class="error" id="errorMessage"></p>
     <form id="loginForm">
         <label for="email">Email:</label>
@@ -65,48 +17,15 @@
         <label for="password">Password:</label>
         <input type="password" id="password" name="password" required />
 
-        <button type="submit">Accedi</button>
+        <button type="submit">Login</button>
     </form>
+
+    <p class="redirect-link">
+        Don’t have an account?
+        <a href="signup.html">Sign up here</a>
+    </p>
+
 </div>
-<script>
-    // Intercepts the form submission and sends a JSON payload via fetch
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
-        e.preventDefault(); // Prevent the default form submission
-
-        // Retrieve input values
-        const email = document.getElementById('email').value;
-        const password = document.getElementById('password').value;
-
-        // Create the payload as JSON
-        const payload = { email: email, password: password };
-
-        // Use fetch to send the POST request with JSON body
-        fetch('/simple-servlet-1.00/rest/auth/login', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(payload)
-        })
-            .then(response => {
-                if (!response.ok) {
-                    return response.text().then(text => { throw new Error(text); });
-                }
-                return response.json();
-            })
-            .then(data => {
-                // Handle success (for example, redirect to a homepage)
-                console.log('Success:', data);
-                window.location.href = '/simple-servlet-1.00/game';
-            })
-            .catch(error => {
-                // Display the error message on the page
-                const errorElem = document.getElementById('errorMessage');
-                errorElem.textContent = error.message;
-                errorElem.style.display = 'block';
-                console.error('Error:', error);
-            });
-    });
-</script>
+<script src="../js/login.js"></script>
 </body>
 </html>
