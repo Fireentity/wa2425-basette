@@ -1,0 +1,92 @@
+@import url("/simple-servlet-1.00/css/colors.css");
+/* ======================  BOARD  ================================== */
+.background{
+    background-color: var(--background-color);
+}
+
+.board{
+    display: grid;
+    gap: 3px;                            /* visual gap between squares   */
+    height: 100%;
+    max-width: 90vmin;
+}
+
+/* default background for any empty grid cell */
+/*.board div{ background: #fff; }*/
+
+/* ======================  EXIT CELL  ============================== */
+.exit-cell{
+    background: red;
+    opacity: .5;
+    z-index: 0;
+}
+
+/* ======================  TILES  ================================== */
+.tile{
+    display: flex;                       /* keeps the ID centred         */
+    justify-content: center;
+    align-items:   center;
+    background-color: var(--primary-color);
+    font-weight: bold;
+    border-radius: 3%;
+    position: relative;                  /* base for arrow buttons       */
+    z-index: 1;
+}
+
+.tile.winning{ background-color: var(--secondary-color); }
+
+/* ======================  CONTROL WRAPPER  ======================== */
+.controls{ text-align: center; }
+
+/* ======================  ARROW BUTTONS  ========================== */
+.top-arrow,
+.down-arrow,
+.left-arrow,
+.right-arrow{
+    width: fit-content;
+    position: absolute;
+    padding: 0;
+    font-size: .7rem;
+    line-height: 1;
+}
+
+/* Positioning -arrows without transform */
+.top-arrow    { top: 5%;  left: 50%;  translate: -50% 0; }
+.right-arrow  { top: 50%; right: 5%; translate: 0 -50%; }
+.down-arrow   { bottom: 5%; left: 50%; translate: -50% 0; }
+.left-arrow   { top: 50%; left: 5%;  translate: 0 -50%; }
+
+/* ======================  FORM-ELEMENTS  ========================== */
+select, button{
+    font-size: 1rem;
+    padding:   5px 10px;
+}
+
+.tile .arrow {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    position: absolute;
+    opacity: 0;
+    z-index: 10;
+    pointer-events: none;
+    transition: transform 0.2s;
+}
+
+.tile:hover .arrow {
+    opacity: 0.3; /* base opacity on hover */
+    pointer-events: auto;
+}
+
+.tile:hover .arrow:hover {
+    opacity: 0.4; /* increase on button hover */
+}
+
+.tile .arrow i {
+    font-size: clamp(16px, 5vw, 36px) !important;
+}
+
+.tile .arrow:hover i {
+    transform: scale(1.1);
+}

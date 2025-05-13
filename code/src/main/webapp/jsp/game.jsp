@@ -10,165 +10,91 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <title>Klotski – Gioco</title>
-    <style>
-        .board {
-            display: grid;
-            grid-gap: 1px;
-            border: 2px solid #000;
-            margin: 20px auto;
-            background-color: #000; /* evidenzia i gap */
-        }
+    <title>Klotski – game</title>
 
-        .board div {
-            background-color: #fff;
-        }
-
-        .exit-cell {
-            opacity: 50%;
-            background-color: red;
-            z-index: 0;
-        }
-
-        .tile {
-            background-color: #ccc;
-            text-align: center;
-            line-height: 50px;
-            font-weight: bold;
-            border: 1px solid #333;
-            position: relative; /* per posizionare in modo assoluto le frecce se necessario */
-            z-index: 1;
-        }
-
-        .tile.winning {
-            background-color: #aaffaa;
-        }
-
-        .controls {
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .topButton {
-            margin-right: auto;
-            margin-left: auto;
-            top: 0;
-            left: 0;
-            right: 0;
-            width: fit-content;
-            position: absolute;
-        }
-
-        .downButton {
-            margin-right: auto;
-            margin-left: auto;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            width: fit-content;
-            position: absolute;
-        }
-
-        .rightButton {
-            margin-top: auto;
-            margin-bottom: auto;
-            right: 0;
-            top: 0;
-            bottom: 0;
-            height: fit-content;
-            position: absolute;
-        }
-
-        .leftButton {
-            margin-top: auto;
-            margin-bottom: auto;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            height: fit-content;
-            position: absolute;
-        }
-    </style>
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/game.css'/>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <c:import url="/jsp/components/bootstrap.jsp"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 
-<body>
-<h1>Klotski</h1>
+<body class="background d-flex flex-column justify-content-center align-items-center vh-100 position-relative p-5">
+    <h1 class="mb-4 text-center">Klotski</h1>
 
-<!-- board/grid -------------------------------------------------------->
-<div class="board"
-     style="
-             width : ${board.width  * cellSize}px;
-             height: ${board.height * cellSize}px;
-             grid-template-columns: repeat(${board.width},  ${cellSize}px);
-             grid-template-rows   : repeat(${board.height}, ${cellSize}px);">
-
-    <!-- tiles -->
-    <c:forEach items="${tiles}" var="tile">
-        <div class="tile ${tile.winning ? 'winning' : ''}"
-             data-tile="${tile.id}"
-             style="
-                     grid-column: ${tile.x + 1} / span ${tile.width};
-                     grid-row   : ${tile.y + 1} / span ${tile.height};">
-            <span>${tile.id}</span>
-
-            <button class="move topButton" data-dir="DOWN">&uarr;</button>
-            <button class="move rightButton" data-dir="RIGHT">&rarr;</button>
-            <button class="move downButton" data-dir="UP">&darr;</button>
-            <button class="move leftButton" data-dir="LEFT">&larr;</button>
-        </div>
-    </c:forEach>
-
-    <div class="exit-cell"
+    <!-- board/grid -------------------------------------------------------->
+    <div class="board mb-4"
          style="
-                 grid-column: ${board.exitX + 1};
-                 grid-row   : ${board.exitY + 1};
-                 background-color: red; opacity: .5;">
+                 aspect-ratio: ${board.width} / ${board.height};
+                 grid-template-columns: repeat(${board.width}, 1fr);
+                 grid-template-rows   : repeat(${board.height}, 1fr);">
+
+        <!-- tiles -->
+        <c:forEach items="${tiles}" var="tile">
+            <div class="tile ${tile.winning ? 'winning' : ''}"
+                 data-tile="${tile.id}"
+                 style="
+                         grid-column: ${tile.x + 1} / span ${tile.width};
+                         grid-row   : ${tile.y + 1} / span ${tile.height};">
+
+                <!-- movement arrows -->
+                <button class="arrow top-arrow"    data-dir="DOWN"  ><i class="fas fa-caret-up"></i></button>
+                <button class="arrow right-arrow"  data-dir="RIGHT" ><i class="fas fa-caret-right"></i></button>
+                <button class="arrow down-arrow"   data-dir="UP"    ><i class="fas fa-caret-down"></i></button>
+                <button class="arrow left-arrow"   data-dir="LEFT"  ><i class="fas fa-caret-left"></i></button>
+            </div>
+        </c:forEach>
+
+        <div class="exit-cell"
+             style="
+                     grid-column: ${board.exitX + 1};
+                     grid-row   : ${board.exitY + 1};">
+        </div>
     </div>
-</div>
 
-<div class="controls">
-    <button id="undoBtn"
-            data-url="<c:url value='/rest/protected/match/${match.id}/undo'/>">
-        Undo
-    </button>
-    <button id="resetBtn"
-            data-url="<c:url value='/rest/protected/match/${match.id}/reset'/>">
-        Reset
-    </button>
-</div>
+    <div class="controls mb-2">
+        <button id="undoBtn"
+                class="btn btn-secondary me-2"
+                data-url="<c:url value='/rest/protected/match/${match.id}/undo'/>">
+            Undo
+        </button>
+        <button id="resetBtn"
+                class="btn btn-danger"
+                data-url="<c:url value='/rest/protected/match/${match.id}/reset'/>">
+            Reset
+        </button>
+    </div>
 
-<script>
-    /**
-     * Richiesta POST JSON (body opzionale)
-     */
-    const postJson = (url, body = {}) =>
-        fetch(url, {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: Object.keys(body).length ? JSON.stringify(body) : null
-        })
-            .then(r => {
-                if (!r.ok) throw new Error(r.statusText);
-            });
+    <script>
+        const postJson = (url, body = {}) =>
+            fetch(url, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: Object.keys(body).length ? JSON.stringify(body) : null
+            })
+                .then(r => {
+                    if (!r.ok) throw new Error(r.statusText);
+                });
 
-    document.querySelectorAll('#undoBtn, #resetBtn')
-        .forEach(btn => btn.addEventListener('click', e => {
+        document.querySelectorAll('#undoBtn, #resetBtn')
+            .forEach(btn => btn.addEventListener('click', e => {
+                e.preventDefault();
+                postJson(btn.dataset.url).then(() => location.reload());
+            }));
+
+        document.querySelector('.board').addEventListener('click', e => {
+            const button = e.target.closest('.move');
+            if (!button) return;
             e.preventDefault();
-            postJson(btn.dataset.url).then(() => location.reload());
-        }));
 
-    document.querySelector('.board').addEventListener('click', e => {
-        if (!e.target.classList.contains('move')) return;
-        e.preventDefault();
+            const tileId = button.closest('.tile').dataset.tile;
+            const direction = button.dataset.dir;
+            const url = `<c:url value='/rest/protected/match/${match.id}'/>/tile/\${tileId}/move`;
 
-        const tileId = e.target.closest('.tile').dataset.tile;
-        const direction = e.target.dataset.dir;
-        const url = `<c:url value='/rest/protected/match/${match.id}'/>/tile/\${tileId}/move`;
-
-        postJson(url, {direction})
-            .then(() => location.reload())
-            .catch(err => console.error(err));
-    });
-</script>
+            postJson(url, {direction})
+                .then(() => location.reload())
+                .catch(err => console.error(err));
+        });
+    </script>
 </body>
 </html>

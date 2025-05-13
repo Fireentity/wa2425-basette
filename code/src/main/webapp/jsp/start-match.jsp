@@ -9,47 +9,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Klotski – Nuova Partita - ${defaultBoard.tiles}</title>
-    <style>
-        .board {
-            display: grid;
-            grid-gap: 1px;
-            border: 2px solid #000;
-            margin: 20px auto;
-            background-color: #000;
-        }
-
-        .board div {
-            background-color: #fff;
-        }
-
-        .exit-cell {
-            background-color: red;
-            opacity: .5;
-        }
-
-        .tile {
-            background-color: #ccc;
-            border: 1px solid #333;
-            position: relative;
-        }
-
-        .tile.winning {
-            background-color: #aaffaa;
-        }
-
-        .controls {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        select, button {
-            font-size: 1rem;
-            padding: 5px 10px;
-        }
-    </style>
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/game.css'/>">
 </head>
 <!DOCTYPE html>
-<body>
+<body class="background">
 <h1>Klotski – Seleziona Configurazione</h1>
 
 <div class="controls">
@@ -70,10 +33,9 @@
         </select>
     </form>
 
-    <button id="startBtn">Avvia</button>
+    <button id="startBtn">GO!</button>
 </div>
 
-<!-- griglia generata da defaultBoard -->
 <div class="board" style="
         width : ${defaultBoard.width  * cellSize}px;
         height: ${defaultBoard.height * cellSize}px;
