@@ -1,62 +1,76 @@
 {
-  "defaultBoard": "simple",
+  "defaultBoard": "board0",
   "boards": {
-    "simple": {
-      "width": 10,
-      "height": 10,
+    "board0": {
+      "width": 4,
+      "height": 5,
       "exitX": 1,
-      "exitY": 1,
+      "exitY": 3,
       "tiles": [
-        {
-          "width": 1,
-          "height": 1,
-          "x": 5,
-          "y": 5,
-          "winning": false
-        },
-        {
-          "width": 1,
-          "height": 1,
-          "x": 7,
-          "y": 7,
-          "winning": false
-        },
-        {
-          "width": 1,
-          "height": 1,
-          "x": 3,
-          "y": 3,
-          "winning": true
-        }
+        {"width": 2, "height": 2, "x": 0, "y": 0, "winning": true},
+        {"width": 2, "height": 1, "x": 2, "y": 0, "winning": false},
+        {"width": 2, "height": 1, "x": 2, "y": 1, "winning": false},
+        {"width": 1, "height": 1, "x": 2, "y": 2, "winning": false},
+        {"width": 1, "height": 1, "x": 3, "y": 2, "winning": false},
+        {"width": 1, "height": 2, "x": 0, "y": 3, "winning": false},
+        {"width": 1, "height": 2, "x": 1, "y": 3, "winning": false},
+        {"width": 1, "height": 1, "x": 2, "y": 3, "winning": false},
+        {"width": 1, "height": 1, "x": 2, "y": 4, "winning": false},
+        {"width": 1, "height": 2, "x": 3, "y": 3, "winning": false}
       ]
     },
-    "complex": {
-      "width": 10,
-      "height": 10,
+    "board1": {
+      "width": 4,
+      "height": 5,
       "exitX": 1,
-      "exitY": 1,
+      "exitY": 3,
       "tiles": [
-        {
-          "width": 2,
-          "height": 2,
-          "x": 5,
-          "y": 1,
-          "winning": false
-        },
-        {
-          "width": 1,
-          "height": 1,
-          "x": 7,
-          "y": 7,
-          "winning": false
-        },
-        {
-          "width": 3,
-          "height": 3,
-          "x": 3,
-          "y": 3,
-          "winning": true
-        }
+        {"width": 2, "height": 2, "x": 2, "y": 0, "winning": true},
+        {"width": 2, "height": 1, "x": 0, "y": 0, "winning": false},
+        {"width": 2, "height": 1, "x": 0, "y": 1, "winning": false},
+        {"width": 2, "height": 1, "x": 0, "y": 2, "winning": false},
+        {"width": 2, "height": 1, "x": 2, "y": 2, "winning": false},
+        {"width": 2, "height": 1, "x": 0, "y": 3, "winning": false},
+        {"width": 1, "height": 1, "x": 2, "y": 3, "winning": false},
+        {"width": 1, "height": 1, "x": 3, "y": 3, "winning": false},
+        {"width": 1, "height": 1, "x": 0, "y": 4, "winning": false},
+        {"width": 1, "height": 1, "x": 1, "y": 4, "winning": false}
+      ]
+    },
+    "board2": {
+      "width": 4,
+      "height": 5,
+      "exitX": 1,
+      "exitY": 3,
+      "tiles": [
+        {"width": 2, "height": 2, "x": 2, "y": 0, "winning": true},
+        {"width": 1, "height": 1, "x": 0, "y": 0, "winning": false},
+        {"width": 1, "height": 1, "x": 1, "y": 0, "winning": false},
+        {"width": 2, "height": 1, "x": 0, "y": 1, "winning": false},
+        {"width": 2, "height": 1, "x": 0, "y": 2, "winning": false},
+        {"width": 2, "height": 1, "x": 2, "y": 2, "winning": false},
+        {"width": 2, "height": 1, "x": 0, "y": 3, "winning": false},
+        {"width": 2, "height": 1, "x": 2, "y": 3, "winning": false},
+        {"width": 1, "height": 1, "x": 2, "y": 4, "winning": false},
+        {"width": 1, "height": 1, "x": 3, "y": 4, "winning": false}
+      ]
+    },
+    "board3": {
+      "width": 4,
+      "height": 5,
+      "exitX": 1,
+      "exitY": 3,
+      "tiles": [
+        {"width": 2, "height": 2, "x": 2, "y": 0, "winning": true},
+        {"width": 2, "height": 1, "x": 0, "y": 0, "winning": false},
+        {"width": 2, "height": 1, "x": 0, "y": 1, "winning": false},
+        {"width": 2, "height": 1, "x": 0, "y": 2, "winning": false},
+        {"width": 2, "height": 1, "x": 2, "y": 2, "winning": false},
+        {"width": 1, "height": 1, "x": 0, "y": 3, "winning": false},
+        {"width": 1, "height": 1, "x": 0, "y": 4, "winning": false},
+        {"width": 1, "height": 1, "x": 2, "y": 3, "winning": false},
+        {"width": 1, "height": 1, "x": 2, "y": 4, "winning": false},
+        {"width": 1, "height": 2, "x": 3, "y": 3, "winning": false}
       ]
     }
   }
