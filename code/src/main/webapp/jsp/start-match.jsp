@@ -8,17 +8,21 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <title>Klotski – Nuova Partita - ${defaultBoard.tiles}</title>
+    <title>Klotski – New Game - ${defaultBoard.tiles}</title>
     <link rel="stylesheet" type="text/css" href="<c:url value='/css/game.css'/>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <c:import url="/jsp/components/bootstrap.jsp"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <!DOCTYPE html>
-<body class="background">
-<h1>Klotski – Seleziona Configurazione</h1>
+<body class="background-color d-flex flex-column justify-content-center align-items-center vh-100 position-relative p-5">
+<h1 class="mb-4 text-center text-color">Klotski – Select a configuration</h1>
 
-<div class="controls">
+<div class="mb-2">
     <!-- Form che ricarica la pagina con ?configId=… -->
-    <form action="<c:url value='/game/start'/>" method="get">
-        <label for="boardSelect">Configurazione:</label>
+    <form action="<c:url value='/game/start'/>" method="get" class="d-flex flex-column align-items-center">
+        <label for="boardSelect" class="text-color-dark">Configurazione:</label>
         <select id="boardSelect"
                 name="configId"
                 onchange="this.form.submit()">
@@ -32,15 +36,13 @@
             </c:forEach>
         </select>
     </form>
-
-    <button id="startBtn">GO!</button>
 </div>
+<button  id="startBtn" class="control-btn mb-4">Go!</button>
 
 <div class="board" style="
-        width : ${defaultBoard.width  * cellSize}px;
-        height: ${defaultBoard.height * cellSize}px;
-        grid-template-columns: repeat(${defaultBoard.width},  ${cellSize}px);
-        grid-template-rows   : repeat(${defaultBoard.height}, ${cellSize}px);
+        aspect-ratio: ${defaultBoard.width} / ${defaultBoard.height};
+        grid-template-columns: repeat(${defaultBoard.width}, 1fr);
+        grid-template-rows   : repeat(${defaultBoard.height}, 1fr);
         ">
     <c:forEach items="${defaultBoard.tiles}" var="tile">
         <div class="tile ${tile.winning ? 'winning' : ''}"

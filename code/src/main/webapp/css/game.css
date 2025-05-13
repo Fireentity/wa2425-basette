@@ -1,14 +1,17 @@
 @import url("/simple-servlet-1.00/css/colors.css");
 /* ======================  BOARD  ================================== */
-.background{
-    background-color: var(--background-color);
-}
-
 .board{
     display: grid;
-    gap: 3px;                            /* visual gap between squares   */
+    gap: 3px;
     height: 100%;
-    max-width: 90vmin;
+    max-width: 95vmin;
+    padding: 0.2em;
+    border-radius: 3%;
+    box-shadow: 0 0.1em 0.1em var(--background-color-shadow);
+}
+
+.config-board{
+    max-width: 70vmin;
 }
 
 /* default background for any empty grid cell */
@@ -36,7 +39,38 @@
 .tile.winning{ background-color: var(--secondary-color); }
 
 /* ======================  CONTROL WRAPPER  ======================== */
-.controls{ text-align: center; }
+.control-btn {
+    padding: 0.1rem 0.1rem;
+    font-size: 1rem;
+    border: 0.1em solid var(--text-color);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border-radius: 1em;
+    box-shadow: 0 0.05em 0.05em var(--background-color-shadow);
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    font-family: sans-serif;
+    text-align: center;
+    white-space: normal;
+    min-height: 44px; /* Touch-friendly */
+    min-width: 100px;
+    max-width: 100%;
+}
+
+/* Hover style */
+.control-btn:hover {
+    background-color: var(--background-color-shadow);
+    box-shadow: 0 0.1em 0.1em var(--background-color-shadow);
+}
+
+/* Responsive tweaks for smaller screens */
+@media (max-width: 600px) {
+    .control-btn {
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 1em;
+    }
+}
 
 /* ======================  ARROW BUTTONS  ========================== */
 .top-arrow,
@@ -90,3 +124,45 @@ select, button{
 .tile .arrow:hover i {
     transform: scale(1.1);
 }
+
+
+    /* ======================  DROPDOWN  ========================== */
+
+select {
+    appearance: none;              /* Removes default OS styling */
+    -webkit-appearance: none;     /* Safari and Chrome */
+    -moz-appearance: none;        /* Firefox */
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border: 1px solid var(--text-color);
+    border-radius: 0.5em;
+    padding: 0.5em 2em 0.5em 0.8em;
+    font-size: 1rem;
+    font-family: sans-serif;
+    cursor: pointer;
+    box-shadow: 0 0.05em 0.05em var(--background-color-shadow);
+    transition: box-shadow 0.3s;
+    position: relative;
+    min-width: 180px;
+}
+
+/* Add an arrow using a pseudo-element */
+select::after {
+    content: '';
+    position: absolute;
+    right: 1em;
+    top: 50%;
+    width: 0.5em;
+    height: 0.5em;
+    background-color: var(--text-color);
+    clip-path: polygon(100% 0%, 0 0%, 50% 100%);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Optional: hover effect */
+select:hover {
+    box-shadow: 0 0.1em 0.1em var(--background-color-shadow);
+}
+

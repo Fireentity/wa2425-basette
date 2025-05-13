@@ -19,8 +19,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 
-<body class="background d-flex flex-column justify-content-center align-items-center vh-100 position-relative p-5">
-    <h1 class="mb-4 text-center">Klotski</h1>
+<body class="background-color d-flex flex-column justify-content-center align-items-center vh-100 position-relative p-5">
+    <h1 class="mb-4 text-center text-color">Klotski</h1>
 
     <!-- board/grid -------------------------------------------------------->
     <div class="board mb-4"
@@ -54,12 +54,12 @@
 
     <div class="controls mb-2">
         <button id="undoBtn"
-                class="btn btn-secondary me-2"
+                class="control-btn m-2"
                 data-url="<c:url value='/rest/protected/match/${match.id}/undo'/>">
             Undo
         </button>
         <button id="resetBtn"
-                class="btn btn-danger"
+                class="control-btn m-2"
                 data-url="<c:url value='/rest/protected/match/${match.id}/reset'/>">
             Reset
         </button>
@@ -83,7 +83,7 @@
             }));
 
         document.querySelector('.board').addEventListener('click', e => {
-            const button = e.target.closest('.move');
+            const button = e.target.closest('.arrow');
             if (!button) return;
             e.preventDefault();
 

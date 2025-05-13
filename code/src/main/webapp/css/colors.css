@@ -4,6 +4,7 @@
     --background-color: #F9F6E6;
     --background-color-shadow: #e5e2d0;
     --text-color: #8D77AB;
+    --text-color-dark: #6c568a;
 }
 
 
@@ -22,4 +23,8 @@
 }
 .text-color {
     color: var(--text-color) !important;
+}
+
+.text-color-dark {
+    color: var(--text-color-dark) !important;
 }
