@@ -9,7 +9,7 @@
 
     <!-- Define a welcome file -->
     <welcome-file-list>
-        <welcome-file>html/homepage.html</welcome-file>
+        <welcome-file>jsp/home.jsp</welcome-file>
     </welcome-file-list>
 
     <!-- Dispatcher per le chiamate REST -->
@@ -52,6 +52,11 @@
             <param-name>configFolder</param-name>
             <param-value>/WEB-INF/config</param-value>
         </init-param>
+    </servlet>
+
+    <servlet>
+        <servlet-name>HomeServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.implementation.HomeServlet</servlet-class>
     </servlet>
 
     <!-- Mappatura dei servlet -->
@@ -99,5 +104,10 @@
         <filter-name>MatchFilter</filter-name>
         <url-pattern>/rest/protected/match/*</url-pattern>
     </filter-mapping>
+
+    <servlet-mapping>
+        <servlet-name>HomeServlet</servlet-name>
+        <url-pattern>/home</url-pattern>   <!-- catches only the empty path -->
+    </servlet-mapping>
 
 </web-app>
