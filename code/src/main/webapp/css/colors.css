@@ -2,18 +2,24 @@
     --primary-color: #BAD8B6;
     --secondary-color: #E1EACD;
     --background-color: #F9F6E6;
+    --background-color-shadow: #e5e2d0;
     --text-color: #8D77AB;
 }
 
-/*.primary-color {*/
-/*    background-color: var(--primary-color) !important;*/
-/*}*/
-/*.secondary-color {*/
-/*    background-color: var(--secondary-color) !important;*/
-/*}*/
-/*.background-color {*/
-/*    background-color: var(--background-color) !important;*/
-/*}*/
-/*.text-color {*/
-/*    color: var(--text-color) !important;*/
-/*}*/
+
+
+.primary-color {
+    background-color: var(--primary-color) !important;
+}
+.secondary-color {
+    background-color: var(--secondary-color) !important;
+}
+.background-color {
+    background-color: var(--background-color) !important;
+}
+.background-color-shadow {
+    background-color: var(--background-color-shadow) !important;
+}
+.text-color {
+    color: var(--text-color) !important;
+}
