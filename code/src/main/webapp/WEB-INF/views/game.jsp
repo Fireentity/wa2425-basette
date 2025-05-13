@@ -7,7 +7,7 @@
 <c:set var="cellSize" value="50"/>
 
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Klotski – game</title>
@@ -20,6 +20,9 @@
 </head>
 
 <body class="background-color d-flex flex-column justify-content-center align-items-center vh-100 position-relative p-5">
+
+    <c:import url="/jsp/components/navbar.jsp"/>
+
     <h1 class="mb-4 text-center text-color">Klotski</h1>
 
     <!-- board/grid -------------------------------------------------------->
@@ -47,19 +50,19 @@
 
         <div class="exit-cell"
              style="
-                     grid-column: ${board.exitX + 1};
-                     grid-row   : ${board.exitY + 1};">
+                     grid-column: ${board.exitX + 1} / span 2;
+                     grid-row   : ${board.height};">
         </div>
     </div>
 
     <div class="controls mb-2">
         <button id="undoBtn"
-                class="control-btn m-2"
+                class="control control-btn m-2"
                 data-url="<c:url value='/rest/protected/match/${match.id}/undo'/>">
             Undo
         </button>
         <button id="resetBtn"
-                class="control-btn m-2"
+                class="control control-btn m-2"
                 data-url="<c:url value='/rest/protected/match/${match.id}/reset'/>">
             Reset
         </button>
