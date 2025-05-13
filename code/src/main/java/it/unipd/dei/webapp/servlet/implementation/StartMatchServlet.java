@@ -28,7 +28,7 @@ public final class StartMatchServlet extends AbstractConfigDatabaseServlet {
 
     private static final Logger LOGGER = LogManager.getLogger(StartMatchServlet.class);
 
-    private static final String VIEW_INIT_GAME_JSP = "/jsp/start-match.jsp";
+    private static final String VIEW_INIT_GAME_JSP = "/WEB-INF/views/start-match.jsp";
 
     private BoardMapConfig boardsConfig;
 
