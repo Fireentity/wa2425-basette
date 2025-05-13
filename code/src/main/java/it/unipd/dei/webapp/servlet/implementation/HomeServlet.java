@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 public class HomeServlet extends AbstractDatabaseServlet {
-    private static final String VIEW_HOME = "/jsp/home.jsp";
+    private static final String VIEW_HOME = "/WEB-INF/views/home.jsp";
 
     @Override protected void doGet(HttpServletRequest req,
                                    HttpServletResponse res)
