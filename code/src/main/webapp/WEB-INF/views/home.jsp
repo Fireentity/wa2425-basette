@@ -1,16 +1,25 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: Tima
-  Date: 13/05/2025
-  Time: 12:58
-  To change this template use File | Settings | File Templates.
---%>
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<html>
+<%@ page contentType="text/html; charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title>Title</title>
+    <meta charset="UTF-8">
+    <title>Home - Klotski</title>
 </head>
 <body>
+
+<div class="container">
+    <h1>Welcome to Klotski!</h1>
+
+    <c:if test="${not empty sessionScope.email}">
+        <p>Hello, ${sessionScope.email}!</p> <!-- Display user's email -->
+    </c:if>
+
+    <c:if test="${empty sessionScope.email}">
+        <p>Please <a href="<c:url value='/login'/>">login</a> to continue.</p> <!-- If not logged in -->
+    </c:if>
+</div>
 
 </body>
 </html>

@@ -11,6 +11,7 @@ import it.unipd.dei.webapp.rest.resources.RoutePatternBuilder;
 import it.unipd.dei.webapp.util.ResponseUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 import java.sql.Connection;
@@ -30,6 +31,8 @@ import java.sql.SQLException;
  * </p>
  */
 public final class RegisterRR extends AbstractRR {
+
+    private final int SESSION_TIMEOUT = 60 * 60 * 2;
 
     /**
      * The URL pattern to which this resource responds: <code>/auth/register</code>.
@@ -88,7 +91,14 @@ public final class RegisterRR extends AbstractRR {
                 return;
             }
 
-            // Respond with success
+
+            //TODO: user needs a username so i can store in the session and do cutsy greetings
+            HttpSession session = req.getSession();
+            session.setAttribute("userId", userId);
+            session.setAttribute("email", email);
+            //session.setAttribute("username", );
+            session.setMaxInactiveInterval(SESSION_TIMEOUT);
+
             ResponseUtil.sendSuccess("User registered successfully.", LOGGER, res);
         } catch (JsonParseException e) {
             ResponseUtil.sendBadRequest("Wrong request format", "EUR05", e.getOriginalMessage(), LOGGER, res);
