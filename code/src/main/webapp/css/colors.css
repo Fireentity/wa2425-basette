@@ -9,11 +9,13 @@
 }
 
 body.dark-mode {
-    --background-color: #2b2b2b;
-    --text-color: #d2ced1;
-    --text-color-dark: #8b7d8d;
-    --primary-color: #3e4c3f;
-    --secondary-color: #4f5d4d;
+    --primary-color: #4F1C51;
+    --secondary-color: #A55B4B;
+    --background-color: #210F37;
+    --background-color-shadow: #10071b;
+    --text-color: #DCA06D;
+    --text-color-dark: #b88357;
+    --highlight-color: #af3a20
 }
 
 .primary-color {
@@ -34,6 +36,10 @@ body.dark-mode {
 
 .text-color-dark {
     color: var(--text-color-dark) !important;
+}
+
+.text-highlight-color {
+    color: var(--highlight-color);
 }
 
 .highlight-color {

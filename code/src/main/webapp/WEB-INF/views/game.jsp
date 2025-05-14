@@ -23,8 +23,6 @@
 
     <c:import url="/jsp/components/navbar.jsp"/>
 
-    <h1 class="mb-4 text-center text-color">Klotski</h1>
-
     <!-- board/grid -------------------------------------------------------->
     <div class="board mb-4"
          style="

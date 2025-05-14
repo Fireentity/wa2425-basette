@@ -3,7 +3,7 @@
 
 <nav class="control navbar navbar-expand-lg mb-4" id="navbar">
     <div class="container-fluid">
-        <a class="navbar-brand" href="<c:url value='/'/>">
+        <a class="navbar-brand text-color" href="<c:url value='/home'/>">
             KLOTSKI
         </a>
         <!-- Centered Title -->
@@ -17,19 +17,37 @@
         <div class="collapse navbar-collapse" id="navbarContent">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="<c:url value='/html/login.html'/>">Login</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="<c:url value='/logout'/>">Logout</a>
+                    <a class="nav-link" href="<c:url value='/home'/>">Home</a>
                 </li>
             </ul>
-            <button class="btn btn-sm highlight-color text-white" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+            <button class="btn btn-sm text-highlight-color" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+                <i id="darkModeIcon" class="fas fa-moon"></i>
+            </button>
         </div>
     </div>
 </nav>
 
 <script>
     function toggleDarkMode() {
-        document.body.classList.toggle('dark-mode');
+        const body = document.body;
+        const icon = document.getElementById('darkModeIcon');
+
+        body.classList.toggle('dark-mode');
+
+        if (body.classList.contains('dark-mode')) {
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        } else {
+            icon.classList.remove('fa-sun');
+            icon.classList.add('fa-moon');
+        }
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const icon = document.getElementById('darkModeIcon');
+        if (document.body.classList.contains('dark-mode')) {
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+    });
 </script>
