@@ -3,6 +3,7 @@ package it.unipd.dei.webapp.rest.resources.implementation;
 import com.fasterxml.jackson.core.JsonParseException;
 import it.unipd.dei.webapp.dao.implementation.InsertUserDAO;
 import it.unipd.dei.webapp.resource.entities.Actions;
+import it.unipd.dei.webapp.resource.entities.User;
 import it.unipd.dei.webapp.resource.requests.RegisterRequest;
 import it.unipd.dei.webapp.rest.resources.AbstractRR;
 import it.unipd.dei.webapp.rest.resources.ParsedRoutePattern;
@@ -92,12 +93,7 @@ public final class RegisterRR extends AbstractRR {
             }
 
 
-            //TODO: user needs a username so i can store in the session and do cutsy greetings
-            HttpSession session = req.getSession();
-            session.setAttribute("userId", userId);
-            session.setAttribute("email", email);
-            //session.setAttribute("username", );
-            session.setMaxInactiveInterval(SESSION_TIMEOUT);
+            req.getSession(true).setAttribute("user", new User(userId, email, password));
 
             ResponseUtil.sendSuccess("User registered successfully.", LOGGER, res);
         } catch (JsonParseException e) {

@@ -12,13 +12,14 @@
 <div class="container">
     <h1>Welcome to Klotski!</h1>
 
-    <c:if test="${not empty sessionScope.email}">
-        <p>Hello, ${sessionScope.email}!</p> <!-- Display user's email -->
+    <c:if test="${not empty sessionScope.user}">
+        <p>Hello, ${sessionScope.user.email()}!</p> <!-- Display user's email -->
     </c:if>
 
-    <c:if test="${empty sessionScope.email}">
+    <c:if test="${empty sessionScope.user}">
         <p>Please <a href="<c:url value='/login'/>">login</a> to continue.</p> <!-- If not logged in -->
     </c:if>
+
 </div>
 
 </body>
