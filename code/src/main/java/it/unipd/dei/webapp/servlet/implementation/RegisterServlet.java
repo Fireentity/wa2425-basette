@@ -4,6 +4,7 @@ import it.unipd.dei.webapp.dao.implementation.InsertUserDAO;
 import it.unipd.dei.webapp.resource.entities.Message;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import it.unipd.dei.webapp.servlet.LogContext;
+import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -30,8 +31,16 @@ public final class RegisterServlet extends AbstractDatabaseServlet {
      */
     private static final String JSON_UTF_8_MEDIA_TYPE = "application/json; charset=utf-8";
 
+    private static final String VIEW_REGISTER = "/WEB-INF/views/register.jsp";
+
+    @Override protected void doGet(HttpServletRequest req,
+                                   HttpServletResponse res)
+            throws ServletException, IOException {
+        req.getRequestDispatcher(VIEW_REGISTER).forward(req, res);
+    }
+
     /**
-     * Handles incoming HTTP requests and delegates to {@link #processRegister(HttpServletRequest, HttpServletResponse)}.
+     * Handles an incoming HTTP POST request and delegates to {@link #processRegister(HttpServletRequest, HttpServletResponse)}.
      * Also sets up logging and handles unexpected errors.
      *
      * @param req the {@link HttpServletRequest} object containing client request data
@@ -39,7 +48,11 @@ public final class RegisterServlet extends AbstractDatabaseServlet {
      * @throws IOException if an I/O error occurs while handling the request
      */
     @Override
-    protected void service(final HttpServletRequest req, final HttpServletResponse res) throws IOException {
+    protected void doPost(HttpServletRequest req,
+                          HttpServletResponse res)
+            throws IOException {
+
+        //TODO: actually the entire post method might be useless here knowing that the auth handles the registration hmmmm
         LogContext.setIPAddress(req.getRemoteAddr());
         final OutputStream out = res.getOutputStream();
         try {
@@ -62,7 +75,9 @@ public final class RegisterServlet extends AbstractDatabaseServlet {
             }
             LogContext.removeIPAddress();
         }
+
     }
+
 
     /**
      * Processes the registration request.
@@ -87,6 +102,7 @@ public final class RegisterServlet extends AbstractDatabaseServlet {
             return false;
         }
 
+        //TODO: this is unnecessary
         if (!"POST".equalsIgnoreCase(method)) {
             m = new Message("Unsupported operation for URI /register.", "E4A5", "Requested operation " + method);
             res.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
