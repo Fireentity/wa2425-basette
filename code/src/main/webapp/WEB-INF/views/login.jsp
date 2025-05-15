@@ -65,7 +65,7 @@
             })
             .then(() => {
                 // success – go to the game start page
-                window.location.href = '<%= request.getContextPath() %>/game/start';
+                window.location.href = '<%= request.getContextPath() %>/home';
             })
             .catch(err => {
                 // show error to the user

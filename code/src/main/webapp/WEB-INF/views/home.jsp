@@ -6,21 +6,112 @@
 <head>
     <meta charset="UTF-8">
     <title>Home - Klotski</title>
-</head>
-<body>
 
-<div class="container">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/home.css'/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/game.css'/>">
+
+
+    <!-- anything else already imported -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <c:import url="/jsp/components/bootstrap.jsp"/>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          integrity="sha512-…" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+</head>
+
+<body class="background-color d-flex flex-column justify-content-center align-items-center vh-100 position-relative p-5">
+
+<!-- keep the existing navbar exactly as it was -->
+<c:import url="/jsp/components/navbar.jsp"/>
+
+<!-- original welcome / login-prompt section -->
+<div class="container mb-5">
     <h1>Welcome to Klotski!</h1>
 
     <c:if test="${not empty sessionScope.user}">
-        <p>Hello, ${sessionScope.user.email()}!</p> <!-- Display user's email -->
+        <p>Hello, ${sessionScope.user.email()}!</p>
     </c:if>
 
     <c:if test="${empty sessionScope.user}">
-        <p>Please <a href="<c:url value='/login'/>">login</a> to continue.</p> <!-- If not logged in -->
+        <p>Please
+            <a href="<c:url value='/login'/>">log in</a>
+            to continue.</p>
     </c:if>
-
 </div>
+
+<!-- ====== NEW HOME-PAGE CONTENT (straight from your HTML) ====== -->
+<main class="home-container">
+
+    <div class="home-left">
+        <!-- Game Introduction -->
+        <div id="game-introduction">
+            <h1>Klotski</h1>
+            <p>Step into the challenge of Klotski — a clever sliding puzzle that will test your logic, patience,
+                and strategy as you guide the special block to freedom!</p>
+            <p>Klotski is a sliding block puzzle where rectangular blocks of different sizes are arranged within a
+                4 × 5 grid. Among these blocks, one is special (usually the largest), and your objective is to slide
+                it into the designated goal area at the bottom of the board.</p>
+            <p>You can only move the blocks horizontally or vertically. Lifting or rotating is not allowed. Solve
+                the puzzle with the fewest moves and in the shortest possible time.</p>
+
+            <h3>Game Features</h3>
+            <ul class="controls-list">
+                <li><i class="fa-solid fa-arrows-rotate icon"></i>
+                    <strong>Reset:</strong> Resets the board to its original state. All previous moves will be lost.
+                </li>
+                <li><i class="fas fa-undo icon"></i>
+                    <strong>Undo:</strong> Reverts your last move. You can undo multiple steps unless you've reset.
+                </li>
+            </ul>
+        </div>
+
+        <!-- Game History (hidden by default) -->
+        <div id="game-history" style="display:none;">
+            <h2>Your Game History</h2>
+            <ul>
+                <li>Game 1: <span>Completed in 20 moves</span></li>
+                <li>Game 2: <span>Completed in 10 moves</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="home-right">
+        <div class="right-content">
+            <c:choose>
+                <c:when test="${not empty sessionScope.user}">
+                    <a class="play-button" href="<c:url value='/game/start'/>">Play Now</a>
+                </c:when>
+
+                <c:otherwise>
+                    <a class="play-button" href="<c:url value='/login'/>">Play Now</a>
+                </c:otherwise>
+            </c:choose>
+
+            <!-- Static preview grid -->
+            <div class="klotski-grid">
+                <div class="block red"></div>
+                <div class="block small"></div>
+                <div class="block small"></div>
+                <div class="block tall"></div>
+                <div class="block tall"></div>
+                <div class="block small"></div>
+                <div class="block small"></div>
+                <div class="block wide"></div>
+                <div class="block"></div>
+            </div>
+        </div>
+    </div>
+
+</main>
+<!-- ====== /NEW HOME-PAGE CONTENT ====== -->
+
+<!-- Inject real login status for the JS to consume -->
+<script>
+    // Will be true or false depending on whether sessionScope.user exists
+    window.isLoggedIn = ${not empty sessionScope.user};
+    const isLoggedIn = typeof window.isLoggedIn === 'boolean' ? window.isLoggedIn : false;
+
+</script>
 
 </body>
 </html>

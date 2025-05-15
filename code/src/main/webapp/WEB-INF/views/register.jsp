@@ -63,7 +63,6 @@
             })
             .then(data => {
                 localStorage.setItem('user', JSON.stringify(data.user));
-                alert('Registration successful! You are now logged in.');
                 window.location.href = '<%= request.getContextPath() %>/home';
             })
             .catch(err => {
