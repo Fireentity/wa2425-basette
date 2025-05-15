@@ -19,6 +19,12 @@
                 <li class="nav-item">
                     <a class="nav-link" href="<c:url value='/home'/>">Home</a>
                 </li>
+                <li class="nav-item">
+                    <button type="button" class="control control-btn" data-bs-toggle="modal" data-bs-target="#rulesModal">
+                        Rules
+                    </button>
+                    <c:import url="/jsp/components/rules.jsp"/>
+                </li>
             </ul>
             <button class="btn btn-sm text-highlight-color" onclick="toggleDarkMode()" title="Toggle Dark Mode">
                 <i id="darkModeIcon" class="fas fa-moon"></i>
