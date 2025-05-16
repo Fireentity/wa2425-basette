@@ -25,6 +25,17 @@
                     </button>
                     <c:import url="/jsp/components/rules.jsp"/>
                 </li>
+                <li>
+                    <c:choose>
+                        <c:when test="${not empty sessionScope.user}">
+                            <a class="control control-btn" href="<c:url value='/logout'/>">Logout</a>
+                        </c:when>
+
+                        <c:otherwise>
+                            <a class="control control-btn" href="<c:url value='/login'/>">Login</a>
+                        </c:otherwise>
+                    </c:choose>
+                </li>
             </ul>
             <button class="btn btn-sm text-highlight-color" onclick="toggleDarkMode()" title="Toggle Dark Mode">
                 <i id="darkModeIcon" class="fas fa-moon"></i>

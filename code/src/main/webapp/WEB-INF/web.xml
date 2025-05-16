@@ -7,12 +7,10 @@
     <display-name>Simple Servlet WebApp</display-name>
     <description>A web application for user login and tile movement.</description>
 
-    <!-- Define a welcome file -->
     <welcome-file-list>
         <welcome-file>jsp/home.jsp</welcome-file>
     </welcome-file-list>
 
-    <!-- Dispatcher per le chiamate REST -->
     <servlet>
         <servlet-name>RestDispatcherServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.implementation.RestDispatcherServlet</servlet-class>
@@ -22,19 +20,16 @@
         </init-param>
     </servlet>
 
-    <!-- Servlet per login via form -->
     <servlet>
         <servlet-name>LoginServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.implementation.LoginServlet</servlet-class>
     </servlet>
 
-    <!-- Servlet per registrazione utenti -->
     <servlet>
         <servlet-name>RegisterServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.implementation.RegisterServlet</servlet-class>
     </servlet>
 
-    <!-- Servlet per la visualizzazione del gioco -->
     <servlet>
         <servlet-name>GameServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.implementation.GameServlet</servlet-class>
@@ -44,7 +39,6 @@
         </init-param>
     </servlet>
 
-    <!-- Nuovo servlet per l’avvio di una partita (selezione configurazione) -->
     <servlet>
         <servlet-name>StartMatchServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.implementation.StartMatchServlet</servlet-class>
@@ -58,6 +52,12 @@
         <servlet-name>HomeServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.implementation.HomeServlet</servlet-class>
     </servlet>
+
+    <servlet>
+        <servlet-name>LogoutServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.implementation.LogoutServlet</servlet-class>
+    </servlet>
+
 
     <!-- Mappatura dei servlet -->
 
@@ -107,7 +107,11 @@
 
     <servlet-mapping>
         <servlet-name>HomeServlet</servlet-name>
-        <url-pattern>/home</url-pattern>   <!-- catches only the empty path -->
+        <url-pattern>/home</url-pattern>
     </servlet-mapping>
 
+    <servlet-mapping>
+        <servlet-name>LogoutServlet</servlet-name>
+        <url-pattern>/logout</url-pattern>
+    </servlet-mapping>
 </web-app>
