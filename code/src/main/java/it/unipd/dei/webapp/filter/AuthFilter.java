@@ -52,7 +52,7 @@ public class AuthFilter extends HttpFilter {
         // Check for an active session
         HttpSession session = request.getSession(false);
         if (session == null) {
-            response.sendRedirect(request.getContextPath() + "/html/login.html");
+            response.sendRedirect(request.getContextPath() + "/login");
             return;
         }
 

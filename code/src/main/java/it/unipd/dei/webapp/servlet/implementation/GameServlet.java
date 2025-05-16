@@ -54,7 +54,7 @@ public final class GameServlet extends AbstractConfigDatabaseServlet {
         boardsConfig = loadConfig(BoardMapConfig::fromJSON, "boards.json");
         HttpSession session = req.getSession(false);
         if (session == null) {
-            res.sendRedirect(req.getContextPath() + "/html/login.html");
+            res.sendRedirect(req.getContextPath() + "/login");
             return;
         }
         User user = (User) session.getAttribute("user");
