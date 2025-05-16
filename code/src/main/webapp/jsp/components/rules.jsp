@@ -5,11 +5,20 @@
     <div class="modal-dialog  modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Modal title</h5>
+                <h5 class="modal-title">Rules</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
-                <p>Modal body text goes here.</p>
+            <div class="modal-body ">
+                <p>Klotski is a sliding block puzzle
+                    where rectangular blocks of different
+                    sizes are arranged within a 4 × 5 grid. Among these blocks,
+                    one is special (usually the largest), and your objective is to slide it into the designated
+                    goal area at the bottom of the board.
+
+                    You can only move the blocks horizontally or vertically.
+                    Lifting or rotating is not allowed.
+                    Solve the puzzle with the fewest moves and in the
+                    shortest possible time.</p>
             </div>
         </div>
     </div>

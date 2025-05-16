@@ -53,7 +53,7 @@
         </div>
     </div>
 
-    <div class="controls mb-2">
+    <div class="mb-2">
         <button id="undoBtn"
                 class="control control-btn m-2"
                 data-url="<c:url value='/rest/protected/match/${match.id}/undo'/>">

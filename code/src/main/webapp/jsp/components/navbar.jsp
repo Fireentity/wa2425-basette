@@ -6,40 +6,39 @@
         <a class="navbar-brand text-color" href="<c:url value='/home'/>">
             KLOTSKI
         </a>
-        <!-- Centered Title -->
-        <span class="navbar-text mx-auto">
-
-        </span>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
                 aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarContent">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="<c:url value='/home'/>">Home</a>
+            <ul class="navbar-nav ms-auto gap-3">
+                <li class="nav-item d-flex align-items-center">
+                    <a class="control-nav" href="<c:url value='/home'/>">Home</a>
                 </li>
-                <li class="nav-item">
-                    <button type="button" class="control control-btn" data-bs-toggle="modal" data-bs-target="#rulesModal">
+                <li class="nav-item d-flex align-items-center">
+                    <a  class="control-nav" data-bs-toggle="modal" data-bs-target="#rulesModal">
                         Rules
-                    </button>
+                    </a>
                     <c:import url="/jsp/components/rules.jsp"/>
                 </li>
-                <li>
+                <li class="nav-item d-flex align-items-center">
                     <c:choose>
                         <c:when test="${not empty sessionScope.user}">
-                            <a class="control control-btn" href="<c:url value='/logout'/>">Logout</a>
+                            <a class="control-nav" href="<c:url value='/logout'/>">Logout</a>
                         </c:when>
 
                         <c:otherwise>
-                            <a class="control control-btn" href="<c:url value='/login'/>">Login</a>
+                            <a class="control-nav" href="<c:url value='/login'/>">Login</a>
                         </c:otherwise>
                     </c:choose>
                 </li>
+                <li class="nav-item d-flex align-items-center">
+                    <button class="btn btn-sm text-highlight-color" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+                        <i id="darkModeIcon" class="fas fa-moon"></i>
+                    </button>
+                </li>
             </ul>
-            <button class="btn btn-sm text-highlight-color" onclick="toggleDarkMode()" title="Toggle Dark Mode">
-                <i id="darkModeIcon" class="fas fa-moon"></i>
-            </button>
+
         </div>
     </div>
 </nav>

@@ -63,10 +63,21 @@
     max-width: 100%;
 }
 
-/* Hover style */
 .control-btn:hover {
     background-color: var(--background-color-shadow);
     box-shadow: 0 0.1em 0.1em var(--background-color-shadow);
+}
+
+.control-nav, .control-nav:focus  {
+    text-decoration: none;
+    border: none;
+    box-shadow: none;
+    color: var(--text-color);
+}
+
+.control-nav:hover{
+    color: var(--text-color-dark);
+
 }
 
 /* Responsive tweaks for smaller screens */
