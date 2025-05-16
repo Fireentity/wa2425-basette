@@ -101,7 +101,7 @@
             </div>
         </div>
     </div>
-
+    <c:import url="/jsp/components/game-history.jsp"/>
 </main>
 <!-- ====== /NEW HOME-PAGE CONTENT ====== -->
 
