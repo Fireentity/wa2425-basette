@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=utf-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
-<nav class="control navbar navbar-expand-lg mb-4" id="navbar">
+<nav class="navbar control navbar-expand-lg" id="navbar">
     <div class="container-fluid">
         <a class="navbar-brand text-color" href="<c:url value='/home'/>">
             KLOTSKI
@@ -33,8 +33,8 @@
                     </c:choose>
                 </li>
                 <li class="nav-item d-flex align-items-center">
-                    <button class="btn btn-sm text-highlight-color" onclick="toggleDarkMode()" title="Toggle Dark Mode">
-                        <i id="darkModeIcon" class="fas fa-moon"></i>
+                    <button class="btn btn-sm" onclick="toggleDarkMode()" title="Toggle Dark Mode">
+                        <i id="darkModeIcon" class="text-highlight-color fas fa-moon"></i>
                     </button>
                 </li>
             </ul>

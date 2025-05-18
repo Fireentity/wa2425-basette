@@ -58,17 +58,14 @@
         })
             .then(async res => {
                 if (!res.ok) {
-                    // try to extract plain-text error from the backend
                     throw new Error(await res.text());
                 }
-                return res.json();          // <- use the payload if you need it
+                return res.json();
             })
             .then(() => {
-                // success – go to the game start page
                 window.location.href = '<%= request.getContextPath() %>/home';
             })
             .catch(err => {
-                // show error to the user
                 const box = document.getElementById('errorMessage');
                 box.textContent = err.message || 'Errore imprevisto.';
                 box.style.display = 'block';

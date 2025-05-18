@@ -1,12 +1,26 @@
 @import url("/simple-servlet-1.00/css/colors.css");
+
+.nav-container {
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+}
+
+.navbar {
+    max-width: 40rem;
+    width: 100%;
+}
+
 /* ======================  BOARD  ================================== */
 .board{
     display: grid;
     gap: 3px;
     height: 100%;
-    max-width: 95vmin;
+    max-width: 40rem;
+    width: 100%;
     padding: 0.2em;
-    border-radius: 3%;
+    border-radius: 1rem;
     box-shadow: 0 0.1em 0.1em var(--background-color-shadow);
 }
 
@@ -16,6 +30,15 @@
 
 /* default background for any empty grid cell */
 /*.board div{ background: #fff; }*/
+
+.main {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    justify-content: center;
+}
 
 /* ======================  EXIT CELL  ============================== */
 .exit-cell{
@@ -34,12 +57,17 @@
     align-items:   center;
     background-color: var(--primary-color);
     font-weight: bold;
-    border-radius: 3%;
+    border-radius: 1rem;
     position: relative;                  /* base for arrow buttons       */
     z-index: 1;
 }
 
 .tile.winning{ background-color: var(--secondary-color); }
+
+.body {
+    padding: 1rem;
+    margin: 0;
+}
 
 /* ======================  CONTROL WRAPPER  ======================== */
 .control{
