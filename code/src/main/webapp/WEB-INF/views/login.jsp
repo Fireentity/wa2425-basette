@@ -6,40 +6,44 @@
     <meta charset="UTF-8">
     <title>Login - Klotski</title>
 
-    <!-- your stylesheet -->
-    <link rel="stylesheet" type="text/css" href="<c:url value='/css/auth.css'/>">
-
-    <!-- keep anything else you already import -->
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/game.css'/>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <c:import url="/jsp/components/bootstrap.jsp"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
-<body>
-<div class="container">
-    <h2>Member Login</h2>
+<body class="background-color align-items-center position-relative">
+<main class="main auth-main">
+    <div class="control">
+        <h2>Member Login</h2>
 
-    <c:if test="${not empty errorMessage}">
-        <p class="error" style="display:block;"><c:out value="${errorMessage}"/></p>
-    </c:if>
+        <c:if test="${not empty errorMessage}">
+            <p class="error" style="display:block;"><c:out value="${errorMessage}"/></p>
+        </c:if>
 
-    <p class="error" id="errorMessage"></p>
+        <p class="error" id="errorMessage"></p>
 
-    <form id="loginForm">
-        <label for="email">Email:</label>
-        <input  type="email" id="email" name="email" required />
+        <form class="form-container" id="loginForm">
+            <div class="input-container">
+                <label class="text-color-dark" for="email">Email:</label>
+                <input class="form-input"  type="email" id="email" name="email" required />
+            </div>
 
-        <label for="password">Password:</label>
-        <input  type="password" id="password" name="password" required />
+            <div class="input-container">
+                <label class="text-color-dark" for="password">Password:</label>
+                <input class="form-input"  type="password" id="password" name="password" required />
+            </div>
 
-        <button type="submit">Login</button>
-    </form>
+            <button class="control control-btn" type="submit">Login</button>
+        </form>
 
-    <p class="redirect-link">
-        Don’t have an account?
-        <a href="<c:url value='/register'/>">Sign up here</a>
-    </p>
-</div>
+        <p>
+            Don’t have an account?
+            <a class="control-link" href="<c:url value='/register'/>">Sign up here</a>
+        </p>
+    </div>
+</main>
+
 
 <!-- ─────────────────────  INLINE JS  ────────────────────── -->
 <script>
