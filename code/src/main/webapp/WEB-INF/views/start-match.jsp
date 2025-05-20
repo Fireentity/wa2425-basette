@@ -16,12 +16,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <!DOCTYPE html>
-<body class="background-color d-flex flex-column justify-content-center align-items-center vh-100 position-relative p-5">
+<body class="background-color align-items-center position-relative">
 
+<section class="nav-container">
     <c:import url="/jsp/components/navbar.jsp"/>
+</section>
 
-
-
+<main class="main">
     <div class="mb-2">
         <!-- Form che ricarica la pagina con ?configId=… -->
         <form action="<c:url value='/game/start'/>" method="get" class="d-flex flex-column align-items-center">
@@ -62,6 +63,7 @@
                      grid-row   : ${defaultBoard.height};">
         </div>
     </div>
+</main>
 
     <script>
         // Avvia la partita via POST (rest/protected/match) e poi naviga su /game/play

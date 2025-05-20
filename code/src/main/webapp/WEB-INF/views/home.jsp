@@ -19,12 +19,13 @@
           integrity="sha512-…" crossorigin="anonymous" referrerpolicy="no-referrer"/>
 </head>
 
-<body class="background-color d-flex flex-column justify-content-center align-items-center vh-100 position-relative p-5">
+<body class="background-color align-items-center position-relative">
 
-<!-- keep the existing navbar exactly as it was -->
-<c:import url="/jsp/components/navbar.jsp"/>
+<section class="nav-container">
+    <c:import url="/jsp/components/navbar.jsp"/>
+</section>
 
-<!-- original welcome / login-prompt section -->
+
 <div class="container mb-5">
     <h1>Welcome to Klotski!</h1>
 

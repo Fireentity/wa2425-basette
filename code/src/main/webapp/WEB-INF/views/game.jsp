@@ -54,16 +54,18 @@
         </div>
     </div>
 
-    <button id="undoBtn"
-            class="control control-btn"
-            data-url="<c:url value='/rest/protected/match/${match.id}/undo'/>">
-        Undo
-    </button>
-    <button id="resetBtn"
-            class="control control-btn"
-            data-url="<c:url value='/rest/protected/match/${match.id}/reset'/>">
-        Reset
-    </button>
+    <div class="">
+        <button id="undoBtn"
+                class="control control-btn"
+                data-url="<c:url value='/rest/protected/match/${match.id}/undo'/>">
+            Undo
+        </button>
+        <button id="resetBtn"
+                class="control control-btn"
+                data-url="<c:url value='/rest/protected/match/${match.id}/reset'/>">
+            Reset
+        </button>
+    </div>
 </main>
 
 <script>
