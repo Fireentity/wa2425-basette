@@ -26,7 +26,7 @@
 </section>
 
 <main class="main">
-    <div class="board mb-4"
+    <div class="board"
          style="
                  aspect-ratio: ${board.width} / ${board.height};
                  grid-template-columns: repeat(${board.width}, 1fr);
@@ -54,7 +54,7 @@
         </div>
     </div>
 
-    <div class="">
+    <div class="game-btns-container">
         <button id="undoBtn"
                 class="control control-btn"
                 data-url="<c:url value='/rest/protected/match/${match.id}/undo'/>">

@@ -13,7 +13,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <c:import url="/jsp/components/bootstrap.jsp"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <!DOCTYPE html>
 <body class="background-color align-items-center position-relative">
@@ -23,25 +22,29 @@
 </section>
 
 <main class="main">
-    <div class="mb-2">
-        <!-- Form che ricarica la pagina con ?configId=… -->
+    <div class="game-select-container">
         <form action="<c:url value='/game/start'/>" method="get" class="d-flex flex-column align-items-center">
-            <label for="boardSelect" class="text-color-dark mb-2">Select a Configuration:</label>
-            <select id="boardSelect"
-                    name="configId"
-                    onchange="this.form.submit()">
-                <c:forEach items="${boardsConfig.configurationNames}"
-                           var="cfg">
-                    <option value="${cfg}"
-                            <c:if test="${cfg == selectedConfig}">
-                                selected="selected"
-                            </c:if>
-                    >${cfg}</option>
-                </c:forEach>
-            </select>
+            <label for="boardSelect" class="text-color-dark">Select a Configuration:</label>
+            <div class="select-container">
+                <select id="boardSelect"
+                        name="configId"
+                        class="control-select"
+                        onchange="this.form.submit()">
+                    <c:forEach items="${boardsConfig.configurationNames}"
+                               var="cfg">
+                        <option value="${cfg}"
+                                <c:if test="${cfg == selectedConfig}">
+                                    selected="selected"
+                                </c:if>
+                        >${cfg}</option>
+                    </c:forEach>
+                </select>
+                <i class="fas fa-caret-down select-arrow-icon"></i>
+            </div>
         </form>
+        <button  id="startBtn" class="control control-btn">Go!</button>
     </div>
-    <button  id="startBtn" class="control control-btn mb-4">Go!</button>
+
 
     <div class="board" style="
             aspect-ratio: ${defaultBoard.width} / ${defaultBoard.height};

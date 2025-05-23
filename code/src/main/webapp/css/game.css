@@ -133,6 +133,8 @@ body {
 }
 
 .control-btn {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
     min-height: 3rem;
     min-width: 5rem;
     max-width: 10rem
@@ -141,6 +143,21 @@ body {
 .control-btn:hover {
     background-color: var(--background-color-shadow);
     box-shadow: 0 0.1em 0.1em var(--background-color-shadow);
+}
+
+.game-btns-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.game-select-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 }
 
 .control-nav, .control-nav:focus  {
@@ -166,8 +183,6 @@ body {
 @media (max-width: 600px) {
     .control-btn {
         width: 100%;
-        font-size: 0.9rem;
-        padding: 1em;
     }
 }
 
@@ -259,8 +274,30 @@ select::after {
     pointer-events: none;
 }
 
-/* Optional: hover effect */
-select:hover {
-    box-shadow: 0 0.1em 0.1em var(--background-color-shadow);
+.select-arrow-icon{
+    transform: translateY(-50%);
+    color: var(--text-color);
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    pointer-events: none;
+    font-size: 1rem;
+}
+
+.select-container{
+    position: relative;
+}
+
+.control-select{
+    width: 100%;
+    padding-right: 2.5rem;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.control-select:hover, .control-select:focus, .control-select:focus-visible {
+    border: 1px solid var(--text-color-dark);
+    outline: none;
 }
 
