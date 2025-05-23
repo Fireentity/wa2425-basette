@@ -15,6 +15,9 @@
 <body class="background-color align-items-center position-relative">
 <main class="main auth-main">
     <div class="control">
+
+        <c:import url="/jsp/components/dark-mode-toggle.jsp"/>
+
         <h2>Create an Account</h2>
 
         <c:if test="${not empty errorMessage}">

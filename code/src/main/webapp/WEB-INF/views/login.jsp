@@ -15,7 +15,10 @@
 <body class="background-color align-items-center position-relative">
 <main class="main auth-main">
     <div class="control">
-        <h2>Member Login</h2>
+
+        <c:import url="/jsp/components/dark-mode-toggle.jsp"/>
+
+        <h2>Login</h2>
 
         <c:if test="${not empty errorMessage}">
             <p class="error" style="display:block;"><c:out value="${errorMessage}"/></p>

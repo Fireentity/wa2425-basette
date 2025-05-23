@@ -33,37 +33,10 @@
                     </c:choose>
                 </li>
                 <li class="nav-item d-flex align-items-center">
-                    <button class="btn btn-sm" onclick="toggleDarkMode()" title="Toggle Dark Mode">
-                        <i id="darkModeIcon" class="text-highlight-color fas fa-moon"></i>
-                    </button>
+                    <c:import url="/jsp/components/dark-mode-toggle.jsp"/>
                 </li>
             </ul>
 
         </div>
     </div>
 </nav>
-
-<script>
-    function toggleDarkMode() {
-        const body = document.body;
-        const icon = document.getElementById('darkModeIcon');
-
-        body.classList.toggle('dark-mode');
-
-        if (body.classList.contains('dark-mode')) {
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        } else {
-            icon.classList.remove('fa-sun');
-            icon.classList.add('fa-moon');
-        }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-        const icon = document.getElementById('darkModeIcon');
-        if (document.body.classList.contains('dark-mode')) {
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        }
-    });
-</script>
