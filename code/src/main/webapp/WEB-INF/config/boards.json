@@ -72,6 +72,19 @@
         {"width": 1, "height": 1, "x": 2, "y": 4, "winning": false},
         {"width": 1, "height": 2, "x": 3, "y": 3, "winning": false}
       ]
+    },
+    "debugBoard": {
+      "width": 4,
+      "height": 5,
+      "exitX": 1,
+      "exitY": 3,
+      "tiles": [
+        {"width": 2, "height": 2, "x": 1, "y": 2, "winning": true},
+        {"width": 1, "height": 1, "x": 0, "y": 0, "winning": false},
+        {"width": 1, "height": 1, "x": 1, "y": 0, "winning": false},
+        {"width": 1, "height": 1, "x": 2, "y": 0, "winning": false},
+        {"width": 1, "height": 1, "x": 3, "y": 0, "winning": false}
+      ]
     }
   }
 }

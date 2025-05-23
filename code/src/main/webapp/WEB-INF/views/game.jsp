@@ -69,6 +69,18 @@
 </main>
 
 <script>
+
+    //TODO: finish match modal or something. stop the tiles form moving
+    const isGameFinished = ${match.finished};
+    console.log(isGameFinished);
+    console.log(${match.id})
+
+    document.addEventListener('DOMContentLoaded', function() {
+        if (isGameFinished) {
+            console.log("rgrgrtgu")
+        }
+            });
+
     const postJson = (url, body = {}) =>
         fetch(url, {
             method: 'POST',
@@ -81,11 +93,20 @@
 
     document.querySelectorAll('#undoBtn, #resetBtn')
         .forEach(btn => btn.addEventListener('click', e => {
+
             e.preventDefault();
+            console.log("ffffff");
+
+            if (isGameFinished) return;
+
             postJson(btn.dataset.url).then(() => location.reload());
         }));
 
     document.querySelector('.board').addEventListener('click', e => {
+
+        console.log("ffffffff");
+        if (isGameFinished) return;
+
         const button = e.target.closest('.arrow');
         if (!button) return;
         e.preventDefault();
