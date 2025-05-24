@@ -26,27 +26,27 @@
 </section>
 
 
-<div class="container mb-5">
-    <h1>Welcome to Klotski!</h1>
 
-    <c:if test="${not empty sessionScope.user}">
-        <p>Hello, ${sessionScope.user.email()}!</p>
-    </c:if>
-
-    <c:if test="${empty sessionScope.user}">
-        <p>Please
-            <a href="<c:url value='/login'/>">log in</a>
-            to continue.</p>
-    </c:if>
-</div>
 
 <!-- ====== NEW HOME-PAGE CONTENT (straight from your HTML) ====== -->
 <main class="home-container">
 
     <div class="home-left">
+        <h1>Welcome to Klotski!</h1>
+
+        <c:if test="${not empty sessionScope.user}">
+            <p>Hello, ${sessionScope.user.email()}!</p>
+        </c:if>
+
+        <c:if test="${empty sessionScope.user}">
+            <p>Please
+                <a href="<c:url value='/login'/>" class="login-link">log in</a>
+                to continue.</p>
+        </c:if>
+
         <!-- Game Introduction -->
         <div id="game-introduction">
-            <h1>Klotski</h1>
+            <h3 class="text-color" style="font-weight: bold">What is Klotski?</h3>
             <p>Step into the challenge of Klotski — a clever sliding puzzle that will test your logic, patience,
                 and strategy as you guide the special block to freedom!</p>
             <p>Klotski is a sliding block puzzle where rectangular blocks of different sizes are arranged within a
@@ -54,8 +54,8 @@
                 it into the designated goal area at the bottom of the board.</p>
             <p>You can only move the blocks horizontally or vertically. Lifting or rotating is not allowed. Solve
                 the puzzle with the fewest moves and in the shortest possible time.</p>
-
-            <h3>Game Features</h3>
+            <br>
+            <h3 class="text-color" style="font-weight: bold">Game Features</h3>
             <ul class="controls-list">
                 <li><i class="fa-solid fa-arrows-rotate icon"></i>
                     <strong>Reset:</strong> Resets the board to its original state. All previous moves will be lost.
