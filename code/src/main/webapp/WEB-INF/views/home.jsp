@@ -8,7 +8,7 @@
     <title>Home - Klotski</title>
 
     <link rel="stylesheet" type="text/css" href="<c:url value='/css/home.css'/>">
-    <link rel="stylesheet" type="text/css" href="<c:url value='/css/game.css'/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/index.css'/>">
 
 
     <!-- anything else already imported -->

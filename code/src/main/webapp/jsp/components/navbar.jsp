@@ -16,7 +16,7 @@
                     <a class="control-nav" href="<c:url value='/home'/>">Home</a>
                 </li>
                 <li class="nav-item d-flex align-items-center">
-                    <a  class="control-nav" data-bs-toggle="modal" data-bs-target="#rulesModal">
+                    <a class="control-nav" data-bs-toggle="modal" data-bs-target="#rulesModal">
                         Rules
                     </a>
                     <c:import url="/jsp/components/rules.jsp"/>

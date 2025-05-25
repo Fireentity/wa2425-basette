@@ -9,7 +9,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Klotski – New Game - ${defaultBoard.tiles}</title>
-    <link rel="stylesheet" type="text/css" href="<c:url value='/css/game.css'/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/index.css'/>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <c:import url="/jsp/components/bootstrap.jsp"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
