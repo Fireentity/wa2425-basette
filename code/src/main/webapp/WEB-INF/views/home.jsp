@@ -65,15 +65,6 @@
                 </li>
             </ul>
         </div>
-
-        <!-- Game History (hidden by default) -->
-        <div id="game-history" style="display:none;">
-            <h2>Your Game History</h2>
-            <ul>
-                <li>Game 1: <span>Completed in 20 moves</span></li>
-                <li>Game 2: <span>Completed in 10 moves</span></li>
-            </ul>
-        </div>
     </div>
 
     <div class="home-right">
@@ -81,6 +72,9 @@
             <c:choose>
                 <c:when test="${not empty sessionScope.user}">
                     <a class="play-button" href="<c:url value='/game/start'/>">Play Now</a>
+                    <div class="text-color-dark">
+                        <c:import url="/jsp/components/game-history.jsp"/>
+                    </div>
                 </c:when>
 
                 <c:otherwise>
@@ -102,7 +96,6 @@
             </div>
         </div>
     </div>
-    <c:import url="/jsp/components/game-history.jsp"/>
 </main>
 <!-- ====== /NEW HOME-PAGE CONTENT ====== -->
 
