@@ -45,7 +45,7 @@
             <button class="control control-btn"  type="submit">Register</button>
         </form>
 
-        <p>
+        <p class="auth-redirect-text">
             Already have an account?
             <a class="control-link" href="<c:url value='/login'/>">Log in here</a>
         </p>

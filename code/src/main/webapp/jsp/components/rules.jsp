@@ -4,10 +4,6 @@
 <div class="modal" id="rulesModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-scrollable">
         <div class="background-color modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Rules</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
             <div class="modal-body ">
                 <p>Klotski is a sliding block puzzle
                     where rectangular blocks of different
@@ -18,7 +14,11 @@
                     You can only move the blocks horizontally or vertically.
                     Lifting or rotating is not allowed.
                     Solve the puzzle with the fewest moves and in the
-                    shortest possible time.</p>
+                    shortest possible time.
+                </p>
+                <button type="button" class="btn-close rules-close-btn" data-bs-dismiss="modal" aria-label="Close">
+                    <i class="fa fa-times text-highlight-color"></i>
+                </button>
             </div>
         </div>
     </div>
