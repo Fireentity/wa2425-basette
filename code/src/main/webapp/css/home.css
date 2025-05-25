@@ -1,22 +1,27 @@
-
 /* Layout container */
 .home-container {
     display: flex;
-    height: calc(100vh - 60px); /* Full height minus navbar */
+    height: 100vh;
     overflow: hidden;
+    padding-top: 5px;
 }
 
 .home-left {
     flex: 1;
-    padding: 40px;
+    padding:30px;
     overflow-y: auto;
     background-color: #fff;
-    box-shadow: inset -1px 0 0 #eee;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin: 20px;
+    border: 0.1em solid var(--text-color)
 }
 
-.home-left h1 {
-    font-size: 36px;
-    margin-bottom: 15px;
+.login-link {
+    color: var(--highlight-color);;
+    display: inline-block;
+    font-weight: bold;
+    text-decoration: none;
 }
 
 .home-left p {
@@ -31,29 +36,21 @@
     list-style: none;
 }
 
-.controls-list li {
-    margin-bottom: 12px;
-    font-size: 15px;
-}
-
 .icon {
-    color: #2d72d9;
+    color: var(--highlight-color);
     margin-right: 8px;
     font-size: 16px;
 }
 
 /* Right fixed preview */
 .home-right {
-    width: 420px;
-    background-color: #f9f9f9;
-    padding:20px 40px;
+    flex: 1;
     position: sticky;
     top: 0;
-    height: 100vh;
-    box-shadow: -2px 0 5px rgba(0,0,0,0.05);
     display: flex;
     align-items: center;
     justify-content: center;
+    margin: 20px;
 }
 
 .right-content {
@@ -65,18 +62,21 @@
 
 .play-button {
     display: inline-block;
-    margin-bottom: 50px;
+    margin-bottom: 20px;
+    margin-top: 10px;
     padding: 12px 24px;
-    background-color: #2d72d9;
+    background-color: var(--text-color);
     color: white;
     border-radius: 6px;
     font-weight: bold;
     text-decoration: none;
-    transition: background-color 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 20px var(--background-color-shadow);
 }
 
 .play-button:hover {
-    background-color: #1a56b8;
+    transform: scale(1.05);
+    box-shadow: 0 8px 30px var(--background-color-shadow);
 }
 
 /* Klotski preview grid */
@@ -89,6 +89,7 @@
     padding: 20px;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 0.1em solid var(--text-color)
 }
 
 /* Blocks */
@@ -126,8 +127,10 @@
     }
 
     .home-right {
-        width: 100%;
+        /*width: 100%;*/
         position: static;
         height: auto;
+        /*padding: 0 5px;*/
     }
 }
+
