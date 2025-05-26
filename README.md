@@ -16,7 +16,6 @@ Klotski is a sliding puzzle available as a web app. The player moves blocks of d
 - Lorenzo Croce  
 - Bita Khashechian  
 - Fatemeh Mahvari  
-- Danil Smirnov  
 
 ## **Project Scope**  
 
