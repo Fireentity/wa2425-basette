@@ -42,7 +42,7 @@
                 <input class="form-input"  type="password" id="password" name="password" required />
             </div>
 
-            <button class="control control-btn"  type="submit">Register</button>
+            <button class="primary-btn"  type="submit">Register</button>
         </form>
 
         <p class="auth-redirect-text">

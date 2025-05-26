@@ -137,7 +137,16 @@ body {
     white-space: normal;
 }
 
-.control-btn {
+.primary-btn {
+    font-size: 1rem;
+    border: 0.1em solid var(--text-color);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border-radius: 1em;
+    box-shadow: 0 0.05em 0.05em var(--background-color-shadow);
+    transition: background-color 0.3s, box-shadow 0.3s;
+    text-align: center;
+    white-space: normal;
     padding-left: 0.5rem;
     padding-right: 0.5rem;
     min-height: 3rem;
@@ -145,7 +154,7 @@ body {
     max-width: 10rem
 }
 
-.control-btn:hover {
+.primary-btn:hover {
     background-color: var(--background-color-shadow);
     box-shadow: 0 0.1em 0.1em var(--background-color-shadow);
 }

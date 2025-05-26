@@ -42,7 +42,7 @@
                 <i class="fas fa-caret-down select-arrow-icon"></i>
             </div>
         </form>
-        <button  id="startBtn" class="control control-btn">Go!</button>
+        <button  id="startBtn" class="primary-btn">Go!</button>
     </div>
 
 

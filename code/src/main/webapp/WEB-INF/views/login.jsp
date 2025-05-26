@@ -37,7 +37,7 @@
                 <input class="form-input"  type="password" id="password" name="password" required />
             </div>
 
-            <button class="control control-btn" type="submit">Login</button>
+            <button class="primary-btn" type="submit">Login</button>
         </form>
 
         <p class="auth-redirect-text">
