@@ -31,12 +31,11 @@ public final class GetMatchDAO extends AbstractDAO<Match> {
      *
      * @param con        the connection to the database.
      * @param matchId    the identifier of the match to retrieve.
-     * @param matchTable the helper instance for match-related database operations.
      */
-    public GetMatchDAO(final Connection con, final int matchId, MatchTable matchTable) {
+    public GetMatchDAO(final Connection con, final int matchId) {
         super(con);
         this.matchId = matchId;
-        this.matchTable = matchTable;
+        this.matchTable = new MatchTable();
     }
 
     /**

@@ -2,51 +2,178 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;1,300&display=swap');
 
 :root {
-    --font-main: "Roboto Mono", monospace;
+    --bs-body-font-family: "Roboto Mono", monospace;
     --font-weight-main: 300;
     --font-style-main: normal;
     --font-optical-sizing: auto;
+    --bs-border-radius: 1rem;
+}
+
+.btn-primary {
+    padding: 0.8rem;
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--bs-primary);
+    --bs-btn-hover-border-color: var(--bs-primary);
+    --bs-btn-focus-shadow-rgb: 49, 132, 253;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--bs-primary);
+    --bs-btn-active-border-color: var(--bs-primary);
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: var(--bs-primary);
+    --bs-border-radius: 1rem;
+    --bs-btn-disabled-border-color: var(--bs-primary);
+}
+
+
+.btn-outline-primary {
+    padding: 0.8rem;
+    --bs-btn-color: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--bs-primary);
+    --bs-btn-hover-border-color: var(--bs-primary);
+    --bs-btn-focus-shadow-rgb: 13, 110, 253;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--bs-primary);
+    --bs-btn-active-border-color: var(--bs-primary);
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: var(--bs-primary);
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: var(--bs-primary);
+    --bs-border-radius: 1rem;
+    --bs-gradient: none;
 }
 
 body {
-    font-family: var(--font-main), sans-serif !important;
     font-weight: var(--font-weight-main);
     font-style: var(--font-style-main);
     font-optical-sizing: var(--font-optical-sizing);
 }
 
-.form-title {
-    font-weight: bold;
+.navbar {
+    --bs-navbar-toggler-focus-width: 0rem;
+    border-radius: var(--bs-border-radius);
+    border: 0.1em solid var(--primary-color);
+    max-width: 40rem;
+    width: 100%;
 }
 
-.nav-container {
+.card {
+    --bs-card-border-radius: 1rem;
+    --bs-card-border-color: var(--primary-color);
+    --bs-card-border-width: 1px;
+}
+
+.btn-close {
+    --bs-btn-close-color: var(--secondary-color)
+}
+
+.navbar-brand {
+    color: var(--primary-color);
+    --bs-navbar-brand-hover-color: rgba(var(--primary-color-rgb), 1)
+}
+
+.form-select {
+    padding: 0.8rem 2rem 0.8rem 0.8rem;
+    border: 1px solid var(--primary-color);
+}
+
+.form-select:focus {
+    padding: 0.8rem 2rem 0.8rem 0.8rem;
+    border: 1px solid var(--primary-color);
+    outline: none;
+}
+
+.klotski-cursor-pointer {
+    cursor: pointer;
+}
+
+.klotski-nav-container {
     padding: 1rem;
     display: flex;
     justify-content: center;
     flex-direction: row;
 }
 
-.navbar {
-    max-width: 40rem;
-    width: 100%;
-}
-
-/* ======================  BOARD  ================================== */
-.board{
+.klotski-board{
+    border: 0.1em solid var(--primary-color);
+    padding: 0.5rem;
     display: grid;
     gap: 3px;
     height: 100%;
     max-width: 24rem;
     width: 100%;
-    padding: 0.2em;
     border-radius: 1rem;
     box-shadow: 0 0.1em 0.1em var(--background-color-shadow);
 }
 
-.config-board{
-    max-width: 70vmin;
+.klotski-form {
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+    border-radius: var(--bs-border-radius);
+    border: 0.1em solid var(--primary-color);
 }
 
+.klotski-form-container{
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.klotski-input-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.klotski-form-input{
+    border-radius: 1rem;
+    border: 1px solid var(--primary-color);
+    padding: 0.4rem;
+}
+
+.klotski-form-input:focus,
+.klotski-form-input:focus-visible{
+    border-radius: 1rem;
+    border: 2px solid var(--primary-color);
+    outline: none;
+}
+
+.klotski-form-title {
+    width: fit-content;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.klotski-nav-element {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.klotski-tile{
+    display: flex;
+    justify-content: center;
+    align-items:   center;
+    background-color: var(--normal-tile-color);
+    font-weight: bold;
+    border-radius: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.klotski-tile.winning{ background-color: var(--winning-tile-color); }
 
 .main {
     padding: 1rem;
@@ -61,40 +188,6 @@ body {
     height: 100vh;
 }
 
-.auth-redirect-text{
-    margin: 0.8rem;
-}
-
-.form-container{
-    padding: 1rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-    justify-content: center;
-}
-
-.input-container{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    justify-content: center;
-}
-
-.form-input{
-    border-radius: 1rem;
-    border: 0.1rem solid transparent;
-    padding: 0.4rem;
-}
-
-.form-input:focus,
-.form-input:focus-visible{
-    border-color: var(--background-color-shadow) !important;
-    outline: none;
-}
-
-/* ======================  EXIT CELL  ============================== */
 .exit-cell{
     background: var(--highlight-color);
     opacity: .6;
@@ -104,103 +197,11 @@ body {
     pointer-events: none;
 }
 
-/* ======================  TILES  ================================== */
-.tile{
-    display: flex;                       /* keeps the ID centred         */
-    justify-content: center;
-    align-items:   center;
-    background-color: var(--primary-color);
-    font-weight: bold;
-    border-radius: 1rem;
-    position: relative;                  /* base for arrow buttons       */
-    z-index: 1;
-}
-
-.tile.winning{ background-color: var(--secondary-color); }
-
 .body {
     padding: 1rem;
     margin: 0;
 }
 
-/* ======================  CONTROL WRAPPER  ======================== */
-.control{
-    padding: 0.1rem 0.1rem;
-    font-size: 1rem;
-    border: 0.1em solid var(--text-color);
-    background-color: var(--background-color);
-    color: var(--text-color);
-    border-radius: 1em;
-    box-shadow: 0 0.05em 0.05em var(--background-color-shadow);
-    transition: background-color 0.3s, box-shadow 0.3s;
-    text-align: center;
-    white-space: normal;
-}
-
-.primary-btn {
-    font-size: 1rem;
-    border: 0.1em solid var(--text-color);
-    background-color: var(--background-color);
-    color: var(--text-color);
-    border-radius: 1em;
-    box-shadow: 0 0.05em 0.05em var(--background-color-shadow);
-    transition: background-color 0.3s, box-shadow 0.3s;
-    text-align: center;
-    white-space: normal;
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-    min-height: 3rem;
-    min-width: 5rem;
-    max-width: 10rem
-}
-
-.primary-btn:hover {
-    background-color: var(--background-color-shadow);
-    box-shadow: 0 0.1em 0.1em var(--background-color-shadow);
-}
-
-.game-btns-container{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.game-select-container{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.control-nav, .control-nav:focus  {
-    text-decoration: none;
-    border: none;
-    box-shadow: none;
-    color: var(--text-color);
-}
-
-.control-nav:hover{
-    color: var(--text-color-dark);
-
-}
-
-.control-link{
-    text-decoration: none;
-    border: none;
-    box-shadow: none;
-    color: var(--highlight-color);
-}
-
-/* Responsive tweaks for smaller screens */
-@media (max-width: 600px) {
-    .control-btn {
-        width: 100%;
-    }
-}
-
-/* ======================  ARROW BUTTONS  ========================== */
 .top-arrow,
 .down-arrow,
 .left-arrow,
@@ -212,19 +213,12 @@ body {
     line-height: 1;
 }
 
-/* Positioning -arrows without transform */
 .top-arrow    { top: 5%;  left: 50%;  translate: -50% 0; }
 .right-arrow  { top: 50%; right: 5%; translate: 0 -50%; }
 .down-arrow   { bottom: 5%; left: 50%; translate: -50% 0; }
 .left-arrow   { top: 50%; left: 5%;  translate: 0 -50%; }
 
-/* ======================  FORM-ELEMENTS  ========================== */
-select, button{
-    font-size: 1rem;
-    padding:   5px 10px;
-}
-
-.tile .arrow {
+.klotski-tile .arrow {
     background: transparent;
     border: none;
     outline: none;
@@ -236,103 +230,30 @@ select, button{
     transition: transform 0.2s;
 }
 
-.tile:hover .arrow {
+.klotski-tile:hover .arrow {
     opacity: 0.3; /* base opacity on hover */
     pointer-events: auto;
 }
 
-.tile:hover .arrow:hover {
+.klotski-tile:hover .arrow:hover {
     opacity: 0.4; /* increase on button hover */
 }
 
-.tile .arrow i {
-    font-size: clamp(16px, 5vw, 36px) !important;
+.klotski-tile .arrow i {
+    font-size: clamp(16px, 5vw, 36px);
 }
 
-.tile .arrow:hover i {
+.klotski-tile .arrow:hover i {
     transform: scale(1.1);
-}
-
-
-    /* ======================  DROPDOWN  ========================== */
-
-select {
-    appearance: none;              /* Removes default OS styling */
-    -webkit-appearance: none;     /* Safari and Chrome */
-    -moz-appearance: none;        /* Firefox */
-
-    background-color: var(--background-color);
-    color: var(--text-color);
-    border: 1px solid var(--text-color);
-    border-radius: 0.5em;
-    padding: 0.5em 2em 0.5em 0.8em;
-    font-size: 1rem;
-    cursor: pointer;
-    box-shadow: 0 0.05em 0.05em var(--background-color-shadow);
-    transition: box-shadow 0.3s;
-    position: relative;
-    min-width: 180px;
-}
-
-/* Add an arrow using a pseudo-element */
-select::after {
-    content: '';
-    position: absolute;
-    right: 1em;
-    top: 50%;
-    width: 0.5em;
-    height: 0.5em;
-    background-color: var(--text-color);
-    clip-path: polygon(100% 0%, 0 0%, 50% 100%);
-    transform: translateY(-50%);
-    pointer-events: none;
-}
-
-.select-arrow-icon{
-    transform: translateY(-50%);
-    color: var(--text-color);
-    position: absolute;
-    right: 1rem;
-    top: 50%;
-    pointer-events: none;
-    font-size: 1rem;
-}
-
-.select-container{
-    position: relative;
-}
-
-.control-select{
-    width: 100%;
-    padding-right: 2.5rem;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-}
-
-.control-select:hover,
-.control-select:focus,
-.control-select:focus-visible {
-    border: 1px solid var(--text-color-dark);
-    outline: none;
-}
-
-.navbar-toggler-color:hover,
-.navbar-toggler-color:focus,
-.navbar-toggler-color:focus-visible{
-    /*outline-color: var(--text-color-dark);*/
-    border: 1px solid var(--text-color-dark);
-    outline: none;
-    box-shadow: none !important;
 }
 
 .rules-close-btn,
 .rules-close-btn:hover,
 .rules-close-btn:focus,
 .rules-close-btn:focus-visible{
-    background-image: none !important;
+    background-image: none;
     border: none;
-    opacity: unset !important;
+    opacity: unset;
     outline: none;
-    box-shadow: none !important;
+    box-shadow: none;
 }

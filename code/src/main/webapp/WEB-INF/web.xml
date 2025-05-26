@@ -40,6 +40,15 @@
     </servlet>
 
     <servlet>
+        <servlet-name>GameResultsServlet</servlet-name>
+        <servlet-class>it.unipd.dei.webapp.servlet.implementation.GameResultsServlet</servlet-class>
+        <init-param>
+            <param-name>configFolder</param-name>
+            <param-value>/WEB-INF/config</param-value>
+        </init-param>
+    </servlet>
+
+    <servlet>
         <servlet-name>StartMatchServlet</servlet-name>
         <servlet-class>it.unipd.dei.webapp.servlet.implementation.StartMatchServlet</servlet-class>
         <init-param>
@@ -80,6 +89,11 @@
     <servlet-mapping>
         <servlet-name>GameServlet</servlet-name>
         <url-pattern>/game/play</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>GameResultsServlet</servlet-name>
+        <url-pattern>/game/results/*</url-pattern>
     </servlet-mapping>
 
     <servlet-mapping>

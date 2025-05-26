@@ -14,6 +14,41 @@
     <description>Basic servlet</description>
     <inceptionYear>2025</inceptionYear>
 
+    <developers>
+        <developer>
+            <id>alberto-bottari</id>
+            <name>Alberto Bottari</name>
+            <email>alberto.bottari@studenti.unipd.it</email>
+            <roles>
+                <role>Developer</role>
+            </roles>
+        </developer>
+        <developer>
+            <id>lorenzo-croce</id>
+            <name>Lorenzo Croce</name>
+            <email>lorenzo.croce.1@studenti.unipd.it</email>
+            <roles>
+                <role>Developer</role>
+            </roles>
+        </developer>
+        <developer>
+            <id>fatemeh-mahvari</id>
+            <name>Fatemeh Mahvari Habib Abadi</name>
+            <email>fatemeh.mahvarihabibabadi@studenti.unipd.it</email>
+            <roles>
+                <role>Developer</role>
+            </roles>
+        </developer>
+        <developer>
+            <id>bita-khashechian</id>
+            <name>Bita Khashechian</name>
+            <email>bita.khashechian@studenti.unipd.it</email>
+            <roles>
+                <role>Developer</role>
+            </roles>
+        </developer>
+    </developers>
+
     <licenses>
         <license>
             <name>The Apache Software License, Version 2.0</name>
@@ -29,15 +64,14 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <maven.compiler.release>17</maven.compiler.release>
         <java.version>17</java.version>
         <log4j.version>2.23.0</log4j.version>
     </properties>
 
     <build>
-        <!-- Using the default Maven project layout:
-             * Source code from src/main/java (no need to explicitly set it)
-             * Output directory as target/
-             * The final WAR will be named simple-servlet-1.00.war -->
         <finalName>${project.artifactId}-${project.version}</finalName>
         <plugins>
             <!-- Compiler plugin -->
@@ -46,8 +80,12 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.12.1</version>
                 <configuration>
-                    <source>${java.version}</source>
-                    <target>${java.version}</target>
+                    <release>17</release>
+                    <!-- Alternative configuration using source/target -->
+                    <!--
+                    <source>17</source>
+                    <target>17</target>
+                    -->
                 </configuration>
             </plugin>
 

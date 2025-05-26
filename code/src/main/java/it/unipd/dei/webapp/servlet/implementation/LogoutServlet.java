@@ -25,12 +25,10 @@ public class LogoutServlet extends AbstractDatabaseServlet {
      *
      * @param req the HTTP request.
      * @param res the HTTP response.
-     * @throws ServletException if a servlet-specific error occurs.
      * @throws IOException if an I/O error occurs.
      */
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse res)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {
 
         HttpSession session = req.getSession(false);
         if (session != null) {

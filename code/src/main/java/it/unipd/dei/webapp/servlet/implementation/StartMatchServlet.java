@@ -52,6 +52,11 @@ public final class StartMatchServlet extends AbstractConfigDatabaseServlet {
             return;
         }
 
+        if (session.getAttribute("user") == null) {
+            res.sendRedirect(req.getContextPath() + "/login");
+            return;
+        }
+
         try {
             URL_PATTERN.checkedParse(req.getRequestURI(),
                     req,

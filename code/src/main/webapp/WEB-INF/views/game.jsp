@@ -12,21 +12,19 @@
     <meta charset="UTF-8">
     <title>Klotski – game</title>
 
-    <link rel="stylesheet" type="text/css" href="<c:url value='/css/index.css'/>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <c:import url="/jsp/components/bootstrap.jsp"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/index.css'/>">
 </head>
 
 <body class="background-color align-items-center position-relative">
 
-<section class="nav-container">
+<section class="klotski-nav-container">
     <c:import url="/jsp/components/navbar.jsp"/>
 </section>
 
 <main class="main">
-    <div class="board"
+    <div class="klotski-board"
          style="
                  aspect-ratio: ${board.width} / ${board.height};
                  grid-template-columns: repeat(${board.width}, 1fr);
@@ -34,7 +32,7 @@
 
         <!-- tiles -->
         <c:forEach items="${tiles}" var="tile">
-            <div class="tile ${tile.winning ? 'winning' : ''}"
+            <div class="klotski-tile ${tile.winning ? 'winning' : ''}"
                  data-tile="${tile.id}"
                  style="grid-column: ${tile.x + 1} / span ${tile.width};grid-row   : ${tile.y + 1} / span ${tile.height};"
             >
@@ -56,31 +54,17 @@
 
     <div class="game-btns-container">
         <button id="undoBtn"
-                class="primary-btn"
-                data-url="<c:url value='/rest/protected/match/${match.id}/undo'/>">
-            Undo
+                data-url="<c:url value='/rest/protected/match/${match.id}/undo'/>"
+                class="btn btn-outline-primary">Undo
         </button>
         <button id="resetBtn"
-                class="primary-btn"
-                data-url="<c:url value='/rest/protected/match/${match.id}/reset'/>">
-            Reset
+                data-url="<c:url value='/rest/protected/match/${match.id}/reset'/>"
+                class="btn btn-outline-primary">Reset
         </button>
     </div>
 </main>
 
 <script>
-
-    //TODO: finish match modal or something. stop the tiles form moving
-    const isGameFinished = ${match.finished};
-    console.log(isGameFinished);
-    console.log(${match.id})
-
-    document.addEventListener('DOMContentLoaded', function() {
-        if (isGameFinished) {
-            console.log("rgrgrtgu")
-        }
-            });
-
     const postJson = (url, body = {}) =>
         fetch(url, {
             method: 'POST',
@@ -91,34 +75,57 @@
                 if (!r.ok) throw new Error(r.statusText);
             });
 
+    const runOnMatchFinish = (callback, orElse) => {
+        const matchUrl = `<c:url value='/rest/protected/match/${match.id}'/>`;
+
+        fetch(matchUrl, {
+            method: 'GET',
+            headers: {'Content-Type': 'application/json'}
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: \${response.status}`);
+                }
+                return response.json();
+            })
+            .then(matchData => {
+                if (matchData.finished === true || matchData.isFinished === true) {
+                    callback(matchData);
+                } else {
+                    orElse()
+                }
+            })
+            .catch(error => {
+                console.error('Error checking match status:', error);
+            });
+    };
+
     document.querySelectorAll('#undoBtn, #resetBtn')
         .forEach(btn => btn.addEventListener('click', e => {
 
             e.preventDefault();
-            console.log("ffffff");
-
-            if (isGameFinished) return;
 
             postJson(btn.dataset.url).then(() => location.reload());
         }));
 
-    document.querySelector('.board').addEventListener('click', e => {
-
-        console.log("ffffffff");
-        if (isGameFinished) return;
+    document.querySelector('.klotski-board').addEventListener('click', e => {
 
         const button = e.target.closest('.arrow');
         if (!button) return;
         e.preventDefault();
 
-        const tileId = button.closest('.tile').dataset.tile;
+        const tileId = button.closest('.klotski-tile').dataset.tile;
         const direction = button.dataset.dir;
         const url = `<c:url value='/rest/protected/match/${match.id}'/>/tile/\${tileId}/move`;
 
         postJson(url, {direction})
-            .then(() => location.reload())
+            .then(() => runOnMatchFinish((matchData) => {
+                window.location.href = '<c:url value="/game/results/${match.id}"/>';
+            },() => location.reload()))
             .catch(err => console.error(err));
     });
+
+
 </script>
 </body>
 </html>

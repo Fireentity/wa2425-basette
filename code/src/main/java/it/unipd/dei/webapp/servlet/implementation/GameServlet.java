@@ -27,33 +27,18 @@ import java.util.List;
 
 public final class GameServlet extends AbstractConfigDatabaseServlet {
 
-    private static final RoutePattern URL_PATTERN = RoutePatternBuilder.create()
-            .fixed("game")
-            .queryParamString("configId")
-            .build();
-
     private static final Logger LOGGER = LogManager.getLogger(GameServlet.class);
-
-    private static final String VIEW_GAME_JSP      = "/WEB-INF/views/game.jsp";
-    private static final String VIEW_INIT_GAME_JSP = "/WEB-INF/views/start-match.jsp";
-
-    private BoardMapConfig boardsConfig;
-
-    @Override
-    public void init(ServletConfig config) throws ServletException {
-        super.init(config);
-        try {
-            boardsConfig = loadConfig(BoardMapConfig::fromJSON, "boards.json");
-        } catch (IOException e) {
-            throw new ServletException("Unable to load board configurations", e);
-        }
-    }
+    private static final String VIEW_GAME_JSP = "/WEB-INF/views/game.jsp";
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
-        boardsConfig = loadConfig(BoardMapConfig::fromJSON, "boards.json");
         HttpSession session = req.getSession(false);
         if (session == null) {
+            res.sendRedirect(req.getContextPath() + "/login");
+            return;
+        }
+
+        if (session.getAttribute("user") == null) {
             res.sendRedirect(req.getContextPath() + "/login");
             return;
         }

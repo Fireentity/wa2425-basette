@@ -6,53 +6,78 @@
     <meta charset="UTF-8">
     <title>Signup - Klotski</title>
 
-    <link rel="stylesheet" type="text/css" href="<c:url value='/css/index.css'/>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <c:import url="/jsp/components/bootstrap.jsp"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/index.css'/>">
 </head>
 <body class="background-color align-items-center position-relative">
 <main class="main auth-main">
-    <div class="control">
+    <section class="klotski-form">
 
         <c:import url="/jsp/components/dark-mode-toggle.jsp"/>
 
-        <h2 class="form-title">Create an Account</h2>
+        <header>
+            <h1 class="klotski-form-title">Create an Account</h1>
+        </header>
 
         <c:if test="${not empty errorMessage}">
-            <p class="error" style="display:block;"><c:out value="${errorMessage}"/></p>
+            <aside class="error" style="display:block;" role="alert" aria-live="polite">
+                <c:out value="${errorMessage}"/>
+            </aside>
         </c:if>
 
-        <p class="error" id="errorMessage"></p>
+        <aside class="error" id="errorMessage" role="alert" aria-live="polite"></aside>
 
-        <form class="form-container" id="signupForm">
-            <div class="input-container">
-                <label class="text-color-dark" for="name">Name:</label>
-                <input class="form-input"  type="text"   id="name"     name="name"     required />
-            </div>
+        <form class="d-flex flex-column gap-4" id="signupForm">
+            <fieldset class="d-flex flex-column gap-2">
+                <legend class="visually-hidden">Account Information</legend>
 
-            <div class="input-container">
-                <label class="text-color-dark" for="email">Email:</label>
-                <input class="form-input"  type="email"  id="email"    name="email"    required />
-            </div>
+                <div class="klotski-input-container">
+                    <label class="text-primary" for="name">Name:</label>
+                    <input class="klotski-form-input"
+                           type="text"
+                           id="name"
+                           name="name"
+                           required
+                           autocomplete="name"
+                           aria-describedby="name-help" />
+                </div>
 
-            <div class="input-container">
-                <label class="text-color-dark" for="password">Password:</label>
-                <input class="form-input"  type="password" id="password" name="password" required />
-            </div>
+                <div class="klotski-input-container">
+                    <label class="text-primary" for="email">Email:</label>
+                    <input class="klotski-form-input"
+                           type="email"
+                           id="email"
+                           name="email"
+                           required
+                           autocomplete="email"
+                           aria-describedby="email-help" />
+                </div>
 
-            <button class="primary-btn"  type="submit">Register</button>
+                <div class="klotski-input-container">
+                    <label class="text-primary" for="password">Password:</label>
+                    <input class="klotski-form-input"
+                           type="password"
+                           id="password"
+                           name="password"
+                           required
+                           autocomplete="new-password"
+                           aria-describedby="password-help" />
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-outline-primary">Register</button>
         </form>
 
-        <p class="auth-redirect-text">
-            Already have an account?
-            <a class="control-link" href="<c:url value='/login'/>">Log in here</a>
-        </p>
-    </div>
+        <footer>
+            <p class="text-primary">
+                Already have an account?
+                <a class="text-secondary" href="<c:url value='/login'/>">Log in here</a>
+            </p>
+        </footer>
+    </section>
 </main>
 
-<!-- ──────────────────  INLINE SIGNUP JS  ────────────────── -->
 <script>
     document.getElementById('signupForm').addEventListener('submit', function (e) {
         e.preventDefault();
@@ -80,6 +105,7 @@
                 const box = document.getElementById('errorMessage');
                 box.textContent = err.message || 'Errore imprevisto.';
                 box.style.display = 'block';
+                box.focus(); // Focus for screen readers
                 console.error('Signup error:', err);
             });
     });

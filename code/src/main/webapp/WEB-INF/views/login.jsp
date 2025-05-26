@@ -5,63 +5,80 @@
 <head>
     <meta charset="UTF-8">
     <title>Login - Klotski</title>
-
-    <link rel="stylesheet" type="text/css" href="<c:url value='/css/index.css'/>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <c:import url="/jsp/components/bootstrap.jsp"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/index.css'/>">
 </head>
 <body class="background-color align-items-center position-relative">
 <main class="main auth-main">
-    <div class="control">
+    <section class="klotski-form">
 
         <c:import url="/jsp/components/dark-mode-toggle.jsp"/>
 
-        <h2 class="form-title ">Login</h2>
+        <header class="klotski-form-title">
+            <h1 class="klotski-form-title">Login</h1>
+        </header>
 
         <c:if test="${not empty errorMessage}">
-            <p class="error" style="display:block;"><c:out value="${errorMessage}"/></p>
+            <aside class="error" style="display:block;" role="alert" aria-live="polite">
+                <c:out value="${errorMessage}"/>
+            </aside>
         </c:if>
 
-        <p class="error" id="errorMessage"></p>
+        <aside class="error" id="errorMessage" role="alert" aria-live="polite"></aside>
 
-        <form class="form-container" id="loginForm">
-            <div class="input-container">
-                <label class="text-color-dark" for="email">Email:</label>
-                <input class="form-input"  type="email" id="email" name="email" required />
-            </div>
+        <form class="d-flex flex-column gap-4" id="loginForm">
+            <fieldset class="d-flex flex-column gap-2">
+                <legend class="visually-hidden">Login Credentials</legend>
 
-            <div class="input-container">
-                <label class="text-color-dark" for="password">Password:</label>
-                <input class="form-input"  type="password" id="password" name="password" required />
-            </div>
+                <div class="klotski-input-container">
+                    <label class="text-primary" for="email">Email:</label>
+                    <input class="klotski-form-input"
+                           type="email"
+                           id="email"
+                           name="email"
+                           required
+                           autocomplete="email"
+                           aria-describedby="email-help"/>
+                </div>
 
-            <button class="primary-btn" type="submit">Login</button>
+                <div class="klotski-input-container">
+                    <label class="text-primary" for="password">Password:</label>
+                    <input class="klotski-form-input"
+                           type="password"
+                           id="password"
+                           name="password"
+                           required
+                           autocomplete="current-password"
+                           aria-describedby="password-help"/>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-outline-primary">Login</button>
         </form>
 
-        <p class="auth-redirect-text">
-            Don’t have an account?
-            <a class="control-link" href="<c:url value='/register'/>">Sign up here</a>
-        </p>
-    </div>
+        <footer>
+            <p class="text-primary">
+                Don't have an account?
+                <a class="text-secondary" href="<c:url value='/register'/>">Sign up here</a>
+            </p>
+        </footer>
+    </section>
 </main>
 
-
-<!-- ─────────────────────  INLINE JS  ────────────────────── -->
 <script>
     document.getElementById('loginForm').addEventListener('submit', function (e) {
         e.preventDefault();
 
         // collect values
-        const email    = document.getElementById('email').value.trim();
+        const email = document.getElementById('email').value.trim();
         const password = document.getElementById('password').value;
 
         // POST JSON to the REST endpoint
         fetch('<%= request.getContextPath() %>/rest/auth/login', {
-            method : 'POST',
+            method: 'POST',
             headers: {'Content-Type': 'application/json'},
-            body   : JSON.stringify({ email, password })
+            body: JSON.stringify({email, password})
         })
             .then(async res => {
                 if (!res.ok) {
@@ -76,6 +93,7 @@
                 const box = document.getElementById('errorMessage');
                 box.textContent = err.message || 'Errore imprevisto.';
                 box.style.display = 'block';
+                box.focus(); // Focus for screen readers
                 console.error(err);
             });
     });

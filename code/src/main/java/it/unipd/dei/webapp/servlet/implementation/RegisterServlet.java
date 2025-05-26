@@ -52,7 +52,6 @@ public final class RegisterServlet extends AbstractDatabaseServlet {
                           HttpServletResponse res)
             throws IOException {
 
-        //TODO: actually the entire post method might be useless here knowing that the auth handles the registration hmmmm
         LogContext.setIPAddress(req.getRemoteAddr());
         final OutputStream out = res.getOutputStream();
         try {

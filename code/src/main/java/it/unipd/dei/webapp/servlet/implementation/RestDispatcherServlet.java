@@ -42,7 +42,8 @@ public final class RestDispatcherServlet extends AbstractConfigDatabaseServlet {
             new ResourceRoute(UndoRR.URL_PATTERN, "POST", this::processUndo),
             new ResourceRoute(StartMatchRR.URL_PATTERN, "POST", this::processStartMatch),
             new ResourceRoute(LoginRR.URL_PATTERN, "POST", this::processLogin),
-            new ResourceRoute(RegisterRR.URL_PATTERN, "POST", this::processRegister)
+            new ResourceRoute(RegisterRR.URL_PATTERN, "POST", this::processRegister),
+            new ResourceRoute(GetMatchRR.URL_PATTERN, "GET", this::processMatch)
     );
 
     /**
@@ -115,6 +116,18 @@ public final class RestDispatcherServlet extends AbstractConfigDatabaseServlet {
 
     public void processBoard(HttpServletRequest req, HttpServletResponse res) throws SQLException, IOException {
         new GetBoardRR(req, res, getConnection()).serve();
+    }
+
+    /**
+     * Processes a GET request to retrieve a list of matches for a user.
+     *
+     * @param req the HTTP request object containing user ID and query parameters.
+     * @param res the HTTP response object for sending the match data.
+     * @throws SQLException if a database access error occurs.
+     * @throws IOException  if an I/O error occurs during request processing.
+     */
+    public void processMatch(HttpServletRequest req, HttpServletResponse res) throws SQLException, IOException {
+        new GetMatchRR(req, res, getConnection()).serve();
     }
 
     /**

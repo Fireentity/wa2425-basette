@@ -1,41 +1,100 @@
 :root {
-    --primary-color: #BAD8B6;
-    --secondary-color: #E1EACD;
+    /* Light mode colors (default) */
+    --primary-color: #8D77AB;
+    --primary-color-rgb: 141, 119, 171;
+    --secondary-color: #af3a20;
+    --secondary-color-rgb: 175, 58, 32;
+    --normal-tile-color: #BAD8B6;
+    --winning-tile-color: #E1EACD;
     --background-color: #F9F6E6;
+    --foreground-color: rgba(var(--bs-primary-rgb), 0.1);
     --background-color-shadow: #e5e2d0;
-    --text-color: #8D77AB;
-    --text-color-dark: #6c568a;
-    --highlight-color: #702041
+    --text-color: #333333;
+    --highlight-color: #702041;
+
+    /* Bootstrap variable overrides for light mode */
+    --bs-primary: var(--primary-color);
+    --bs-primary-rgb: var(--primary-color-rgb);
+    --bs-secondary: var(--secondary-color);
+    --bs-secondary-rgb: var(--secondary-color-rgb);
+    --bs-body-bg: var(--background-color);
 }
 
-body.dark-mode {
-    --primary-color: #4F1C51;
-    --secondary-color: #A55B4B;
+/* Automatic dark mode detection (lower priority) */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --primary-color: #b88357;
+        --primary-color-rgb: 184, 131, 87;
+        --secondary-color: #af3a20;
+        --secondary-color-rgb: 175, 58, 32;
+        --normal-tile-color: #4F1C51;
+        --winning-tile-color: #A55B4B;
+        --background-color: #210F37;
+        --background-color-shadow: #10071b;
+        --text-color: #DCA06D;
+        --highlight-color: #af3a20;
+
+        /* Bootstrap variable overrides for dark mode */
+        --bs-primary: var(--primary-color);
+        --bs-primary-rgb: var(--primary-color-rgb);
+        --bs-secondary: var(--secondary-color);
+        --bs-secondary-rgb: var(--secondary-color-rgb);
+        --bs-body-bg: var(--background-color);
+    }
+}
+
+/* Manual dark mode (higher priority) */
+:root[data-theme="dark"] {
+    --primary-color: #b88357;
+    --primary-color-rgb: 184, 131, 87;
+    --secondary-color: #af3a20;
+    --secondary-color-rgb: 175, 58, 32;
+    --normal-tile-color: #4F1C51;
+    --winning-tile-color: #A55B4B;
     --background-color: #210F37;
     --background-color-shadow: #10071b;
     --text-color: #DCA06D;
-    --text-color-dark: #b88357;
-    --highlight-color: #af3a20
+    --highlight-color: #af3a20;
+
+    /* Bootstrap variable overrides for dark mode */
+    --bs-primary: var(--primary-color);
+    --bs-primary-rgb: var(--primary-color-rgb);
+    --bs-secondary: var(--secondary-color);
+    --bs-secondary-rgb: var(--secondary-color-rgb);
+    --bs-body-bg: var(--background-color);
 }
 
-.primary-color {
-    background-color: var(--primary-color) !important;
+/* Manual light mode (higher priority) */
+:root[data-theme="light"] {
+    --primary-color: #8D77AB;
+    --primary-color-rgb: 141, 119, 171;
+    --secondary-color: #af3a20;
+    --secondary-color-rgb: 175, 58, 32;
+    --normal-tile-color: #BAD8B6;
+    --winning-tile-color: #E1EACD;
+    --background-color: #F9F6E6;
+    --background-color-shadow: #e5e2d0;
+    --text-color: #333333;
+    --highlight-color: #702041;
+
+    /* Bootstrap variable overrides for light mode */
+    --bs-primary: var(--primary-color);
+    --bs-primary-rgb: var(--primary-color-rgb);
+    --bs-secondary: var(--secondary-color);
+    --bs-secondary-rgb: var(--secondary-color-rgb);
+    --bs-body-bg: var(--background-color);
 }
-.secondary-color {
-    background-color: var(--secondary-color) !important;
-}
+
+
+
+/* Remove the old body.dark-mode class - no longer needed */
+
 .background-color {
-    background-color: var(--background-color) !important;
-}
-.background-color-shadow {
-    background-color: var(--background-color-shadow) !important;
-}
-.text-color {
-    color: var(--text-color) !important;
+    background-color: var(--background-color);
 }
 
-.text-color-dark {
-    color: var(--text-color-dark) !important;
+.background-color-shadow {
+    background-color: var(--background-color-shadow);
 }
 
 .text-highlight-color {
