@@ -13,7 +13,18 @@
     --bs-secondary-rgb: var(--secondary-color-rgb);
     --bs-body-bg: var(--background-color);
     --bs-border-color: var(--primary-color);
+    --bs-btn-hover-color: var(--background-color);
     --bs-list-group-border-color: var(--primary-color);
+    --bs-pagination-color: var(--primary-color);
+    --bs-link-color: var(--primary-color);
+    --bs-link-hover-color: var(--background-color);
+    --bs-tertiary-bg: var(--primary-color);
+
+}
+
+.page-link{
+    --bs-pagination-focus-box-shadow: none;
+    --bs-pagination-focus-bg: var(--primary-color)
 }
 
 .btn-primary {
