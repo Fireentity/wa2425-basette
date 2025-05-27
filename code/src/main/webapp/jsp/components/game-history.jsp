@@ -6,20 +6,20 @@
              scope="request"/>
 
 <c:if test="${historyPage != null}">
-    <h2>Your match history</h2>
+    <h2 class="text-primary">Your match history</h2>
 
     <c:choose>
         <c:when test="${empty historyPage.matches}">
-            <p>No matches found.</p>
+            <p class="text-primary">No matches found.</p>
         </c:when>
 
         <c:otherwise>
-            <ul class="list-group mb-3">
+            <ul class="list-group list-group-flush mb-2">
                 <c:forEach items="${historyPage.matches}" var="m">
-                    <li class="list-group-item d-flex justify-content-between">
+                    <li class="list-group-item d-flex justify-content-between text-primary">
                         Match #${m.id}
 
-                        <a class="btn btn-sm btn-outline-primary"
+                        <a class="btn btn-outline-primary"
                            href="<c:url value='/game/play?matchId=${m.id}'/>">Open</a>
                     </li>
                 </c:forEach>

@@ -7,6 +7,13 @@
     --font-style-main: normal;
     --font-optical-sizing: auto;
     --bs-border-radius: 1rem;
+    --bs-primary: var(--primary-color);
+    --bs-primary-rgb: var(--primary-color-rgb);
+    --bs-secondary: var(--secondary-color);
+    --bs-secondary-rgb: var(--secondary-color-rgb);
+    --bs-body-bg: var(--background-color);
+    --bs-border-color: var(--primary-color);
+    --bs-list-group-border-color: var(--primary-color);
 }
 
 .btn-primary {

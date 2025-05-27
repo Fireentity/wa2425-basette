@@ -11,13 +11,6 @@
     --background-color-shadow: #e5e2d0;
     --text-color: #333333;
     --highlight-color: #702041;
-
-    /* Bootstrap variable overrides for light mode */
-    --bs-primary: var(--primary-color);
-    --bs-primary-rgb: var(--primary-color-rgb);
-    --bs-secondary: var(--secondary-color);
-    --bs-secondary-rgb: var(--secondary-color-rgb);
-    --bs-body-bg: var(--background-color);
 }
 
 /* Automatic dark mode detection (lower priority) */
@@ -34,12 +27,6 @@
         --text-color: #DCA06D;
         --highlight-color: #af3a20;
 
-        /* Bootstrap variable overrides for dark mode */
-        --bs-primary: var(--primary-color);
-        --bs-primary-rgb: var(--primary-color-rgb);
-        --bs-secondary: var(--secondary-color);
-        --bs-secondary-rgb: var(--secondary-color-rgb);
-        --bs-body-bg: var(--background-color);
     }
 }
 
@@ -55,13 +42,6 @@
     --background-color-shadow: #10071b;
     --text-color: #DCA06D;
     --highlight-color: #af3a20;
-
-    /* Bootstrap variable overrides for dark mode */
-    --bs-primary: var(--primary-color);
-    --bs-primary-rgb: var(--primary-color-rgb);
-    --bs-secondary: var(--secondary-color);
-    --bs-secondary-rgb: var(--secondary-color-rgb);
-    --bs-body-bg: var(--background-color);
 }
 
 /* Manual light mode (higher priority) */
@@ -76,18 +56,8 @@
     --background-color-shadow: #e5e2d0;
     --text-color: #333333;
     --highlight-color: #702041;
-
-    /* Bootstrap variable overrides for light mode */
-    --bs-primary: var(--primary-color);
-    --bs-primary-rgb: var(--primary-color-rgb);
-    --bs-secondary: var(--secondary-color);
-    --bs-secondary-rgb: var(--secondary-color-rgb);
-    --bs-body-bg: var(--background-color);
 }
 
-
-
-/* Remove the old body.dark-mode class - no longer needed */
 
 .background-color {
     background-color: var(--background-color);

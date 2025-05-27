@@ -61,7 +61,10 @@
     <!-- Two Column Layout -->
     <div class="row g-4">
         <!-- Left Column: Game Introduction -->
-        <div class="col-lg-6">
+        <div class="<c:choose>
+            <c:when test="${empty sessionScope.user}">col-12</c:when>
+            <c:otherwise>col-lg-6</c:otherwise>
+            </c:choose>">
             <section class="klotski-game-introduction">
                 <article class="card h-100">
                     <div class="text-primary p-4 d-flex flex-column">
@@ -99,9 +102,11 @@
         </div>
 
         <!-- Right Column: Match History -->
-        <div class="col-lg-6">
-            <c:import url="/jsp/components/game-history.jsp"/>
-        </div>
+        <c:if test="${not empty sessionScope.user}">
+            <div class="col-lg-6">
+                <c:import url="/jsp/components/game-history.jsp"/>
+            </div>
+        </c:if>
     </div>
 </main>
 
