@@ -1,5 +1,6 @@
 package it.unipd.dei.webapp.servlet.implementation;
 
+import it.unipd.dei.webapp.bean.MatchHistoryPage;
 import it.unipd.dei.webapp.servlet.AbstractDatabaseServlet;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -34,12 +35,50 @@ public class HomeServlet extends AbstractDatabaseServlet {
 
         HttpSession session = req.getSession(false);
 
-        // If user is logged in, load their match history
         if (session != null && session.getAttribute("user") != null) {
-            loadMatchHistory(req, res, session);
+            try {
+                loadMatchHistory(req, session);
+            } catch (SQLException e) {
+                LOGGER.error("Error loading match history", e);
+            }
         }
 
-        // Forward to the home page
         req.getRequestDispatcher(VIEW_HOME).forward(req, res);
+    }
+
+
+    private void loadMatchHistory(HttpServletRequest req, HttpSession session)
+            throws SQLException {
+
+        User user = (User) session.getAttribute("user");
+
+        int page  = parsePositiveInt(req.getParameter("pageNumber"), DEFAULT_PAGE);
+        int size  = parsePositiveInt(req.getParameter("pageSize"),  DEFAULT_PAGE_SIZE);
+        size = Math.min(size, MAX_PAGE_SIZE);
+
+        // Ask for one extra row to know if a “next” page exists.
+        List<Match> tmp = new GetMatchesDAO(getConnection(), user.id(), page, size + 1)
+                .access().getOutputParam();          // uses MatchTable.SELECT_PAGINATED_MATCHES :contentReference[oaicite:1]{index=1}
+
+        boolean hasNext = tmp.size() > size;
+        if (hasNext) tmp.remove(size);      // keep only ‘size’ records
+
+        MatchHistoryPage historyPage = new MatchHistoryPage(
+                tmp,
+                page,
+                size,
+                page > 1,
+                hasNext);
+
+        req.setAttribute("historyPage", historyPage);
+    }
+
+    private int parsePositiveInt(String raw, int fallback) {
+        try {
+            int v = Integer.parseInt(raw);
+            return v > 0 ? v : fallback;
+        } catch (NumberFormatException ex) {
+            return fallback;
+        }
     }
 }

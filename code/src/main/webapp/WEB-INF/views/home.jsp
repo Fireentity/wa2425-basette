@@ -100,7 +100,7 @@
 
         <!-- Right Column: Match History -->
         <div class="col-lg-6">
-            <c:import url="/jsp/components/match-history.jsp"/>
+            <c:import url="/jsp/components/game-history.jsp"/>
         </div>
     </div>
 </main>

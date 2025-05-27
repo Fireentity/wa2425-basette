@@ -44,18 +44,18 @@ public class MatchTable implements Table {
      */
     @Language("SQL")
     private static final String SELECT_PAGINATED_MATCHES = """
-            SELECT
-            m.id,
-            m.finished,
-            m.user_id,
-            m.board_id,
-            m.initial_board_id,
-            m.created_at
-            FROM klotski.matches AS m
-            WHERE m.user_id = ?
-            ORDER BY m.created_at DESC
-            LIMIT ?
-            OFFSET (? * ?);""";
+        SELECT
+        m.id,
+        m.finished,
+        m.user_id,
+        m.board_id,
+        m.initial_board_id,
+        m.created_at
+        FROM klotski.matches AS m
+        WHERE m.user_id = ?
+        ORDER BY m.created_at DESC
+        LIMIT ?
+        OFFSET ?;""";
 
 
     @Language("SQL")
@@ -82,10 +82,9 @@ public class MatchTable implements Table {
     private static final String END_MATCH = "UPDATE klotski.matches SET finished = true WHERE id = ?;";
 
     public List<Match> getMatches(Connection connection, int userId, int pageNumber, int pageSize) throws SQLException {
-        // Calculate offset: (pageNumber - 1) * pageSize
         int offset = (pageNumber - 1) * pageSize;
 
-        try (ResultSet resultSet = query(connection, SELECT_PAGINATED_MATCHES, userId, pageSize, offset, pageSize)) {
+        try (ResultSet resultSet = query(connection, SELECT_PAGINATED_MATCHES, userId, pageSize, offset)) {
             return mapToList(resultSet, this::mapToObject);
         }
     }
