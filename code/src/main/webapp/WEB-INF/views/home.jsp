@@ -91,11 +91,6 @@
                                 </li>
                             </ul>
                         </div>
-                        <figure class="text-center mt-3">
-                            <img src="<c:url value='/images/grid-preview.png'/>"
-                                 alt="Klotski Game Preview"
-                                 class="klotski-preview-image img-fluid">
-                        </figure>
                     </div>
                 </article>
             </section>

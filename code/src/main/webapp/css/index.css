@@ -22,6 +22,20 @@
 
 }
 
+.text-success{
+    color: var(--normal-tile-color) !important;
+}
+
+.bg-success{
+    background-color: var(--normal-tile-color) !important;
+    color: var(--background-color-shadow);
+}
+
+.bg-warning{
+    background-color: var(--secondary-color) !important;
+    color: var(--background-color-shadow);
+}
+
 .page-link{
     --bs-pagination-focus-box-shadow: none;
     --bs-pagination-focus-bg: var(--primary-color)
