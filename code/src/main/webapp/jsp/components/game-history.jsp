@@ -18,7 +18,26 @@
                 <c:forEach items="${historyPage.matches}" var="m">
                     <li class="list-group-item d-flex justify-content-between text-primary">
                         Match #${m.id}
-
+                        <p>
+                            Status:
+                            <c:choose>
+                                <c:when test="${m.finished}">
+                                    finished
+                                </c:when>
+                                <c:otherwise>
+                                    unfinished
+                                </c:otherwise>
+                            </c:choose>
+                        </p>
+                        <c:choose>
+                            <c:when test="${m.createdAt != null}">
+                                ${m.createdAt}
+<%--                              TODO:  DATE--%>
+                            </c:when>
+                            <c:otherwise>
+                                Date not available
+                            </c:otherwise>
+                        </c:choose>
                         <a class="btn btn-outline-primary"
                            href="<c:url value='/game/play?matchId=${m.id}'/>">Open</a>
                     </li>
