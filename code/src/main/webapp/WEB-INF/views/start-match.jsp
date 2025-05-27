@@ -29,13 +29,13 @@
                         name="configId"
                         class="text-primary form-select"
                         onchange="this.form.submit()">
-                    <c:forEach items="${boardsConfig.configurationNames}"
-                               var="cfg">
-                        <option value="${cfg}"
-                                <c:if test="${cfg == selectedConfig}">
-                                    selected="selected"
-                                </c:if>
-                        >${cfg}</option>
+                    <c:forEach items="${boardsConfig.configurationNames}"  var="cfg">
+                        <c:set var="boardConfig" value="${boardsConfig.getBoard(cfg).get()}"/>
+                    <option value="${cfg}"
+                            <c:if test="${cfg == selectedConfig}">
+                                selected="selected"
+                            </c:if>
+                    >${boardConfig.displayName}</option>
                     </c:forEach>
                 </select>
             </div>

@@ -2,6 +2,7 @@
   "defaultBoard": "board0",
   "boards": {
     "board0": {
+      "displayName": "Easy Escape",
       "width": 4,
       "height": 5,
       "exitX": 1,
@@ -20,6 +21,7 @@
       ]
     },
     "board1": {
+      "displayName": "Tight Spaces",
       "width": 4,
       "height": 5,
       "exitX": 1,
@@ -38,6 +40,7 @@
       ]
     },
     "board2": {
+      "displayName": "Blockade",
       "width": 4,
       "height": 5,
       "exitX": 1,
@@ -56,6 +59,7 @@
       ]
     },
     "board3": {
+      "displayName": "Master's Challenge",
       "width": 4,
       "height": 5,
       "exitX": 1,
@@ -74,6 +78,7 @@
       ]
     },
     "debugBoard": {
+      "displayName": "Beginner's Playground",
       "width": 4,
       "height": 5,
       "exitX": 1,

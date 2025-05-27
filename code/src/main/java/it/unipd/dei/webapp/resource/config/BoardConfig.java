@@ -26,11 +26,17 @@ public class BoardConfig extends AbstractResource {
      * A static parser used for serializing and deserializing {@code BoardConfig} objects.
      */
     public static final ResourceJsonParser<BoardConfig> PARSER = new ResourceJsonParser<>(BoardConfig::create)
+            .addStringNotNull("displayName", BoardConfig::getDisplayName)
             .addIntNotNull("width", BoardConfig::getWidth)
             .addIntNotNull("height", BoardConfig::getHeight)
             .addIntNotNull("exitX", BoardConfig::getExitX)
             .addIntNotNull("exitY", BoardConfig::getExitY)
             .addObjectListNotNull("tiles", TileConfig.PARSER, BoardConfig::getTiles);
+
+    /**
+     * The display name of the board configuration (e.g., "Easy Escape").
+     */
+    private final String displayName;
 
     /**
      * The width of the board.
@@ -65,7 +71,8 @@ public class BoardConfig extends AbstractResource {
      * @param exitY  the vertical position of the board's exit
      * @param tiles  the list of tile configurations to place on the board
      */
-    public BoardConfig(int width, int height, int exitX, int exitY, List<TileConfig> tiles) {
+    public BoardConfig(String displayName, int width, int height, int exitX, int exitY, List<TileConfig> tiles) {
+        this.displayName = displayName;
         this.width = width;
         this.height = height;
         this.exitX = exitX;
@@ -81,12 +88,22 @@ public class BoardConfig extends AbstractResource {
      */
     private static BoardConfig create(ParsedJson json) {
         return new BoardConfig(
+                json.get("displayName"),
                 json.get("width"),
                 json.get("height"),
                 json.get("exitX"),
                 json.get("exitY"),
                 json.get("tiles")
         );
+    }
+
+    /**
+     * Gets the display name of the board configuration.
+     *
+     * @return the human-readable name
+     */
+    public String getDisplayName() {
+        return displayName;
     }
 
     /**
