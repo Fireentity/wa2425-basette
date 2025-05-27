@@ -55,11 +55,13 @@
     <div class="game-btns-container">
         <button id="undoBtn"
                 data-url="<c:url value='/rest/protected/match/${match.id}/undo'/>"
-                class="btn btn-outline-primary">Undo
+                class="btn btn-outline-primary"
+                <c:if test="${match.finished}">disabled</c:if>>Undo
         </button>
         <button id="resetBtn"
                 data-url="<c:url value='/rest/protected/match/${match.id}/reset'/>"
-                class="btn btn-outline-primary">Reset
+                class="btn btn-outline-primary"
+                <c:if test="${match.finished}">disabled</c:if>>Reset
         </button>
     </div>
 </main>
