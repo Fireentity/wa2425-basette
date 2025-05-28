@@ -24,8 +24,18 @@
 </header>
 
 <main class="main d-flex flex-column align-items-center">
-    <section class="text-center mb-4">
-        <h1 class="display-4 text-success mb-3">🎉 Congratulations! 🎉</h1>
+    <section class="text-center">
+
+        <h1 class="display-4 text-success">
+            <span class="celebration-stars">
+                <i class="fas fa-star"></i>
+            </span>
+            Congratulations!
+            <span class="celebration-stars">
+                <i class="fas fa-star"></i>
+            </span>
+        </h1>
+
         <p class="lead text-primary">You have successfully completed the Klotski puzzle!</p>
     </section>
 
