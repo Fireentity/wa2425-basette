@@ -19,10 +19,6 @@
         margin: 1rem 0;
     }
 
-    .klotski-grid-preview {
-        width: 80px;
-        height: 100px;
-    }
 }
 
 @media (max-width: 576px) {
@@ -36,13 +32,5 @@
 :root.dark, [data-bs-theme=dark] {
     .klotski-hero-section {
         background: linear-gradient(135deg, rgba(var(--bs-primary-rgb), 0.2) 0%, rgba(var(--bs-secondary-rgb), 0.1) 100%);
-    }
-
-    .klotski-grid-preview {
-        background-color: rgba(var(--bs-primary-rgb), 0.2);
-    }
-
-    .match-card:hover {
-        box-shadow: 0 0.5rem 1rem rgba(255, 255, 255, 0.1) !important;
     }
 }

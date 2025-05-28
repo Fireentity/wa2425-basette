@@ -21,12 +21,12 @@
         </header>
 
         <c:if test="${not empty errorMessage}">
-            <aside class="error" style="display:block;" role="alert" aria-live="polite">
+            <aside class="klotski-auth-error" role="alert" aria-live="polite">
                 <c:out value="${errorMessage}"/>
             </aside>
         </c:if>
 
-        <aside class="error" id="errorMessage" role="alert" aria-live="polite"></aside>
+        <aside class="klotski-auth-error" id="errorMessage" role="alert" aria-live="polite"></aside>
 
         <form class="d-flex flex-column gap-4" id="signupForm">
             <fieldset class="d-flex flex-column gap-2">

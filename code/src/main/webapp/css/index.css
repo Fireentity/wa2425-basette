@@ -22,21 +22,21 @@
 
 }
 
-.text-success{
+.text-success {
     color: var(--normal-tile-color) !important;
 }
 
-.bg-success{
+.bg-success {
     background-color: var(--normal-tile-color) !important;
     color: var(--background-color-shadow);
 }
 
-.bg-warning{
+.bg-warning {
     background-color: var(--secondary-color) !important;
     color: var(--background-color-shadow);
 }
 
-.page-link{
+.page-link {
     --bs-pagination-focus-box-shadow: none;
     --bs-pagination-focus-bg: var(--primary-color)
 }
@@ -131,7 +131,7 @@ body {
     flex-direction: row;
 }
 
-.klotski-board{
+.klotski-board {
     border: 0.1em solid var(--primary-color);
     padding: 0.5rem;
     display: grid;
@@ -144,6 +144,7 @@ body {
 }
 
 .klotski-form {
+    max-width: 450px;
     display: flex;
     gap: 1rem;
     flex-direction: column;
@@ -153,7 +154,7 @@ body {
     border: 0.1em solid var(--primary-color);
 }
 
-.klotski-form-container{
+.klotski-form-container {
     padding: 1rem;
     display: flex;
     flex-direction: column;
@@ -162,7 +163,7 @@ body {
     justify-content: center;
 }
 
-.klotski-input-container{
+.klotski-input-container {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -170,14 +171,14 @@ body {
     justify-content: center;
 }
 
-.klotski-form-input{
+.klotski-form-input {
     border-radius: 1rem;
     border: 1px solid var(--primary-color);
     padding: 0.4rem;
 }
 
 .klotski-form-input:focus,
-.klotski-form-input:focus-visible{
+.klotski-form-input:focus-visible {
     border-radius: 1rem;
     border: 2px solid var(--primary-color);
     outline: none;
@@ -194,10 +195,10 @@ body {
     cursor: pointer;
 }
 
-.klotski-tile{
+.klotski-tile {
     display: flex;
     justify-content: center;
-    align-items:   center;
+    align-items: center;
     background-color: var(--normal-tile-color);
     font-weight: bold;
     border-radius: 1rem;
@@ -205,7 +206,9 @@ body {
     z-index: 1;
 }
 
-.klotski-tile.winning{ background-color: var(--winning-tile-color); }
+.klotski-tile.winning {
+    background-color: var(--winning-tile-color);
+}
 
 .main {
     padding: 1rem;
@@ -216,11 +219,12 @@ body {
     justify-content: center;
 }
 
-.auth-main{
+.auth-main {
     height: 100vh;
+
 }
 
-.exit-cell{
+.exit-cell {
     background: var(--highlight-color);
     opacity: .6;
     height: 0.1em;
@@ -237,7 +241,7 @@ body {
 .top-arrow,
 .down-arrow,
 .left-arrow,
-.right-arrow{
+.right-arrow {
     width: fit-content;
     position: absolute;
     padding: 0;
@@ -245,10 +249,29 @@ body {
     line-height: 1;
 }
 
-.top-arrow    { top: 5%;  left: 50%;  translate: -50% 0; }
-.right-arrow  { top: 50%; right: 5%; translate: 0 -50%; }
-.down-arrow   { bottom: 5%; left: 50%; translate: -50% 0; }
-.left-arrow   { top: 50%; left: 5%;  translate: 0 -50%; }
+.top-arrow {
+    top: 5%;
+    left: 50%;
+    translate: -50% 0;
+}
+
+.right-arrow {
+    top: 50%;
+    right: 5%;
+    translate: 0 -50%;
+}
+
+.down-arrow {
+    bottom: 5%;
+    left: 50%;
+    translate: -50% 0;
+}
+
+.left-arrow {
+    top: 50%;
+    left: 5%;
+    translate: 0 -50%;
+}
 
 .klotski-tile .arrow {
     background: transparent;
@@ -282,10 +305,26 @@ body {
 .rules-close-btn,
 .rules-close-btn:hover,
 .rules-close-btn:focus,
-.rules-close-btn:focus-visible{
+.rules-close-btn:focus-visible {
     background-image: none;
     border: none;
     opacity: unset;
     outline: none;
     box-shadow: none;
 }
+
+.klotski-auth-error {
+
+    color: var(--secondary-color);
+    background-color: rgba(var(--secondary-color-rgb), 0.1);
+    border: 1px solid var(--secondary-color);
+    border-radius: var(--bs-border-radius);
+    padding: 0.75rem;
+    display: none; /* Hidden by default */
+    font-size: 0.9rem;
+}
+
+.klotski-auth-error:empty {
+    display: none !important;
+}
+
