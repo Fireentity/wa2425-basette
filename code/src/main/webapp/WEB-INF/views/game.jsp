@@ -24,7 +24,11 @@
 </section>
 
 <main class="main">
-    <div class="klotski-board"
+    <div id="klotskiBoard"
+         class="klotski-board"
+         data-context-path="<%= request.getContextPath() %>"
+         data-match-id="${match.id}"
+         data-results-url="<c:url value='/game/results/${match.id}'/>"
          style="
                  aspect-ratio: ${board.width} / ${board.height};
                  grid-template-columns: repeat(${board.width}, 1fr);
@@ -65,69 +69,6 @@
         </button>
     </div>
 </main>
-
-<script>
-    const postJson = (url, body = {}) =>
-        fetch(url, {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: Object.keys(body).length ? JSON.stringify(body) : null
-        })
-            .then(r => {
-                if (!r.ok) throw new Error(r.statusText);
-            });
-
-    const runOnMatchFinish = (callback, orElse) => {
-        const matchUrl = `<c:url value='/rest/protected/match/${match.id}'/>`;
-
-        fetch(matchUrl, {
-            method: 'GET',
-            headers: {'Content-Type': 'application/json'}
-        })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: \${response.status}`);
-                }
-                return response.json();
-            })
-            .then(matchData => {
-                if (matchData.finished === true || matchData.isFinished === true) {
-                    callback(matchData);
-                } else {
-                    orElse()
-                }
-            })
-            .catch(error => {
-                console.error('Error checking match status:', error);
-            });
-    };
-
-    document.querySelectorAll('#undoBtn, #resetBtn')
-        .forEach(btn => btn.addEventListener('click', e => {
-
-            e.preventDefault();
-
-            postJson(btn.dataset.url).then(() => location.reload());
-        }));
-
-    document.querySelector('.klotski-board').addEventListener('click', e => {
-
-        const button = e.target.closest('.arrow');
-        if (!button) return;
-        e.preventDefault();
-
-        const tileId = button.closest('.klotski-tile').dataset.tile;
-        const direction = button.dataset.dir;
-        const url = `<c:url value='/rest/protected/match/${match.id}'/>/tile/\${tileId}/move`;
-
-        postJson(url, {direction})
-            .then(() => runOnMatchFinish((matchData) => {
-                window.location.href = '<c:url value="/game/results/${match.id}"/>';
-            },() => location.reload()))
-            .catch(err => console.error(err));
-    });
-
-
-</script>
+<script src="<c:url value='/js/game.js'/>"></script>
 </body>
 </html>

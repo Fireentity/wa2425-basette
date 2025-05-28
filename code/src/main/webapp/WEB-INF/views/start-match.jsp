@@ -22,7 +22,10 @@
 
 <main class="main">
     <div class="d-flex flex-column gap-2">
-        <form action="<c:url value='/game/start'/>" method="get" class="d-flex flex-column align-items-center">
+        <form action="<c:url value='/game/start'/>" method="get"
+              class="d-flex flex-column align-items-center"
+              data-context-path="<%= request.getContextPath() %>"
+              id="boardConfigForm">
             <label for="boardSelect" class="text-primary">Select a Configuration:</label>
             <div class="select-container">
                 <select id="boardSelect"
@@ -56,7 +59,6 @@
                          "></div>
         </c:forEach>
 
-        <%--        or i can simply remove the exit form this view--%>
         <div class="exit-cell"
              style="
                      grid-column: ${defaultBoard.exitX + 1} / span 2;
@@ -65,22 +67,6 @@
     </div>
 </main>
 
-<script>
-    // Avvia la partita via POST (rest/protected/match) e poi naviga su /game/play
-    document.getElementById('startBtn')
-        .addEventListener('click', () => {
-            const cfg = document.getElementById('boardSelect').value;
-            fetch('<c:url value="/rest/protected/match"/>', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({configuration: cfg})
-            })
-                .then(r => {
-                    if (!r.ok) throw new Error(r.statusText);
-                    window.location.href = '<c:url value="/game/play"/>';
-                })
-                .catch(console.error);
-        });
-</script>
+<script src="<c:url value='/js/startMatch.js'/>"></script>
 </body>
 </html>

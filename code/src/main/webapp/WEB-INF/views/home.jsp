@@ -104,6 +104,5 @@
         </c:if>
     </div>
 </main>
-
 </body>
 </html>
