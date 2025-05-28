@@ -322,6 +322,7 @@ body {
     padding: 0.75rem;
     display: none; /* Hidden by default */
     font-size: 0.9rem;
+    text-align: center;
 }
 
 .klotski-auth-error:empty {

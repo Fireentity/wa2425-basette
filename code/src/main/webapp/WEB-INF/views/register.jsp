@@ -79,12 +79,56 @@
 </main>
 
 <script>
+
+    function getUserFriendlyMessage(serverResponse) {
+
+        let message = 'Registration failed. Please try again.';
+
+        try {
+            const data = typeof serverResponse === 'string' ? JSON.parse(serverResponse) : serverResponse;
+
+            const errorCode = data?.message?.['error-code'];
+            const errorDetails = data?.message?.['error-details'];
+            const serverMessage = data?.message?.message;
+
+            switch (errorCode) {
+                case 'EUR10':
+                    message = 'This email address is already registered. Try logging in instead.';
+                    break;
+                case 'EUR05':
+                    message = 'Please check your email format and password requirements.';
+                    break;
+                case 'EUR15':
+                    message = 'We\'re having technical difficulties. Please try again later.';
+                    break;
+                case 'EUR20':
+                    message = 'Invalid information provided. Please check your details.';
+                    break;
+                default:
+                    if (errorDetails) {
+                        message = errorDetails;
+                    } else if (serverMessage) {
+                        message = serverMessage;
+                    }
+                    break;
+            }
+        } catch (e) {
+            console.error('Error parsing server response:', e);
+            message = 'Unable to create account. Please check your information and try again.';
+        }
+        return message;
+    }
+
     document.getElementById('signupForm').addEventListener('submit', function (e) {
         e.preventDefault();
 
         const name     = document.getElementById('name').value.trim();
         const email    = document.getElementById('email').value.trim();
         const password = document.getElementById('password').value;
+        const errorDiv = document.getElementById('errorMessage');
+
+        errorDiv.textContent = '';
+        errorDiv.style.display = 'none';
 
         fetch('<%= request.getContextPath() %>/rest/auth/register', {
             method : 'POST',
@@ -93,7 +137,8 @@
         })
             .then(async res => {
                 if (!res.ok) {
-                    throw new Error(await res.text());
+                    const errorText = await res.text();
+                    throw new Error(errorText);
                 }
                 return res.json();
             })
@@ -101,12 +146,10 @@
                 localStorage.setItem('user', JSON.stringify(data.user));
                 window.location.href = '<%= request.getContextPath() %>/home';
             })
-            .catch(err => {
-                const box = document.getElementById('errorMessage');
-                box.textContent = err.message || 'Errore imprevisto.';
-                box.style.display = 'block';
-                box.focus(); // Focus for screen readers
-                console.error('Signup error:', err);
+            .catch(error => {
+                errorDiv.textContent = getUserFriendlyMessage(error.message);
+                errorDiv.style.display = 'block';
+                errorDiv.focus();
             });
     });
 </script>
