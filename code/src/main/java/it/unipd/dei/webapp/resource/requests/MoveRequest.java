@@ -17,14 +17,12 @@ import java.io.OutputStream;
  * This object is typically sent from the client to the server as a JSON payload when
  * a player requests a tile movement during a match.
  * </p>
- * <p>
  * The request contains:
  * <ul>
  *     <li>{@link Direction} – direction in which the tile should be moved</li>
  *     <li>tile ID – the tile being moved</li>
  *     <li>match ID – the match in which the move is taking place</li>
  * </ul>
- * </p>
  */
 public class MoveRequest extends AbstractResource {
 

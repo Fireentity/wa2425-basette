@@ -63,7 +63,9 @@ public class MoveTable implements Table {
      * Inserts a new move into the database.
      *
      * @param con  the database connection.
-     * @param move the move to insert.
+     * @param tileId the move to insert.
+     * @param matchId the match.
+     * @param direction direction of the move.
      * @throws SQLException if the insertion fails or a database error occurs.
      */
     public void insertMove(Connection con, int tileId, int matchId, Direction direction) throws SQLException {

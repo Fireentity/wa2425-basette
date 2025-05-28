@@ -11,7 +11,6 @@ public interface CheckedConsumer<T, E extends Throwable> {
     /**
      * Executes or throws an exception if unable to do so.
      *
-     * @throws Exception if unable to compute
      */
     void accept(T object) throws E;
 

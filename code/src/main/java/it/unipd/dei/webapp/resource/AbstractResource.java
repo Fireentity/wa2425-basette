@@ -78,7 +78,7 @@ public abstract class AbstractResource implements Resource {
      * Resource} to JSON.
      *
      * @param out the stream to which the JSON representation of the {@code Resource} has to be written.
-     * @throws Exception if something goes wrong during writing.
+     * @throws IOException if something goes wrong during writing.
      */
     protected abstract void writeJSON(OutputStream out) throws IOException;
 }

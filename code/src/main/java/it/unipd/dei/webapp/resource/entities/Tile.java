@@ -181,22 +181,20 @@ public class Tile extends AbstractResource {
     }
 
     /**
-     * Verifica se questo tile si sovrappone con il tile specificato.
+     * Checks if this tile overlaps with the specified tile.
      *
-     * <p>
-     * Due tile sono considerati sovrapposti se le loro aree si intersecano.
-     * In particolare, il metodo controlla che:
+     * Two tiles are considered to overlap if their areas intersect.
+     * Specifically, the method checks that:
      * <ul>
-     *   <li>Il bordo sinistro di questo tile sia minore del bordo destro del tile specificato,</li>
-     *   <li>Il bordo sinistro del tile specificato sia minore del bordo destro di questo tile,</li>
-     *   <li>Il bordo superiore di questo tile sia minore del bordo inferiore del tile specificato,</li>
-     *   <li>Il bordo superiore del tile specificato sia minore del bordo inferiore di questo tile.</li>
+     * <li>The left edge of this tile is less than the right edge of the specified tile,</li>
+     * <li>The left edge of the specified tile is less than the right edge of this tile,</li>
+     * <li>The top edge of this tile is less than the bottom edge of the specified tile,</li>
+     * <li>The top edge of the specified tile is less than the bottom edge of this tile.</li>
      * </ul>
-     * Le coordinate sono basate sull'angolo superiore sinistro.
-     * </p>
+     * Coordinates are based in the top-left corner.
      *
-     * @param tile il tile da confrontare con questo tile
-     * @return {@code true} se i due tile si sovrappongono, {@code false} altrimenti
+     * @param tile the tile to compare with this tile
+     * @return {@code true} if the two tiles overlap, {@code false} otherwise
      */
     public boolean areOverlapping(Tile tile) {
         return this.x < tile.getX() + tile.getWidth() &&

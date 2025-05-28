@@ -78,7 +78,6 @@ public enum Direction {
 
     /**
      * Returns a Direction corresponding to the given short code.
-     * <p>
      * Mapping is as follows:
      * <ul>
      *   <li>0: RIGHT</li>
@@ -86,7 +85,6 @@ public enum Direction {
      *   <li>2: TOP</li>
      *   <li>3: DOWN</li>
      * </ul>
-     * </p>
      *
      * @param code the short code.
      * @return the corresponding Direction.

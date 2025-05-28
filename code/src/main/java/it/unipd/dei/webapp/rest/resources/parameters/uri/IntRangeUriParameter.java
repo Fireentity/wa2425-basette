@@ -7,15 +7,13 @@ import java.util.function.Consumer;
 /**
  * A URI parameter validator that ensures a given parameter, when interpreted as an integer,
  * falls within a specified inclusive range.
- * <p>
- * This class implements the {@code UriParameterValidator} interface and validates that a query parameter meets all of the following criteria:
+ * This class implements the {@code UriParameterValidator} interface and validates that a query parameter meets all the following criteria:
  * <ul>
  *   <li>The parameter, when parsed as an integer, lies within the range defined by {@code min} and {@code max} (inclusive).</li>
  *   <li>If the parameter is not allowed to be null (i.e. {@code nullable} is {@code false}), a null value will cause validation to fail.</li>
  *   <li>If the parameter is not a valid integer, validation fails and an error message is issued.</li>
  * </ul>
  * If any of these conditions are not met, an appropriate error message is forwarded to the provided error consumer.
- * </p>
  *
  * @see UriParameterValidator
  */
@@ -52,7 +50,6 @@ public class IntRangeUriParameter implements UriParameterValidator {
 
     /**
      * Validates that the provided URI parameter is a valid integer within the specified range.
-     * <p>
      * The validation process is as follows:
      * <ul>
      *   <li>The parameter is parsed as an integer.</li>
@@ -61,7 +58,6 @@ public class IntRangeUriParameter implements UriParameterValidator {
      *   <li>If the parameter cannot be parsed as an integer due to a {@code NumberFormatException}, an error is reported and {@code false} is returned.</li>
      *   <li>If a {@code NullPointerException} occurs (i.e., the parameter is null) and null values are not allowed, an error is reported and {@code false} is returned; if null is allowed, the method returns {@code true}.</li>
      * </ul>
-     * </p>
      *
      * @param errorConsumer a consumer for outputting error messages if the validation fails.
      * @param parameter     the URI parameter value as a string.

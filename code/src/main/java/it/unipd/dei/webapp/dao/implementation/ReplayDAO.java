@@ -10,14 +10,12 @@ import java.util.List;
 
 /**
  * Data Access Object (DAO) for retrieving all data needed to replay a match.
- * <p>
  * This class queries the database to fetch:
  * <ul>
  *     <li>The current state of the board for a given match</li>
  *     <li>The sequence of all moves made during the match</li>
  * </ul>
  * The result is list of in a {@link Move} object.
- * </p>
  *
  * <p>
  * This DAO is intended for use in the replay feature of the Klotski game,

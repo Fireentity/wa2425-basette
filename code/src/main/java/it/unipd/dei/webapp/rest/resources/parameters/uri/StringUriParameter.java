@@ -6,7 +6,6 @@ import java.util.function.Consumer;
 
 /**
  * A URI parameter validator for string parameters.
- * <p>
  * This class implements the {@code UriParameterValidator} interface to validate that a provided URI parameter,
  * interpreted as a string, meets certain conditions. The validation rules are as follows:
  * <ul>
@@ -16,7 +15,6 @@ import java.util.function.Consumer;
  *       validation fails.</li>
  *   <li>If none of these conditions are violated, the parameter is deemed valid.</li>
  * </ul>
- * </p>
  * <p>
  * In case of validation failure, an appropriate error message is delivered to the provided {@code Consumer<String>}.
  * </p>
@@ -49,7 +47,6 @@ public class StringUriParameter implements UriParameterValidator {
 
     /**
      * Validates the provided URI parameter as a string.
-     * <p>
      * The validation rules are as follows:
      * <ul>
      *   <li>If the parameter is {@code null} and null values are not allowed, an error message is sent
@@ -58,7 +55,6 @@ public class StringUriParameter implements UriParameterValidator {
      *       and the method returns {@code false}.</li>
      *   <li>Otherwise, the parameter is considered valid and the method returns {@code true}.</li>
      * </ul>
-     * </p>
      *
      * @param errorConsumer a consumer that accepts error messages in case the parameter fails validation.
      * @param parameter the URI parameter to validate.

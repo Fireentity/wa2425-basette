@@ -15,14 +15,12 @@ import java.sql.SQLException;
 /**
  * Servlet that handles user registration.
  *
- * <p>
  * Expects a POST request to "/register" with two parameters:
  * <ul>
  *   <li><code>email</code> – the user's email address</li>
  *   <li><code>password</code> – the user's password</li>
  * </ul>
  * On successful registration a JSON message is returned.
- * </p>
  */
 public final class RegisterServlet extends AbstractDatabaseServlet {
 
