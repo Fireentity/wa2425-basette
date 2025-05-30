@@ -1,5 +1,7 @@
 services:
   web:
+    depends_on:
+      - database
     image: tomcat:${TOMCAT_VERSION}
     ports:
       - "8080:8080"

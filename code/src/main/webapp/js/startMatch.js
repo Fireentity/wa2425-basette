@@ -26,7 +26,6 @@ function handleStartMatch(contextPath) {
         })
         .catch(error => {
             console.error('Error starting match:', error);
-            alert('Failed to start the game. Please try again.');
         });
 }
 

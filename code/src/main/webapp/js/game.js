@@ -63,7 +63,6 @@ function handleUndoClick(undoUrl) {
         })
         .catch(error => {
             console.error('Error during undo:', error);
-            alert('Failed to undo move. Please try again.');
         });
 }
 
@@ -78,7 +77,6 @@ function handleResetClick(resetUrl) {
         })
         .catch(error => {
             console.error('Error during reset:', error);
-            alert('Failed to reset game. Please try again.');
         });
 }
 
@@ -110,7 +108,6 @@ function handleTileMove(contextPath, matchId, tileId, direction, resultsUrl) {
         })
         .catch(error => {
             console.error('Error during tile move:', error);
-            alert('Failed to move tile. Please try again.');
         });
 }
 
