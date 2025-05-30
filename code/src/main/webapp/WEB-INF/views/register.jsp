@@ -33,17 +33,6 @@
                 <legend class="visually-hidden">Account Information</legend>
 
                 <div class="klotski-input-container">
-                    <label class="text-primary" for="name">Name:</label>
-                    <input class="klotski-form-input"
-                           type="text"
-                           id="name"
-                           name="name"
-                           required
-                           autocomplete="name"
-                           aria-describedby="name-help" />
-                </div>
-
-                <div class="klotski-input-container">
                     <label class="text-primary" for="email">Email:</label>
                     <input class="klotski-form-input"
                            type="email"
